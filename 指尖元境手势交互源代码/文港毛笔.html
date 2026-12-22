@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>文港毛笔 · 隔空书写</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#16130f;
+    --ink-soft:#2a241d;
+    --paper:#f4e9cf;
+    --paper-2:#efe1bf;
+    --gold:#b8902f;
+    --seal:#b0392c;
+    --line:rgba(184,144,47,.28);
+    --panel:rgba(28,24,19,.72);
+    --text:#e9dfc8;
+    --text-dim:#a99c80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Noto Serif SC",-apple-system,"PingFang SC","Microsoft YaHei",serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(176,57,44,.10), transparent 60%),
+      radial-gradient(900px 600px at 10% 110%, rgba(184,144,47,.10), transparent 55%),
+      #100d0a;
+    overflow:hidden;
+  }
+  .app{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"head head" "stage panel";
+    height:100vh;
+    gap:0;
+  }
+  /* ---------- Header ---------- */
+  .topbar{
+    grid-area:head;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 26px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(28,24,19,.6), rgba(28,24,19,0));
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .seal-mini{
+    width:42px;height:42px;border-radius:8px;flex:0 0 auto;
+    background:var(--seal);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Ma Shan Zheng",serif;font-size:24px;line-height:1;
+    box-shadow:0 4px 14px rgba(176,57,44,.4);
+  }
+  .brand h1{
+    font-family:"Ma Shan Zheng",serif;
+    font-weight:400;font-size:30px;letter-spacing:2px;color:#f3e8cf;
+  }
+  .brand p{font-size:12.5px;color:var(--text-dim);letter-spacing:3px;margin-top:2px;}
+  .status-pill{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(0,0,0,.25);font-size:14px;letter-spacing:1px;
+    transition:.25s;
+  }
+  .status-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--text-dim);box-shadow:0 0 0 0 rgba(176,57,44,.5);}
+  .status-pill.writing{color:#ffd9b0;border-color:rgba(176,57,44,.6);background:rgba(176,57,44,.14);}
+  .status-pill.writing .dot{background:var(--seal);animation:pulse 1.1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,57,44,.55);}70%{box-shadow:0 0 0 9px rgba(176,57,44,0);}100%{box-shadow:0 0 0 0 rgba(176,57,44,0);}}
+
+  /* ---------- Stage ---------- */
+  .stage{
+    grid-area:stage;display:flex;align-items:center;justify-content:center;
+    padding:26px;min-height:0;min-width:0;
+  }
+  .paper-frame{
+    position:relative;width:100%;max-width:1080px;aspect-ratio:8/5;
+    border-radius:10px;
+    padding:18px;
+    background:linear-gradient(135deg,#3a3128,#241e18);
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(184,144,47,.25);
+  }
+  #paper{
+    display:block;width:100%;height:100%;border-radius:4px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4), inset 0 0 60px rgba(120,90,40,.12);
+    cursor:crosshair;touch-action:none;
+  }
+  #brushLayer{
+    position:absolute; inset:18px; pointer-events:none; z-index:5;
+    border-radius:4px;
+  }
+  #guideLayer{
+    position:absolute; inset:18px; pointer-events:none; z-index:4;
+    border-radius:4px;
+  }
+  /* ---------- 字帖临摹 ---------- */
+  .card-tip{font-size:12px;color:var(--text-dim);margin-bottom:10px;letter-spacing:1px;line-height:1.5;}
+  .word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .word-btn{
+    font-family:"Ma Shan Zheng","KaiTi",serif;font-size:22px;letter-spacing:2px;
+    padding:10px 4px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(0,0,0,.18);color:var(--text);cursor:pointer;transition:.2s;
+  }
+  .word-btn:hover{border-color:var(--gold);color:#fff;}
+  .word-btn.active{background:linear-gradient(180deg,#c0412f,#9c2f24);border-color:#c0412f;color:#fff;box-shadow:0 4px 14px rgba(176,57,44,.35);}
+  .recog{margin-top:12px;font-size:13px;line-height:1.5;color:var(--text-dim);text-align:center;min-height:18px;letter-spacing:1px;}
+  .recog.ok{color:#ffd9b0;}
+  .recog.warn{color:#e0b85a;}
+  .hint{
+    position:absolute;inset:18px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;z-index:2;
+    pointer-events:none;color:rgba(60,45,20,.55);
+    font-family:"Ma Shan Zheng",serif;font-size:34px;letter-spacing:4px;
+    text-align:center;transition:opacity .5s;
+  }
+  .hint small{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:2px;color:rgba(90,70,35,.7);}
+  .hint.hidden{opacity:0;}
+
+  /* ---------- 中央大字（自动识别结果） ---------- */
+  .bigword{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.7);
+    z-index:6; pointer-events:none; text-align:center; opacity:0;
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  .bigword.show{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  .bigword .w{
+    display:block; font-family:"Ma Shan Zheng",serif; font-size:180px; line-height:1;
+    letter-spacing:6px; color:#16110b;
+    text-shadow:0 4px 30px rgba(255,236,196,.85), 0 0 60px rgba(184,144,47,.35);
+  }
+  .bigword .s{
+    display:block; margin-top:4px; font-family:"Noto Serif SC",serif; font-size:24px;
+    color:rgba(40,28,12,.9); letter-spacing:2px;
+    text-shadow:0 2px 10px rgba(255,236,196,.7);
+  }
+
+  /* ---------- Panel ---------- */
+  .panel{
+    grid-area:panel;background:var(--panel);
+    border-left:1px solid var(--line);
+    padding:22px 20px;display:flex;flex-direction:column;gap:20px;
+    backdrop-filter:blur(6px);overflow-y:auto;
+  }
+  .card{
+    border:1px solid var(--line);border-radius:14px;padding:16px;
+    background:rgba(0,0,0,.22);
+  }
+  .card h3{font-size:13px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:12px;font-family:"Noto Serif SC",serif;}
+  .cam-wrap{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.08);}
+  #cam{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;}
+  .cam-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:13px;text-align:center;padding:10px;}
+  .cam-tag{position:absolute;left:8px;top:8px;font-size:11px;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.5);color:var(--text-dim);}
+  .cam-tag.live{color:#ffd9b0;}
+
+  .legend{display:flex;gap:10px;}
+  .legend .item{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px;background:rgba(0,0,0,.18);}
+  .legend .item .ico{font-size:26px;line-height:1;}
+  .legend .item .t{font-size:12px;color:var(--text-dim);margin-top:6px;letter-spacing:1px;}
+  .legend .item .s{font-size:11px;color:var(--gold);margin-top:2px;}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-dim);}
+  input[type=range]{width:100%;accent-color:var(--seal);}
+  .switch{position:relative;width:42px;height:22px;flex:0 0 auto;}
+  .switch input{display:none;}
+  .switch span{position:absolute;inset:0;background:rgba(255,255,255,.12);border-radius:999px;transition:.25s;cursor:pointer;}
+  .switch span::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#d9cba8;top:3px;left:3px;transition:.25s;}
+  .switch input:checked + span{background:var(--seal);}
+  .switch input:checked + span::after{transform:translateX(20px);background:#fff;}
+
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  button{
+    font-family:inherit;font-size:14px;letter-spacing:1px;cursor:pointer;
+    border-radius:10px;padding:12px 10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--text);transition:.2s;
+  }
+  button:hover{border-color:var(--gold);color:#fff;background:rgba(184,144,47,.12);}
+  button.primary{background:linear-gradient(180deg,#c0412f,#9c2f24);border-color:#c0412f;color:#fff;font-weight:600;}
+  button.primary:hover{filter:brightness(1.08);}
+  button.ghost{grid-column:1 / -1;}
+  .foot{font-size:11px;color:var(--text-dim);line-height:1.7;letter-spacing:.5px;}
+  .foot b{color:var(--gold);font-weight:600;}
+
+  @media (max-width:980px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;}
+    .panel{grid-area:panel;border-left:none;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;}
+    .panel .card{flex:1 1 220px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal-mini">墨</div>
+      <div>
+        <h1>文港毛笔 · 隔空书写</h1>
+        <p>南昌 · 进贤 · 文港 — 华夏笔都</p>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span>
+      <span id="statusText">待机</span>
+    </div>
+  </header>
+
+  <!-- Stage -->
+  <main class="stage">
+    <div class="paper-frame">
+      <canvas id="paper" width="1280" height="800"></canvas>
+      <div class="hint" id="hint">
+        握拳为笔 · 隔空挥写
+        <small>将手举至摄像头前，握紧拳头即可落笔，张开手掌提笔</small>
+      </div>
+      <canvas id="guideLayer" width="1280" height="800"></canvas>
+      <canvas id="brushLayer" width="1280" height="800"></canvas>
+      <div class="bigword" id="bigWord"><span class="w"></span><span class="s"></span></div>
+    </div>
+  </main>
+
+  <!-- Panel -->
+  <aside class="panel">
+    <div class="card">
+      <h3>手势捕捉</h3>
+      <div class="cam-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="cam-placeholder" id="camPlaceholder">点击「开启摄像头」开始隔空书写</div>
+        <div class="cam-tag" id="camTag">未连接</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>手势说明</h3>
+      <div class="legend">
+        <div class="item">
+          <div class="ico">✊</div>
+          <div class="t">握拳</div>
+          <div class="s">执笔落墨</div>
+        </div>
+        <div class="item">
+          <div class="ico">✋</div>
+          <div class="t">张手</div>
+          <div class="s">提笔停墨</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>笔锋调节</h3>
+      <div class="row" style="margin-bottom:8px;">
+        <span>笔锋粗细</span>
+        <span id="sizeVal">18</span>
+      </div>
+      <input type="range" id="sizeRange" min="4" max="40" value="18" />
+      <div class="row" style="margin-top:14px;">
+        <span>自动笔锋（随手势远近变化）</span>
+        <label class="switch"><input type="checkbox" id="autoThick" checked /><span></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>操作</h3>
+      <div class="btns">
+        <button class="primary" id="btnSave">存图</button>
+        <button id="btnClear">清空</button>
+        <button class="ghost" id="btnCam">开启摄像头</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>字帖临摹</h3>
+      <p class="card-tip">选一个词描红，写完点「识别」看是否写对。词库：江西 · 南昌 · 非遗 · 毛笔 · 文脉</p>
+      <div class="word-grid" id="wordGrid"></div>
+      <div class="row" style="margin-top:12px;">
+        <span>显示字帖底样</span>
+        <label class="switch"><input type="checkbox" id="showGuide" checked /><span></span></label>
+      </div>
+      <button class="primary ghost" id="btnRecog" style="margin-top:12px;">识别我写的字</button>
+      <div class="recog" id="recogOut">等待描字…</div>
+    </div>
+
+    <div class="foot">
+      <b>提示</b>：需在浏览器授予摄像头权限；若无摄像头，可切换为鼠标书写。<br/>
+      快捷键：<b>S</b> 存图 · <b>C</b> 清空。
+    </div>
+  </aside>
+</div>
+
+<!-- MediaPipe Hands -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+
+<script>
+(function(){
+  "use strict";
+  const paper = document.getElementById('paper');
+  const ctx = paper.getContext('2d');
+  const W = paper.width, H = paper.height;
+
+  const hint = document.getElementById('hint');
+  const statusPill = document.getElementById('statusPill');
+  const statusText = document.getElementById('statusText');
+  const sizeRange = document.getElementById('sizeRange');
+  const sizeVal = document.getElementById('sizeVal');
+  const autoThick = document.getElementById('autoThick');
+  const cam = document.getElementById('cam');
+  const camPlaceholder = document.getElementById('camPlaceholder');
+  const camTag = document.getElementById('camTag');
+
+  let strokeStarted = false;
+  let drawing = false;
+  let lastX = 0, lastY = 0, lastW = 0, lastT = 0, prevX = 0, prevY = 0;
+  let cameraRunning = false;
+  let hands = null, camera = null;
+  let lastInkTime = 0;       // 最后一次落墨时间（用于停笔 5 秒自动识别）
+  let resultShown = false;   // 本次书写是否已自动识别，避免重复触发
+  let bigHideTimer = null;
+
+  /* ---------- 虚拟毛笔（画面中跟随的毛笔） ---------- */
+  const brushCv = document.getElementById('brushLayer');
+  const bctx = brushCv.getContext('2d');
+  const pen = { x: W/2, y: H/2, lastX: W/2, lastY: H/2, writing:false, visible:false };
+
+  /* ---------- 字帖临摹 ---------- */
+  const guideCv = document.getElementById('guideLayer');
+  const gctx = guideCv.getContext('2d');
+  const WORDS = ['江西','南昌','非遗','毛笔','文脉'];
+  let currentWord = null;
+  let showGuide = true;
+  const TMPL_FONT = Math.floor(H*0.40);   // 字帖字形字号
+
+  function renderWordCanvas(word){
+    const c = document.createElement('canvas'); c.width=W; c.height=H;
+    const g = c.getContext('2d');
+    g.fillStyle='#000'; g.textAlign='center'; g.textBaseline='middle';
+    g.font = `${TMPL_FONT}px "Ma Shan Zheng","KaiTi","STKaiti",serif`;
+    g.fillText(word, W/2, H/2);
+    return c;
+  }
+  function renderGuide(){
+    gctx.clearRect(0,0,W,H);
+    if(showGuide && currentWord){
+      gctx.fillStyle = 'rgba(70,52,24,.20)';
+      gctx.textAlign='center'; gctx.textBaseline='middle';
+      gctx.font = `${TMPL_FONT}px "Ma Shan Zheng","KaiTi","STKaiti",serif`;
+      gctx.fillText(currentWord, W/2, H/2);
+    }
+  }
+  // 简易字形识别：把用户墨迹与字帖底样归一化到同尺寸网格，比交并比(IoU)
+  function getMaskFromCanvas(cv){
+    const c = cv.getContext('2d');
+    const id = c.getImageData(0,0,cv.width,cv.height).data;
+    const w=cv.width,h=cv.height;
+    const m=new Uint8Array(w*h);
+    for(let i=0;i<w*h;i++){
+      const r=id[i*4],g2=id[i*4+1],b=id[i*4+2],a=id[i*4+3];
+      m[i]=(a>20 && r<120 && g2<120 && b<120)?1:0;
+    }
+    return {m,w,h};
+  }
+  function normBits(mask,N){
+    N=N||100;
+    const {m,w,h}=mask;
+    let minx=w,miny=h,maxx=-1,maxy=-1;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){ if(m[y*w+x]){
+      if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y; } }
+    if(maxx<0) return null;
+    const bw=maxx-minx+1, bh=maxy-miny+1;
+    const out=new Float32Array(N*N);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+      const sx=minx+Math.floor(x/N*bw), sy=miny+Math.floor(y/N*bh);
+      out[y*N+x]=m[sy*w+sx];
+    }
+    return out;
+  }
+  function iou(a,b){
+    let inter=0,uni=0;
+    for(let i=0;i<a.length;i++){ const av=a[i],bv=b[i]; if(av||bv){uni++; if(av&&bv)inter++;} }
+    return uni? inter/uni : 0;
+  }
+  const templateNorms = {};
+  function buildTemplates(){
+    WORDS.forEach(wd=>{ templateNorms[wd]=normBits(getMaskFromCanvas(renderWordCanvas(wd)),100); });
+  }
+  function recognize(){
+    const user = normBits(getMaskFromCanvas(paper),100);
+    if(!user) return {empty:true};
+    let best=null, bestScore=0;
+    WORDS.forEach(wd=>{
+      const t=templateNorms[wd]; if(!t) return;
+      const s=iou(user, t);
+      if(s>bestScore){ bestScore=s; best=wd; }
+    });
+    return {word:best, score:bestScore};
+  }
+
+  /* ---------- 自动识别 + 画面中央大字展示 ---------- */
+  const bigWord = document.getElementById('bigWord');
+  function hideBig(){
+    bigWord.classList.remove('show');
+    if(bigHideTimer){ clearTimeout(bigHideTimer); bigHideTimer = null; }
+  }
+  function showBig(word, pct, persist){
+    bigWord.querySelector('.w').textContent = word;
+    bigWord.querySelector('.s').textContent = `相似度 ${pct}%`;
+    bigWord.classList.add('show');
+    if(bigHideTimer){ clearTimeout(bigHideTimer); bigHideTimer = null; }
+    if(!persist) bigHideTimer = setTimeout(hideBig, 4200);   // 非识别结果：约 4 秒后淡出
+  }
+  function showRecognition(r, isAuto){
+    if(r.empty){ recogOut.textContent = '请先在宣纸上描字'; recogOut.className = 'recog'; hideBig(); return; }
+    const pct = Math.round(r.score*100);
+    if(r.score >= 0.25){
+      recogOut.textContent = `识别为「${r.word}」 ✓ 相似度 ${pct}%`;
+      recogOut.className = 'recog ok';
+      clearInk();                  // 抹去用户手写，留出中央展示区
+      showBig(r.word, pct, true);  // 放大显示识别到的字，保持到下一笔
+    } else {
+      recogOut.textContent = (isAuto ? '自动识别：' : '') + `未能识别，最接近「${r.word}」(${pct}%)`;
+      recogOut.className = 'recog warn';
+    }
+  }
+  // 停笔 5 秒自动识别：相似度 ≥25% 即在画面中央放大显示
+  setInterval(()=>{
+    if(resultShown || !lastInkTime) return;
+    if(performance.now() - lastInkTime < 5000) return;
+    const r = recognize();
+    if(r.empty){ lastInkTime = 0; return; }      // 无有效墨迹，继续等待
+    resultShown = true;
+    showRecognition(r, true);
+  }, 1000);
+
+  /* ---------- Paper background ---------- */
+  function paintPaper(c, w, h){
+    const g = c.createRadialGradient(w*0.5, h*0.42, w*0.1, w*0.5, h*0.5, w*0.75);
+    g.addColorStop(0, '#f8f0d8');
+    g.addColorStop(1, '#ece0bd');
+    c.fillStyle = g;
+    c.fillRect(0,0,w,h);
+    // faint fibers
+    c.save();
+    c.globalAlpha = 0.05;
+    c.strokeStyle = '#9c8143';
+    for(let i=0;i<70;i++){
+      const y = Math.random()*h;
+      c.beginPath();
+      c.moveTo(0, y);
+      c.bezierCurveTo(w*0.33, y+ (Math.random()*8-4), w*0.66, y+(Math.random()*8-4), w, y+(Math.random()*6-3));
+      c.stroke();
+    }
+    c.restore();
+  }
+  function clearPaper(){
+    paintPaper(ctx, W, H);
+    strokeStarted = false;
+    hint.classList.remove('hidden');
+    lastInkTime = 0; resultShown = false; hideBig();
+  }
+  // 仅抹去用户墨迹（保留提示/识别状态），用于识别成功后留出中央展示区
+  function clearInk(){
+    paintPaper(ctx, W, H);
+    strokeStarted = false;
+  }
+
+  /* ---------- Ink drawing (软笔墨触，还原毛笔质感) ---------- */
+  // 一团柔边墨点：中心浓、边缘化开，叠起来就是毛笔的湿墨感
+  function inkStamp(x, y, r, alpha){
+    if(r < 0.4) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0,    `rgba(20,16,12,${alpha})`);
+    g.addColorStop(0.72, `rgba(20,16,12,${alpha})`);
+    g.addColorStop(1,    'rgba(20,16,12,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fill();
+  }
+  // 处理一个采样点：依运笔速度决定提按（慢=按笔粗、快=提笔细），并平滑过渡
+  function applySample(x, y, baseW, dt){
+    if(!strokeStarted){ strokeStarted = true; hint.classList.add('hidden'); }
+    const now = performance.now();
+    const d = Math.max(dt, 1);
+    const dist = Math.hypot(x-lastX, y-lastY);
+    const speed = dist / d;                      // px / ms
+    let press = 1.30 - speed*0.34;               // 慢=按笔(粗) 快=提笔(细)
+    press = Math.max(0.45, Math.min(1.4, press));
+    let target = baseW * press;
+    target = Math.max(2.2, Math.min(48, target));
+    if(!drawing){                                // 起笔藏锋：由细锋入纸
+      drawing = true;
+      prevX = x; prevY = y; lastX = x; lastY = y;
+      lastW = Math.max(1.4, target*0.4); lastT = now;
+      inkStamp(x, y, lastW, 0.9);
+      lastInkTime = now;                         // 记录落墨时间
+      if(resultShown){ resultShown = false; hideBig(); }  // 新的一笔开始，清除上次的识别结果
+      return;
+    }
+    const w = lastW*0.6 + target*0.4;            // 宽度平滑，避免突跳
+    if(dist > 0.6){                              // 仅在确有运笔时落墨，避免握拳不动误刷新计时
+      const steps = Math.max(1, Math.ceil(dist / Math.max(2, w*0.35)));
+      for(let i=1;i<=steps;i++){
+        const t = i/steps;
+        const ix = lastX + (x-lastX)*t;
+        const iy = lastY + (y-lastY)*t;
+        const iw = lastW + (w-lastW)*t;
+        inkStamp(ix, iy, iw, 0.9);               // 实心墨核（边缘仅微化，干净利落）
+      }
+      lastInkTime = now;
+    }
+    prevX = lastX; prevY = lastY;
+    lastX = x; lastY = y; lastW = w; lastT = now;
+  }
+  // 收笔出锋：沿运笔方向由粗渐细，拉出尖尾
+  function liftPen(){
+    if(!drawing) return;
+    const dx = lastX-prevX, dy = lastY-prevY;
+    const len = Math.hypot(dx,dy) || 1;
+    const ux = dx/len, uy = dy/len;
+    let r = lastW, x = lastX, y = lastY;
+    for(let i=0;i<6;i++){
+      r *= 0.62;
+      x += ux*Math.max(2, r*0.5);
+      y += uy*Math.max(2, r*0.5);
+      inkStamp(x, y, Math.max(0.6, r), 0.8);
+    }
+    drawing = false;
+  }
+
+  /* ---------- Gesture helpers ---------- */
+  function dist(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
+  function palmCenter(lm){
+    const ids=[0,5,9,13,17]; let x=0,y=0;
+    ids.forEach(i=>{x+=lm[i].x;y+=lm[i].y;});
+    return {x:x/ids.length, y:y/ids.length};
+  }
+  function isFist(lm){
+    const tips=[4,8,12,16,20], pips=[3,6,10,14,18];
+    let ext=0;
+    for(let i=0;i<5;i++){
+      if(dist(lm[tips[i]], lm[0]) > dist(lm[pips[i]], lm[0])*1.02) ext++;
+    }
+    return ext <= 1;
+  }
+  function handScale(lm){ return dist(lm[0], lm[9]); }
+  function currentSize(lm){
+    const base = parseInt(sizeRange.value,10);
+    if(autoThick.checked && lm){
+      const s = handScale(lm);
+      const v = (s-0.07)/(0.30-0.07);
+      return Math.max(4, Math.min(38, Math.round(base*(0.55+0.9*v))));
+    }
+    return base;
+  }
+
+  /* ---------- Status ---------- */
+  function setStatus(state){ // 'idle' | 'writing' | 'open' | 'none'
+    statusPill.classList.toggle('writing', state==='writing');
+    statusText.textContent =
+      state==='writing' ? '执笔书写中' :
+      state==='open'    ? '提笔停墨'   :
+      state==='none'    ? '未检测到手' : '待机';
+  }
+
+  /* ---------- MediaPipe results ---------- */
+  function onResults(res){
+    if(!cameraRunning) return;
+    // preview
+    if(cameraRunning){
+      const pc = previewCtx;
+      pc.save();
+      pc.clearRect(0,0,previewCv.width,previewCv.height);
+      pc.scale(-1,1);
+      pc.drawImage(cam, -previewCv.width, 0, previewCv.width, previewCv.height);
+      pc.restore();
+      if(res.multiHandLandmarks && res.multiHandLandmarks.length && window.drawConnectors){
+        const lm = res.multiHandLandmarks[0];
+        window.drawConnectors(pc, lm, window.HAND_CONNECTIONS, {color:'rgba(176,57,44,.9)',lineWidth:2});
+        window.drawLandmarks(pc, lm, {color:'rgba(184,144,47,.9)',radius:3});
+      }
+    }
+    if(!res.multiHandLandmarks || !res.multiHandLandmarks.length){
+      if(drawing) liftPen();
+      drawing=false; pen.visible=false; setStatus('none'); return;
+    }
+    const lm = res.multiHandLandmarks[0];
+    const p = palmCenter(lm);
+    const x = (1 - p.x) * W;
+    const y = p.y * H;
+    const fist = isFist(lm);
+    pen.x = x; pen.y = y; pen.visible = true; pen.writing = fist;
+    if(fist){
+      const baseW = currentSize(lm);
+      const dt = performance.now() - lastT;
+      applySample(x, y, baseW, dt);
+      setStatus('writing');
+    } else {
+      liftPen(); setStatus('open');
+    }
+  }
+
+  /* ---------- Preview canvas ---------- */
+  const previewCv = document.createElement('canvas');
+  previewCv.width = 320; previewCv.height = 240;
+  const previewCtx = previewCv.getContext('2d');
+
+  /* ---------- 虚拟毛笔渲染（每帧重绘） ---------- */
+  function drawBrush(){
+    bctx.clearRect(0,0,brushCv.width, brushCv.height);
+    if(pen.visible){
+      const lift = pen.writing ? 0 : 24;                 // 提笔时毛笔轻轻抬起
+      const ang = 0.30;                                  // 固定方向，不随运笔乱转
+      bctx.save();
+      bctx.translate(pen.x, pen.y - lift);
+      bctx.rotate(ang);
+      bctx.globalAlpha = pen.writing ? 1 : 0.5;
+      const L = 170, bw = 15;
+      // 笔杆（竹木渐变）
+      const hg = bctx.createLinearGradient(0,-L,0,-44);
+      hg.addColorStop(0,'#8a6433'); hg.addColorStop(1,'#5e3f1d');
+      bctx.fillStyle = hg;
+      bctx.beginPath();
+      bctx.moveTo(-bw*0.5,-44); bctx.lineTo(bw*0.5,-44);
+      bctx.lineTo(bw*0.32,-L);   bctx.lineTo(-bw*0.32,-L);
+      bctx.closePath(); bctx.fill();
+      // 笔杆高光
+      bctx.strokeStyle='rgba(255,225,170,.32)'; bctx.lineWidth=1.4;
+      bctx.beginPath(); bctx.moveTo(-bw*0.18,-46); bctx.lineTo(-bw*0.12,-L+4); bctx.stroke();
+      // 顶部朱漆环
+      bctx.fillStyle='#b0392c'; bctx.fillRect(-bw*0.34,-L,bw*0.68,7);
+      // 笔箍（描金）
+      bctx.fillStyle='#b8902f'; bctx.fillRect(-bw*0.62,-54,bw*1.24,11);
+      // 笔头（墨毫弧）
+      const bg = bctx.createLinearGradient(0,-54,0,0);
+      bg.addColorStop(0,'#2a221b'); bg.addColorStop(1,'#0e0b08');
+      bctx.fillStyle = bg;
+      bctx.beginPath();
+      bctx.moveTo(-bw*0.64,-52);
+      bctx.quadraticCurveTo(-bw*0.5,-12, 0,0);
+      bctx.quadraticCurveTo(bw*0.5,-12, bw*0.64,-52);
+      bctx.closePath(); bctx.fill();
+      bctx.restore();
+    }
+    requestAnimationFrame(drawBrush);
+  }
+  requestAnimationFrame(drawBrush);
+
+  /* ---------- Camera init ---------- */
+  async function startCamera(){
+    if(typeof Hands === 'undefined'){
+      camPlaceholder.textContent = '手势模型加载失败，已切换为鼠标书写';
+      enableMouse();
+      return;
+    }
+    try{
+      hands = new Hands({locateFile:(f)=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+      hands.setOptions({maxNumHands:1, modelComplexity:1, minDetectionConfidence:0.6, minTrackingConfidence:0.6});
+      hands.onResults(onResults);
+      camera = new Camera(cam, {
+        onFrame: async ()=>{ await hands.send({image:cam}); },
+        width:640, height:480
+      });
+      await camera.start();
+      cameraRunning = true;
+      camPlaceholder.style.display='none';
+      camTag.textContent='实时'; camTag.classList.add('live');
+      document.getElementById('btnCam').textContent='关闭摄像头';
+    }catch(err){
+      camPlaceholder.textContent = '摄像头不可用，已切换为鼠标书写';
+      camTag.textContent='未连接';
+      enableMouse();
+    }
+  }
+  function stopCamera(){
+    if(camera && camera.stop) camera.stop();
+    cameraRunning = false;
+    camTag.textContent='未连接'; camTag.classList.remove('live');
+    camPlaceholder.style.display='flex';
+    camPlaceholder.textContent='已关闭，可切换为鼠标书写';
+    document.getElementById('btnCam').textContent='开启摄像头';
+    drawing=false; setStatus('idle');
+    enableMouse();
+  }
+
+  /* ---------- Mouse / touch fallback ---------- */
+  let mouseMode = false;
+  function enableMouse(){
+    mouseMode = true;
+    camPlaceholder.textContent = '鼠标书写模式：按住拖动即可落墨';
+    setStatus('idle');
+  }
+  function toCanvas(e){
+    const r = paper.getBoundingClientRect();
+    const cx = (e.touches? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches? e.touches[0].clientY : e.clientY) - r.top;
+    return { x: cx/r.width*W, y: cy/r.height*H };
+  }
+  function mDown(e){ if(cameraRunning) return; const p=toCanvas(e); drawing=false; prevX=p.x; prevY=p.y; lastX=p.x; lastY=p.y; lastT=performance.now(); pen.x=p.x; pen.y=p.y; pen.writing=true; pen.visible=true; applySample(p.x,p.y,currentSize(),16); e.preventDefault(); }
+  function mMove(e){ const p=toCanvas(e); pen.x=p.x; pen.y=p.y; pen.visible=true; pen.writing=drawing; if(cameraRunning||!drawing) return; const dt=performance.now()-lastT; applySample(p.x,p.y,currentSize(),dt); e.preventDefault(); }
+  function mUp(){ pen.writing=false; liftPen(); }
+  paper.addEventListener('mousedown', mDown);
+  paper.addEventListener('mousemove', mMove);
+  window.addEventListener('mouseup', mUp);
+  paper.addEventListener('touchstart', mDown, {passive:false});
+  paper.addEventListener('touchmove', mMove, {passive:false});
+  window.addEventListener('touchend', mUp);
+
+  /* ---------- Save image ---------- */
+  function timestamp(){
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  }
+  function drawSeal(c, x, y, s){
+    c.save();
+    c.fillStyle = '#b0392c';
+    const r = s*0.14;
+    c.beginPath();
+    c.moveTo(x+r,y); c.arcTo(x+s,y,x+s,y+s,r); c.arcTo(x+s,y+s,x,y+s,r);
+    c.arcTo(x,y+s,x,y,r); c.arcTo(x,y,x+s,y,r); c.closePath(); c.fill();
+    c.fillStyle = '#f6ecd2';
+    c.font = `${Math.round(s*0.36)}px "Ma Shan Zheng","KaiTi","STKaiti",serif`;
+    c.textAlign='center'; c.textBaseline='middle';
+    const cx = x+s/2;
+    c.fillText('文', cx, y+s*0.30);
+    c.fillText('港', cx, y+s*0.72);
+    c.restore();
+  }
+  function saveImage(){
+    const ew=1500, eh=1040, m=64;
+    const ex=document.createElement('canvas'); ex.width=ew; ex.height=eh;
+    const ec=ex.getContext('2d');
+    paintPaper(ec, ew, eh);
+    // inner frame
+    ec.save();
+    ec.strokeStyle='rgba(120,90,40,.5)'; ec.lineWidth=2;
+    ec.strokeRect(m, m, ew-2*m, eh-2*m);
+    ec.strokeStyle='rgba(120,90,40,.25)'; ec.lineWidth=1;
+    ec.strokeRect(m+8, m+8, ew-2*m-16, eh-2*m-16);
+    ec.restore();
+    // artwork (preserve paper ratio 1280x800)
+    const cx0=m+30, cy0=m+120;
+    const cw=ew-2*m-60, ch=cw*800/1280;
+    ec.drawImage(paper, cx0, cy0, cw, ch);
+    // title block (top margin, above artwork)
+    ec.save();
+    ec.fillStyle='#2a241d';
+    ec.textAlign='left'; ec.textBaseline='top';
+    ec.font='46px "Ma Shan Zheng","KaiTi","STKaiti",serif';
+    ec.fillText('文港毛笔 · 隔空书写', cx0, cy0-86);
+    ec.font='18px "Noto Serif SC",serif';
+    ec.fillStyle='rgba(80,62,30,.85)';
+    ec.fillText('南昌 · 进贤 · 文港 — 华夏笔都', cx0, cy0-30);
+    // date
+    const d=new Date();
+    ec.textAlign='right';
+    ec.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`, cx0+cw, cy0-30);
+    ec.restore();
+    // seal
+    drawSeal(ec, ew-m-110, eh-m-110, 96);
+    const link=document.createElement('a');
+    link.download=`文港毛笔_${timestamp()}.png`;
+    link.href=ex.toDataURL('image/png');
+    link.click();
+  }
+
+  /* ---------- Wire up ---------- */
+  sizeRange.addEventListener('input', ()=> sizeVal.textContent = sizeRange.value);
+  document.getElementById('btnClear').addEventListener('click', clearPaper);
+  document.getElementById('btnSave').addEventListener('click', saveImage);
+  document.getElementById('btnCam').addEventListener('click', ()=>{
+    if(cameraRunning) stopCamera(); else startCamera();
+  });
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='s'||e.key==='S') saveImage();
+    if(e.key==='c'||e.key==='C') clearPaper();
+  });
+
+  /* ---------- 字帖临摹 交互 ---------- */
+  const wordGrid = document.getElementById('wordGrid');
+  WORDS.forEach(wd=>{
+    const b=document.createElement('button');
+    b.className='word-btn'; b.textContent=wd; b.dataset.word=wd;
+    b.addEventListener('click', ()=>{
+      currentWord = wd;
+      document.querySelectorAll('.word-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      renderGuide();
+    });
+    wordGrid.appendChild(b);
+  });
+  document.getElementById('showGuide').addEventListener('change', (e)=>{ showGuide=e.target.checked; renderGuide(); });
+  const recogOut = document.getElementById('recogOut');
+  document.getElementById('btnRecog').addEventListener('click', ()=>{
+    const r = recognize();
+    showRecognition(r, false);
+  });
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='r'||e.key==='R') document.getElementById('btnRecog').click();
+  });
+  // 等毛笔字体加载完再建模板，保证识别一致性
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(()=>{ buildTemplates(); renderGuide(); });
+  } else { buildTemplates(); renderGuide(); }
+
+  clearPaper();
+  // auto-attempt camera on load
+  startCamera();
+})();
+</script>
+</body>
+</html>

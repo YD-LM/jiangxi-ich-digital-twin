@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>景德镇 · 指尖瓷绘</title>
+<style>
+  :root{
+    --ink:#13357e; --paper:#f4efe3;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);
+    font-family:"STKaiti","KaiTi","楷体","Songti SC","SimSun",serif;
+    -webkit-tap-highlight-color:transparent;}
+  #stage{position:fixed;inset:0;display:block;touch-action:none;cursor:crosshair;}
+
+  /* 竖排标题 */
+  .title{position:fixed;left:26px;top:30px;z-index:5;pointer-events:none;
+    writing-mode:vertical-rl;text-orientation:upright;
+    color:var(--ink);letter-spacing:.35em;
+    text-shadow:0 1px 0 rgba(255,255,255,.6);}
+  .title .t1{font-size:30px;font-weight:700;}
+  .title .t2{font-size:20px;opacity:.8;margin-right:10px;}
+
+  .sub{position:fixed;left:30px;top:50%;transform:translateY(-50%);z-index:5;
+    writing-mode:vertical-rl;color:var(--ink);opacity:.55;
+    font-size:14px;letter-spacing:.25em;pointer-events:none;}
+
+  /* 底部提示 */
+  .hint{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:5;
+    color:var(--ink);opacity:.85;font-size:15px;letter-spacing:.15em;
+    background:rgba(255,255,255,.35);padding:8px 18px;border-radius:30px;
+    backdrop-filter:blur(3px);transition:opacity .8s;pointer-events:none;}
+
+  /* 控制条 */
+  .bar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;
+    display:flex;gap:12px;}
+  .bar button{font-family:inherit;font-size:15px;color:var(--ink);
+    background:rgba(255,255,255,.55);border:1px solid rgba(19,53,126,.35);
+    padding:9px 18px;border-radius:26px;cursor:pointer;letter-spacing:.08em;
+    backdrop-filter:blur(4px);transition:.2s;}
+  .bar button:hover{background:rgba(255,255,255,.85);transform:translateY(-2px);}
+  .bar button:active{transform:translateY(0);}
+
+  .credit{position:fixed;right:20px;bottom:14px;z-index:5;color:var(--ink);
+    opacity:.4;font-size:12px;letter-spacing:.1em;pointer-events:none;}
+
+  /* 手势摄像头预览 */
+  .camwrap{position:fixed;left:18px;bottom:96px;width:184px;height:138px;z-index:7;
+    display:none;border-radius:12px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.5);
+    background:#111;}
+  .camwrap.on{display:block;}
+  .camwrap video,.camwrap canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .camwrap video{transform:scaleX(-1);}   /* 镜像自拍视角 */
+  .camwrap canvas{transform:scaleX(-1);}   /* 骨架同步镜像 */
+  .gstat{position:absolute;left:6px;bottom:6px;z-index:2;font-size:11px;color:#fff;
+    background:rgba(0,0,0,.5);padding:2px 8px;border-radius:10px;white-space:nowrap;
+    letter-spacing:.05em;}
+  .bar button.armed{background:rgba(19,53,126,.85);color:#fff;border-color:#fff;}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="title"><span class="t1">景德镇</span><span class="t2">指尖瓷绘</span></div>
+<div class="sub">以指为笔 · 以釉为墨 · 绣满堂百花</div>
+<div class="hint" id="hint">移动指尖或鼠标，落笔生花 · 轻触即绽</div>
+<div class="bar">
+  <button id="btnGesture">手势模式</button>
+  <button id="btnMusic">♪音乐</button>
+  <button id="btnTheme">青花</button>
+  <button id="btnBloom">满堂盛开</button>
+  <button id="btnClear">清空</button>
+  <button id="btnSave">存图</button>
+</div>
+<div class="credit">新媒體藝術 · 指尖瓷绘</div>
+
+<div class="camwrap" id="camwrap">
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="preview" width="184" height="138"></canvas>
+  <div class="gstat" id="gstat">手势：未开启</div>
+</div>
+
+<script>
+"use strict";
+const stage = document.getElementById('stage');
+const ctx = stage.getContext('2d');
+const hint = document.getElementById('hint');
+
+let W,H,DPR;
+let bg, ink, bloom;        // 离屏画布 {c,x}
+let active = [];           // 正在绽放的花
+let palette;               // 当前釉色（见下方 PALETTES）
+let lastFlower = null;
+let drawing = false, lastSpawn = null;
+
+/* ---------- 手势识别（MediaPipe Hands） ---------- */
+let gestureMode=false, gestureOn=false, handsReady=false, camera=null;
+let gVideo=null, gPreview=null, lastTip=null;
+let gPen=false, gPrev=null, gDownTime=0, gStartPos=null;
+const HCONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function ndist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function setGStatus(t){const e=document.getElementById('gstat'); if(e) e.textContent=t;}
+
+/* ---------- 配色：三种景德镇经典釉色 ---------- */
+const PALETTES = {
+  qinghua: { name:'青花', bg:'#f4efe3', bg2:'#ece4d2',
+    deep:'#13357e', mid:'#2f5fae', light:'#7fa6da', outline:'#0a1f4d',
+    leaf:'#3a6ab0', accent:'#c9a24a' },
+  fencai: { name:'粉彩', bg:'#fbf6ee', bg2:'#f3e9dc',
+    deep:'#9c3b5b', mid:'#e08aa6', light:'#f3c2d2', outline:'#7a4a2e',
+    leaf:'#7fae74', accent:'#e8c069' },
+  youlihong: { name:'釉里红', bg:'#f7ede1', bg2:'#efe0cf',
+    deep:'#9e2b1e', mid:'#cf5a3c', light:'#e89b7c', outline:'#5e1a12',
+    leaf:'#3f6f4a', accent:'#2f5fae' }
+};
+palette = PALETTES.qinghua;
+
+/* ---------- 工具 ---------- */
+function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255];}
+function rgba(h,a){const[r,g,b]=hexToRgb(h);return`rgba(${r},${g},${b},${a})`;}
+function lighten(h,a){const[r,g,b]=hexToRgb(h);const m=v=>Math.round(v+(255-v)*a);return`rgb(${m(r)},${m(g)},${m(b)})`;}
+function rand(n){return(Math.random()*2-1)*n;}
+function easeOut(t){return t<1?1-Math.pow(1-t,3):1;}
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
+
+/* ---------- 画布 ---------- */
+function makeCanvas(){
+  const c=document.createElement('canvas');
+  c.width=Math.floor(W*DPR); c.height=Math.floor(H*DPR);
+  const x=c.getContext('2d'); x.scale(DPR,DPR);
+  return {c,x};
+}
+function resize(){
+  W=window.innerWidth; H=window.innerHeight;
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  stage.style.width=W+'px'; stage.style.height=H+'px';
+  stage.width=Math.floor(W*DPR); stage.height=Math.floor(H*DPR);
+  bg=makeCanvas(); ink=makeCanvas(); bloom=makeCanvas();
+  drawBackground();
+  active=[]; lastFlower=null;
+}
+
+function drawBackground(){
+  const x=bg.x;
+  let g=x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,palette.bg); g.addColorStop(1,palette.bg2);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+
+  // 冰裂纹（开片）
+  x.strokeStyle=rgba(palette.outline,0.04); x.lineWidth=1;
+  for(let i=0;i<90;i++){
+    let px=Math.random()*W, py=Math.random()*H;
+    x.beginPath(); x.moveTo(px,py);
+    const seg=2+((Math.random()*3)|0);
+    for(let s=0;s<seg;s++){ px+=rand(40); py+=rand(40); x.lineTo(px,py); }
+    x.stroke();
+  }
+  // 双圈瓷边
+  x.strokeStyle=rgba(palette.deep,0.22); x.lineWidth=2;
+  x.strokeRect(18,18,W-36,H-36);
+  x.lineWidth=1; x.strokeRect(26,26,W-52,H-52);
+}
+
+/* ---------- 笔触：釉色晕染（可指定釉色） ---------- */
+function inkAt(px,py,pr,pal){
+  pal=pal||palette;
+  const x=ink.x; const r=4+pr*8;
+  let g=x.createRadialGradient(px,py,0,px,py,r*3.2);
+  g.addColorStop(0,rgba(pal.mid,0.22));
+  g.addColorStop(0.5,rgba(pal.mid,0.10));
+  g.addColorStop(1,rgba(pal.mid,0));
+  x.fillStyle=g; x.beginPath(); x.arc(px,py,r*3.2,0,7); x.fill();
+  x.fillStyle=rgba(pal.deep,0.42);
+  x.beginPath(); x.arc(px,py,r*0.5,0,7); x.fill();
+}
+
+function drawLeaf(c,x,y,ang,color,pal){
+  c.save(); c.translate(x,y); c.rotate(ang);
+  c.beginPath(); c.moveTo(0,0);
+  c.quadraticCurveTo(6,-5,12,0); c.quadraticCurveTo(6,5,0,0); c.closePath();
+  c.fillStyle=rgba(color,0.5); c.fill();
+  c.strokeStyle=rgba(pal.outline,0.4); c.lineWidth=0.8; c.stroke();
+  c.restore();
+}
+
+function drawVine(x0,y0,x1,y1,pal){
+  pal=pal||palette;
+  const x=ink.x;
+  const mx=(x0+x1)/2,my=(y0+y1)/2;
+  const nx=-(y1-y0),ny=(x1-x0); const len=Math.hypot(nx,ny)||1;
+  const off=(Math.random()*0.4+0.2)*(Math.random()<0.5?-1:1)*Math.min(80,len);
+  const cx=mx+nx/len*off, cy=my+ny/len*off;
+  x.strokeStyle=rgba(pal.leaf,0.5); x.lineWidth=1.6; x.lineCap='round';
+  x.beginPath(); x.moveTo(x0,y0); x.quadraticCurveTo(cx,cy,x1,y1); x.stroke();
+  drawLeaf(x,cx,cy,Math.atan2(y1-y0,x1-x0)+Math.PI/2,pal.leaf,pal);
+}
+
+/* ---------- 花朵（自带釉色） ---------- */
+function drawPetal(c,len,w,fill,outline){
+  c.beginPath(); c.moveTo(0,0);
+  c.bezierCurveTo(-w,-len*0.35,-w*0.45,-len,0,-len);
+  c.bezierCurveTo(w*0.45,-len,w,-len*0.35,0,0);
+  c.closePath();
+  const g=c.createLinearGradient(0,0,0,-len);
+  g.addColorStop(0,fill); g.addColorStop(1,lighten(fill,0.45));
+  c.fillStyle=g; c.fill();
+  c.lineWidth=1; c.strokeStyle=outline; c.stroke();
+}
+function drawPeony(c,f){
+  const P=f.pal;
+  const rings=[{n:8,len:30,w:16,fill:P.light},{n:7,len:22,w:13,fill:P.mid},{n:6,len:14,w:10,fill:P.deep}];
+  rings.forEach((ring,ri)=>{
+    for(let i=0;i<ring.n;i++){
+      const ang=(i/ring.n)*Math.PI*2+ri*0.35+f.seed;
+      c.save(); c.rotate(ang); drawPetal(c,ring.len,ring.w,ring.fill,P.outline); c.restore();
+    }
+  });
+  c.fillStyle=P.deep;
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2; c.beginPath(); c.arc(Math.cos(a)*3,Math.sin(a)*3,1.6,0,7); c.fill();}
+  c.fillStyle=P.accent; c.beginPath(); c.arc(0,0,3,0,7); c.fill();
+}
+function drawPlum(c,f){
+  const P=f.pal; const n=f.petals;
+  for(let i=0;i<n;i++){
+    const ang=(i/n)*Math.PI*2+f.seed;
+    c.save(); c.rotate(ang); drawPetal(c,16,11,P.mid,P.outline); c.restore();
+  }
+  c.fillStyle=P.deep; c.beginPath(); c.arc(0,0,4,0,7); c.fill();
+  c.fillStyle=P.accent; c.beginPath(); c.arc(0,0,2,0,7); c.fill();
+}
+function drawLotus(c,f){
+  const P=f.pal; const n=f.petals;
+  for(let i=0;i<n;i++){const ang=(i/n)*Math.PI*2+f.seed; c.save(); c.rotate(ang); drawPetal(c,28,9,P.light,P.outline); c.restore();}
+  for(let i=0;i<n;i++){const ang=(i/n)*Math.PI*2+f.seed+Math.PI/n; c.save(); c.rotate(ang); drawPetal(c,18,7,P.mid,P.outline); c.restore();}
+  c.fillStyle=P.deep; c.beginPath(); c.arc(0,0,4,0,7); c.fill();
+}
+function drawFlower(c,f){
+  const s=f.maxR*easeOut(Math.min(1,f.bloom));
+  const a=Math.min(1,f.bloom*1.6);
+  c.save(); c.globalAlpha=a; c.translate(f.x,f.y); c.rotate(f.rot); c.scale(s/30,s/30);
+  if(f.type==='peony') drawPeony(c,f);
+  else if(f.type==='plum') drawPlum(c,f);
+  else drawLotus(c,f);
+  c.restore();
+}
+
+function spawnFlower(px,py,born,pal,noVine,forceType){
+  const types=['peony','plum','lotus'];
+  const type=forceType||types[(Math.random()*3)|0];
+  const f={ x:px,y:py,type, pal:pal||palette,
+    maxR:24+Math.random()*22, rot:Math.random()*Math.PI*2, seed:Math.random()*Math.PI*2,
+    bloom:0, born:born||performance.now(), dur:600+Math.random()*300,
+    petals:(type==='plum')?5:(type==='lotus'?8:7+((Math.random()*3)|0)) };
+  active.push(f);
+  if(!noVine && lastFlower){
+    const d=Math.hypot(px-lastFlower.x,py-lastFlower.y);
+    if(d<260) drawVine(lastFlower.x,lastFlower.y,px,py, f.pal);
+  }
+  if(!noVine) lastFlower={x:px,y:py};
+  playChime();
+  return f;
+}
+function stampFlower(f){ f.bloom=1; drawFlower(bloom.x,f); }
+function stampAll(){ active.forEach(stampFlower); active=[]; }
+
+/* ---------- 渲染循环 ---------- */
+function frame(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(bg.c,0,0,W,H);
+  ctx.drawImage(ink.c,0,0,W,H);
+  ctx.drawImage(bloom.c,0,0,W,H);
+  const now=performance.now();
+  for(let i=active.length-1;i>=0;i--){
+    const f=active[i];
+    const t=(now-f.born)/f.dur;
+    if(t<0) continue;                 // 尚未到绽放时刻
+    if(t>=1){ stampFlower(f); active.splice(i,1); continue; }
+    f.bloom=t; drawFlower(ctx,f);
+  }
+  // 指尖光标（手势模式下）
+  if(gestureMode && lastTip){
+    const g=ctx.createRadialGradient(lastTip.x,lastTip.y,0,lastTip.x,lastTip.y,30);
+    g.addColorStop(0,'rgba(255,255,255,.95)');
+    g.addColorStop(.35,rgba(palette.deep,.55));
+    g.addColorStop(1,rgba(palette.deep,0));
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(lastTip.x,lastTip.y,30,0,7); ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 交互 ---------- */
+function pos(e){const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+function hideHint(){ hint.style.opacity='0'; }
+let hinted=false;
+stage.addEventListener('pointerdown',e=>{
+  stage.setPointerCapture(e.pointerId); drawing=true;
+  const p=pos(e); const pr=e.pressure||0.5;
+  inkAt(p.x,p.y,pr);
+  spawnFlower(p.x,p.y);
+  spawnFlower(p.x+rand(22),p.y+rand(22));
+  spawnFlower(p.x-rand(22),p.y-rand(22));
+  if(!hinted){hinted=true;hideHint();}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drawing) return;
+  const p=pos(e); const pr=e.pressure||0.5;
+  inkAt(p.x,p.y,pr);
+  if(lastSpawn){
+    const d=Math.hypot(p.x-lastSpawn.x,p.y-lastSpawn.y);
+    if(d>48){ spawnFlower(p.x+rand(8),p.y+rand(8)); lastSpawn=p; }
+  }
+});
+function stop(){drawing=false;}
+stage.addEventListener('pointerup',stop);
+stage.addEventListener('pointercancel',stop);
+stage.addEventListener('pointerleave',stop);
+
+/* ---------- 满堂盛开：三种釉色，各绕一种形状 ---------- */
+function ringPoints(cx,cy,R,n){
+  const p=[]; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; p.push({x:cx+Math.cos(a)*R, y:cy+Math.sin(a)*R}); } return p;
+}
+function heartPoints(cx,cy,s,n){
+  const p=[]; for(let i=0;i<n;i++){ const t=i/n*Math.PI*2;
+    const x=16*Math.pow(Math.sin(t),3);
+    const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    p.push({x:cx+x*s, y:cy-y*s}); } return p;
+}
+function spiralPoints(cx,cy,maxR,turns,n){
+  const p=[]; const tMax=turns*Math.PI*2;
+  for(let i=0;i<n;i++){ const t=i/(n-1)*tMax; const r=maxR*t/tMax;
+    p.push({x:cx+Math.cos(t)*r, y:cy+Math.sin(t)*r}); } return p;
+}
+function plantShape(pts,pal,step,closeLoop,forceType){
+  let prev=null;
+  pts.forEach((p,i)=>{
+    spawnFlower(p.x,p.y, performance.now()+i*step, pal, true, forceType);
+    if(prev) drawVine(prev.x,prev.y,p.x,p.y,pal);
+    prev=p;
+  });
+  if(closeLoop && pts.length>1) drawVine(pts[pts.length-1].x,pts[pts.length-1].y, pts[0].x,pts[0].y, pal);
+}
+
+/* ---------- 按钮 ---------- */
+const keys=Object.keys(PALETTES); let ki=0;
+const btnTheme=document.getElementById('btnTheme');
+btnTheme.addEventListener('click',()=>{
+  ki=(ki+1)%keys.length; palette=PALETTES[keys[ki]];
+  btnTheme.textContent=palette.name;
+  document.documentElement.style.setProperty('--ink',palette.deep);
+  document.documentElement.style.setProperty('--paper',palette.bg);
+  ink=makeCanvas(); bloom=makeCanvas(); active=[]; lastFlower=null; drawBackground();
+});
+document.getElementById('btnBloom').addEventListener('click',()=>{
+  const base=Math.min(W,H);
+  const step=22;
+  // 青花：居中同心团花（最复杂、花朵最多，以牡丹为主）
+  const q=PALETTES.qinghua;
+  const qx=W*0.5, qy=H*0.5, R=base*0.13;
+  [1.0,0.7,0.42].forEach((k,ri)=>{
+    const cnt=Math.max(10, Math.round(base/(14+ri*7)));
+    plantShape(ringPoints(qx,qy,R*k,cnt), q, step, true, 'peony');
+  });
+  spawnFlower(qx,qy, performance.now()+step*220, q, true, 'peony');
+  // 粉彩：左侧心形
+  const f=PALETTES.fencai;
+  plantShape(heartPoints(W*0.21,H*0.52, base*0.012, Math.round(base/9)), f, step, true);
+  // 釉里红：右侧螺旋
+  const y=PALETTES.youlihong;
+  plantShape(spiralPoints(W*0.79,H*0.5, base*0.13, 4, Math.round(base/7)), y, step, false);
+  if(!hinted){hinted=true;hideHint();}
+});
+document.getElementById('btnClear').addEventListener('click',()=>{
+  ink=makeCanvas(); bloom=makeCanvas(); active=[]; lastFlower=null;
+});
+document.getElementById('btnSave').addEventListener('click',()=>{
+  stampAll();
+  const t=document.createElement('canvas'); t.width=stage.width; t.height=stage.height;
+  const tx=t.getContext('2d');
+  tx.drawImage(bg.c,0,0); tx.drawImage(ink.c,0,0); tx.drawImage(bloom.c,0,0);
+  const a=document.createElement('a'); a.download='景德镇指尖瓷绘.png'; a.href=t.toDataURL('image/png'); a.click();
+});
+
+/* ---------- 手势模式：摄像头 + 手部追踪 ---------- */
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script'); s.src=src; s.crossOrigin='anonymous';
+    s.onload=()=>res(); s.onerror=()=>rej(new Error('加载失败: '+src));
+    document.head.appendChild(s);
+  });
+}
+async function loadMediaPipe(){
+  const cdns=['https://cdn.jsdelivr.net/npm','https://fastly.jsdelivr.net/npm',
+    'https://gcore.jsdelivr.net/npm','https://unpkg.com','https://cdn.bootcdn.net/npm'];
+  let lastErr;
+  for(const base of cdns){
+    try{
+      await loadScript(base+'/@mediapipe/hands/hands.js');
+      await loadScript(base+'/@mediapipe/camera_utils/camera_utils.js');
+      if(typeof Hands==='undefined'||typeof Camera==='undefined') throw new Error('脚本未就绪');
+      return base;
+    }catch(e){ lastErr=e; }
+  }
+  throw lastErr||new Error('未知错误');
+}
+function drawSkeleton(c,lm){
+  const pw=gPreview.width, ph=gPreview.height;
+  c.lineWidth=2; c.strokeStyle='rgba(120,200,255,.9)';
+  HCONN.forEach(([i,j])=>{ c.beginPath(); c.moveTo(lm[i].x*pw,lm[i].y*ph); c.lineTo(lm[j].x*pw,lm[j].y*ph); c.stroke(); });
+  c.fillStyle='rgba(255,255,255,.95)';
+  c.beginPath(); c.arc(lm[8].x*pw,lm[8].y*ph,5,0,7); c.fill();
+  c.strokeStyle='rgba(40,120,255,1)'; c.lineWidth=2; c.stroke();
+}
+function onHandResults(results){
+  const pctx=gPreview.getContext('2d');
+  pctx.clearRect(0,0,gPreview.width,gPreview.height);
+  if(!results.multiHandLandmarks || results.multiHandLandmarks.length===0){
+    lastTip=null;
+    if(gPen) gPen=false;
+    setGStatus('未检测到手 · 张开手掌入镜');
+    return;
+  }
+  const lm=results.multiHandLandmarks[0];
+  drawSkeleton(pctx,lm);
+  const tip=lm[8], thumb=lm[4];
+  const handScale=ndist(lm[0],lm[9])||0.1;
+  const isPinch=(ndist(tip,thumb)/handScale) < 0.35;     // 食指-拇指捏合
+  const cx=(1-tip.x)*W, cy=tip.y*H;                      // 镜像映射到主画布
+  lastTip={x:cx,y:cy};
+  const now=performance.now();
+  if(isPinch){
+    if(!gPen){                                          // 落笔
+      gPen=true; gDownTime=now; gStartPos={x:cx,y:cy}; gPrev={x:cx,y:cy};
+      inkAt(cx,cy,0.5);
+      spawnFlower(cx,cy); spawnFlower(cx+rand(22),cy+rand(22)); spawnFlower(cx-rand(22),cy-rand(22));
+      setGStatus('捏合中 · 移动指尖作画');
+    } else {                                            // 拖动画线
+      inkAt(cx,cy,0.5);
+      if(gPrev){ const d=Math.hypot(cx-gPrev.x,cy-gPrev.y);
+        if(d>48){ spawnFlower(cx+rand(8),cy+rand(8)); gPrev={x:cx,y:cy}; } }
+    }
+  } else {                                              // 张开手掌
+    if(gPen){                                           // 抬笔，判断轻捏
+      const moved=gStartPos?Math.hypot(cx-gStartPos.x,cy-gStartPos.y):999;
+      const dur=now-gDownTime;
+      if(moved<40 && dur<400){
+        spawnFlower(cx,cy); spawnFlower(cx+rand(18),cy+rand(18)); spawnFlower(cx-rand(18),cy-rand(18));
+      }
+      gPen=false; gPrev=null;
+    }
+    setGStatus('张开手掌 · 捏合落笔');
+  }
+}
+async function startGesture(){
+  const btn=document.getElementById('btnGesture');
+  try{
+    setGStatus('加载手势模型…');
+    const base=await loadMediaPipe();
+    if(!gVideo){
+      gVideo=document.getElementById('cam');
+      gPreview=document.getElementById('preview');
+    }
+    const hands=new Hands({locateFile:f=>`${base}/@mediapipe/hands/${f}`});
+    hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.6,minTrackingConfidence:0.6});
+    hands.onResults(onHandResults);
+    camera=new Camera(gVideo,{onFrame:async()=>{ await hands.send({image:gVideo}); },width:640,height:480});
+    gestureMode=true; gestureOn=true; handsReady=true;
+    document.getElementById('camwrap').classList.add('on');
+    btn.classList.add('armed'); btn.textContent='关闭手势';
+    await camera.start();
+    setGStatus('已开启 · 捏合手指作画');
+    if(!hinted){ hinted=true; hideHint(); }
+  }catch(e){
+    gestureOn=false; gestureMode=false; handsReady=false;
+    setGStatus('手势不可用：'+(e.message||e)+'（可用鼠标/触摸）');
+    btn.classList.remove('armed'); btn.textContent='手势模式';
+  }
+}
+function stopGesture(){
+  gestureOn=false; gestureMode=false; lastTip=null; gPen=false;
+  if(camera){ try{camera.stop();}catch(e){} camera=null; }
+  const w=document.getElementById('camwrap'); if(w) w.classList.remove('on');
+  const btn=document.getElementById('btnGesture');
+  if(btn){ btn.classList.remove('armed'); btn.textContent='手势模式'; }
+  setGStatus('手势：未开启');
+}
+document.getElementById('btnGesture').addEventListener('click', async ()=>{
+  if(gestureOn){ stopGesture(); return; }
+  document.getElementById('btnGesture').textContent='开启中…';
+  await startGesture();
+});
+
+/* ---------- 背景轻音乐（Web Audio 实时生成） ---------- */
+let audioOn=false, audioCtx=null, master=null, melodyTimer=null, lastChime=0;
+const PENTA=[0,2,4,7,9,12,14,16];           // 五声音阶（宫商角徵羽 + 八度）
+function mtof(m){ return 440*Math.pow(2,(m-69)/12); }
+function makeReverb(ctx){
+  const len=Math.floor(ctx.sampleRate*2.4);
+  const buf=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){ const d=buf.getChannelData(ch);
+    for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); } }
+  const cv=ctx.createConvolver(); cv.buffer=buf; return cv;
+}
+function initAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  audioCtx=new AC();
+  master=audioCtx.createGain(); master.gain.value=0;
+  const rev=makeReverb(audioCtx);
+  const wet=audioCtx.createGain(); wet.gain.value=0.4;
+  master.connect(audioCtx.destination);
+  master.connect(rev); rev.connect(wet); wet.connect(audioCtx.destination);
+  // 低音 drone 铺底
+  const drone=audioCtx.createGain(); drone.gain.value=0.05; drone.connect(master);
+  [48,55,60].forEach((m,i)=>{                 // C3 / G3 / C4
+    const o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=mtof(m);
+    const g=audioCtx.createGain(); g.gain.value=i===2?0.5:1;
+    o.connect(g); g.connect(drone); o.start();
+  });
+}
+function tone(freq,t,dur,vol,type){
+  const o=audioCtx.createOscillator(); o.type=type||'sine'; o.frequency.value=freq;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+dur+0.05);
+}
+function scheduleMelody(){
+  if(!audioOn) return;
+  const m=60+PENTA[(Math.random()*PENTA.length)|0]+(Math.random()<0.3?12:0); // 以 C4 为根
+  const t=audioCtx.currentTime+0.05;
+  tone(mtof(m), t, 2.4, 0.10, 'triangle');
+  if(Math.random()<0.45) tone(mtof(m+(Math.random()<0.5?4:7)), t+0.12, 2.0, 0.06, 'sine');
+  melodyTimer=setTimeout(scheduleMelody, 900+Math.random()*1700);
+}
+function playChime(){                           // 落花时的轻柔风铃（节流）
+  if(!audioOn||!audioCtx) return;
+  const now=audioCtx.currentTime;
+  if(now-lastChime<0.35) return;
+  lastChime=now;
+  const m=72+PENTA[(Math.random()*PENTA.length)|0];
+  tone(mtof(m), now, 0.9, 0.045, 'sine');
+}
+document.getElementById('btnMusic').addEventListener('click', ()=>{
+  const btn=document.getElementById('btnMusic');
+  if(!audioCtx) initAudio();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  if(!audioOn){
+    audioOn=true;
+    master.gain.cancelScheduledValues(audioCtx.currentTime);
+    master.gain.linearRampToValueAtTime(0.9, audioCtx.currentTime+1.2);
+    scheduleMelody();
+    btn.classList.add('armed'); btn.textContent='♪关';
+  } else {
+    audioOn=false;
+    master.gain.cancelScheduledValues(audioCtx.currentTime);
+    master.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime+0.8);
+    clearTimeout(melodyTimer);
+    btn.classList.remove('armed'); btn.textContent='♪音乐';
+  }
+});
+
+/* ---------- 启动 ---------- */
+window.addEventListener('resize',debounce(resize,200));
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

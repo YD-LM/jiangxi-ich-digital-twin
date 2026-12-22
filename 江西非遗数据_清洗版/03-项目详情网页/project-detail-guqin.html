@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>南昌古琴 · 江西古琴艺术 | 江西文脉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+--paper-0:#f8f3ea;
+--paper-1:#efe7d6;
+--paper-2:#e8ddc7;
+--ink:#33291c;
+--ink-soft:#6b5d49;
+--gold:#9a7434;
+--gold-soft:#c8a45c;
+--string:#8a6d3b;
+--line:rgba(154,116,52,.22);
+--jade:#4A7C6F;
+--terracotta:#C4654A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+font-family:"Noto Serif SC",serif;
+background:
+radial-gradient(120% 70% at 50% -10%, #fbf7ef 0%, var(--paper-0) 55%),
+var(--paper-1);
+color:var(--ink);
+overflow-x:hidden;
+padding-top:56px;
+}
+/* ===== 站点导航（接入江西文脉）===== */
+.navbar{
+position:fixed;top:0;left:0;width:100%;height:56px;
+background:rgba(248,243,234,.9);z-index:1000;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 40px;transition:background .3s ease,box-shadow .3s ease;backdrop-filter:blur(8px);
+border-bottom:1px solid rgba(180,160,140,.18);
+}
+.navbar.scrolled{background:rgba(248,243,234,.97);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.navbar .logo{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:4px;white-space:nowrap;cursor:pointer;}
+.navbar .nav-links{display:flex;gap:28px;}
+.navbar .nav-links li{position:relative;list-style:none;}
+.navbar .nav-links a{
+color:var(--ink);font-size:15px;padding:6px 0;text-decoration:none;transition:color .2s ease;display:block;
+}
+.navbar .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--gold);transition:width .2s ease;}
+.navbar .nav-links a:hover{color:var(--gold);}
+.navbar .nav-links a:hover::after{width:100%;}
+.navbar .nav-links a.active{color:var(--gold);}
+.navbar .nav-links a.active::after{width:100%;}
+.calendar-bar{display:flex;align-items:center;background:rgba(255,255,255,.62);border-radius:6px;padding:6px 12px;color:#6b5a45;font-size:13px;border:1px solid rgba(180,160,140,.22);flex-shrink:0;white-space:nowrap;}
+.calendar-bar .cal-item{display:inline-block;text-align:center;vertical-align:middle;line-height:1;flex-shrink:0;}
+.calendar-bar .cal-sep{color:rgba(180,160,140,.45);display:inline-block;text-align:center;width:10px;flex-shrink:0;}
+.calendar-bar .cal-date{font-weight:600;letter-spacing:1px;width:96px;}
+.calendar-bar .cal-week{color:#8a7355;width:56px;}
+.calendar-bar .cal-lunar{color:#9a8a7a;width:76px;}
+.calendar-bar .cal-term{color:var(--gold);font-weight:600;width:48px;}
+.calendar-bar .cal-time{font-family:"Courier New",monospace;color:var(--ink);font-weight:600;width:70px;}
+.calendar-bar .cal-icon{font-size:15px;width:22px;text-align:center;display:inline-block;vertical-align:middle;flex-shrink:0;}
+.menu-toggle{display:none;cursor:pointer;font-size:24px;color:var(--gold);}
+@media (max-width:768px){
+.navbar{padding:0 16px;}
+.navbar .nav-links{display:none;position:fixed;top:56px;left:0;right:0;flex-direction:column;background:rgba(248,243,234,.98);padding:16px 20px;gap:0;border-bottom:1px solid rgba(180,160,140,.22);}
+.navbar .nav-links.open{display:flex;}
+.navbar .nav-links li{width:100%;}
+.navbar .nav-links a{display:block;padding:12px 0;}
+.menu-toggle{display:block;}
+.calendar-bar{font-size:11px;padding:4px 8px;gap:6px;}
+.calendar-bar .cal-week{display:none;}
+}
+
+/* ===== 返回链接 ===== */
+.back-link{
+display:inline-flex;align-items:center;gap:6px;
+margin:22px auto 0;padding:8px 18px;border-radius:30px;
+background:rgba(154,116,52,.1);color:var(--gold);text-decoration:none;
+font-size:14px;letter-spacing:1px;border:1px solid var(--line);
+transition:background .2s,transform .2s;
+}
+.back-link:hover{background:rgba(154,116,52,.18);transform:translateX(-3px);}
+
+/* ===== 主区域 ===== */
+main{max-width:980px;margin:0 auto;padding:0 18px 40px;}
+.hero{text-align:center;padding:18px 0 4px;}
+.hero .seal{
+display:inline-block;width:56px;height:56px;line-height:56px;border-radius:8px;
+background:linear-gradient(160deg,var(--terracotta),var(--gold));color:#fff7e8;
+font-size:22px;font-weight:700;letter-spacing:2px;margin-bottom:14px;
+box-shadow:0 6px 20px rgba(154,116,52,.3);transform:rotate(-3deg);
+}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:6px;color:var(--ink);}
+.hero .subtitle{font-size:14px;color:var(--ink-soft);letter-spacing:3px;margin-top:6px;}
+.level-badge{
+display:inline-block;margin-top:14px;padding:5px 16px;border-radius:20px;
+font-size:13px;letter-spacing:1px;color:#fff;background:var(--jade);
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;}
+.hero-meta span{font-size:13px;padding:6px 13px;border-radius:8px;background:rgba(27,58,92,.06);color:#5a4d3a;border:1px solid rgba(154,116,52,.15);}
+
+/* ===== 古琴交互舞台 ===== */
+.stage-wrap{margin:26px 0 8px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.stage-title{font-size:18px;font-weight:700;letter-spacing:3px;color:var(--ink);display:flex;align-items:center;gap:10px;}
+.stage-title::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(var(--terracotta),var(--gold));}
+.status{font-size:14px;color:var(--gold);letter-spacing:2px;min-width:80px;text-align:right;}
+.stage{
+position:relative;width:100%;height:46vh;min-height:250px;
+background:linear-gradient(180deg,rgba(255,252,245,.5),rgba(232,221,199,.35));
+border:1px solid var(--line);border-radius:16px;overflow:hidden;
+box-shadow:0 14px 40px rgba(120,90,40,.10);
+}
+canvas.overlay{width:100%;height:100%;display:block;touch-action:none;cursor:pointer;}
+.hint{text-align:center;font-size:13px;letter-spacing:2px;color:var(--ink-soft);margin-top:10px;}
+.hint b{color:var(--gold);font-weight:600;}
+
+/* ===== 内容区块 ===== */
+.block{margin-top:42px;}
+.section-title{font-size:23px;font-weight:700;color:var(--ink);margin-bottom:18px;padding-left:14px;position:relative;letter-spacing:2px;}
+.section-title::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:linear-gradient(var(--terracotta),var(--gold));}
+.intro{
+background:rgba(255,252,245,.72);border:1px solid var(--line);border-radius:14px;
+padding:26px 28px 30px;box-shadow:0 14px 40px rgba(120,90,40,.10);
+}
+.intro p{font-size:15px;line-height:2;color:var(--ink-soft);letter-spacing:.4px;margin-bottom:14px;text-align:justify;}
+.intro p b{color:var(--ink);font-weight:600;}
+.badges{margin:6px 0 16px;font-size:12.5px;letter-spacing:1.5px;color:var(--gold);display:flex;flex-wrap:wrap;gap:10px;}
+.badges span{border:1px solid var(--line);border-radius:20px;padding:4px 13px;background:rgba(200,164,92,.08);}
+.intro ul{list-style:none;margin:6px 0 4px;display:grid;gap:10px;}
+.intro li{font-size:14px;line-height:1.8;color:var(--ink-soft);padding-left:20px;position:relative;}
+.intro li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--gold-soft);}
+.note{margin-top:16px;font-size:12.5px;color:var(--ink-soft);letter-spacing:1px;border-top:1px dashed var(--line);padding-top:14px;}
+
+/* 数据详情 */
+.intro-text{font-size:16px;line-height:2;color:var(--ink-soft);background:rgba(255,252,245,.72);border:1px solid var(--line);border-radius:16px;padding:26px 30px;box-shadow:0 8px 26px rgba(44,36,22,.06);text-align:justify;}
+.detail-content{font-size:16px;line-height:2;color:var(--ink-soft);background:rgba(255,252,245,.72);border:1px solid var(--line);border-radius:16px;padding:26px 30px;box-shadow:0 8px 26px rgba(44,36,22,.06);}
+.detail-content p{margin-bottom:14px;text-align:justify;}
+.detail-content img{max-width:100%;height:auto;border-radius:12px;margin:12px 0;display:block;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(44,36,22,.08);transition:transform .3s;}
+.gallery img:hover{transform:translateY(-4px) scale(1.02);}
+
+footer{text-align:center;font-size:12px;color:var(--ink-soft);letter-spacing:2px;padding:30px 0 40px;}
+
+/* 提示气泡 */
+.toast{
+position:fixed;top:18px;left:50%;transform:translateX(-50%) scale(.9);
+z-index:50;padding:10px 26px;border:1px solid var(--gold);border-radius:6px;
+background:rgba(248,243,234,.92);color:var(--gold);font-size:17px;letter-spacing:5px;
+opacity:0;transition:.18s;pointer-events:none;box-shadow:0 8px 24px rgba(120,90,40,.18);
+}
+.toast.show{opacity:1;transform:translateX(-50%) scale(1);}
+</style>
+</head>
+<body data-nav="projects">
+
+<div id="site-navbar"></div>
+
+<main>
+  <a class="back-link" href="../projects.html">‹ 返回非遗名录</a>
+
+  <!-- 头部 -->
+  <header class="hero">
+    <div class="seal">琴</div>
+    <h1>南昌古琴</h1>
+    <div class="subtitle">江西古琴艺术 · 江西文脉</div>
+    <div><span class="level-badge">省级 · 非物质文化遗产</span></div>
+    <div class="hero-meta">
+      <span>编号 5-Ⅱ-2</span>
+      <span>类别 传统音乐</span>
+      <span>批次 第五批</span>
+      <span>城市 南昌市</span>
+      <span>申报单位 青山湖区</span>
+    </div>
+  </header>
+
+  <!-- 交互舞台 -->
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div class="stage-title">指尖拨弦 · 聆听古琴</div>
+      <div class="status" id="gestureLabel">—</div>
+    </div>
+    <div class="stage">
+      <canvas id="overlay" class="overlay"></canvas>
+    </div>
+    <p class="hint">点击或触摸上方任意一根<b>琴弦</b>即可发声　|　也可按键盘 <b>1–7</b> 试音</p>
+  </section>
+
+  <!-- 南昌古琴 · 非遗介绍 -->
+  <section class="block">
+    <h2 class="section-title">南昌古琴 · 非物质文化遗产</h2>
+    <div class="intro">
+      <div class="badges">
+        <span>国家级非物质文化遗产 · 2006</span>
+        <span>联合国教科文组织人类非遗 · 2003</span>
+        <span>南昌市代表性项目 · 江西古琴艺术</span>
+      </div>
+      <p>
+        古琴，又称瑶琴、七弦琴，位列“琴棋书画”四艺之首，是中国历史最悠久、艺术水准最高的弹弦乐器之一。
+        2003 年 11 月，中国古琴艺术被联合国教科文组织列入“人类口述和非物质遗产代表作”；2006 年 5 月，列入
+        <b>第一批国家级非物质文化遗产名录（项目编号 Ⅱ-34）</b>。古琴以七弦十三徽为体，琴长三尺六寸五分象征一年天数，
+        十三徽对应十二个月加一闰月，将“天人合一”的哲学凝于方寸之间。
+      </p>
+      <p>
+        在南昌，古琴艺术同样文脉悠长、薪火相传。<b>“江西古琴艺术”已列入南昌市非物质文化遗产代表性项目</b>，
+        并拥有市级代表性传承人（如赵梦瑶）。江西省非物质文化遗产“江西古琴艺术”代表性传承人、江西省古琴学会会长
+        <b>海月</b>，师承广陵派梅氏琴学，在南昌青山湖畔的“一脉琴社”潜心传习。此外，南昌<b>湾里“斫琴技艺”</b>
+        亦列入市级非遗，从选材、制胚到髹漆、装配，延续着千年手工制琴之道。
+      </p>
+      <p>近年来，南昌以“非遗，让生活更美好”为主题，让古琴走入更广阔的舞台：</p>
+      <ul>
+        <li>2025 年“文化和自然遗产日”，“<b>滕王阁·弦音雅会</b>”在江南名楼奏响《山居吟》《阳关三叠》《平沙落雁》《酒狂》等传世琴曲，让豫章文脉被重新听见。</li>
+        <li>“意在无声处”主题活动走进八大山人纪念馆，以琴学典藏对话笔墨丹青，构建古琴与书画的当代表达。</li>
+        <li>江西省古琴学会持续举办公益雅集、讲座与进校园活动，使古琴成为连接南昌历史记忆与当代生活的一缕清音。</li>
+      </ul>
+      <p class="note">本页为互动演示：点击或触摸上方琴弦，即可聆听以 Web Audio 合成的古琴拨弦之声（正调七弦：C D F G A c d）。</p>
+    </div>
+  </section>
+
+  <!-- 数据详情（来自非遗数据库，在线时自动填充） -->
+  <section class="block">
+    <h2 class="section-title">项目数据 · 官方记录</h2>
+    <p class="intro-text" id="dataIntro">正在从江西省非物质文化遗产数字博物馆载入项目简介…</p>
+  </section>
+
+  <section class="block" id="detailBlock">
+    <h2 class="section-title">详细介绍</h2>
+    <div class="detail-content" id="dataDetail"></div>
+  </section>
+
+  <section class="block" id="galleryBlock">
+    <h2 class="section-title">图集</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<footer>赣江之畔 · 豫章雅韵 · 古琴清音</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ====================== 基础元素 ====================== */
+const canvas  = document.getElementById('overlay');
+const ctx     = canvas.getContext('2d');
+const labelEl = document.getElementById('gestureLabel');
+const toastEl = document.getElementById('toast');
+
+let W = 0, H = 0;
+const N_STRING = 7;
+const stringYs = new Array(N_STRING).fill(0);
+let bodyRect = {x:0,y:0,w:0,h:0};
+
+/* ====================== 音频（合成古琴拨弦声） ======================
+   正调七弦音高（C 调，低→高）：C3 D3 F3 G3 A3 C4 D4 */
+let audioCtx = null;
+const STRING_FREQ = [130.81, 146.83, 174.61, 196.00, 220.00, 261.63, 293.66];
+
+function initAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function pluck(freq){
+  if(!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const master = audioCtx.createGain();
+  master.gain.value = 0.85;
+  master.connect(audioCtx.destination);
+
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.setValueAtTime(2800, t);
+  lp.frequency.exponentialRampToValueAtTime(900, t + 1.3);
+  lp.Q.value = 0.6;
+  lp.connect(master);
+
+  const partials = [
+    {m:1.0, g:0.62, d:2.4},
+    {m:2.0, g:0.30, d:1.5},
+    {m:3.0, g:0.16, d:0.95},
+    {m:4.2, g:0.09, d:0.55},
+    {m:5.4, g:0.05, d:0.35}
+  ];
+  partials.forEach(p=>{
+    const o = audioCtx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(freq * p.m, t);
+    o.frequency.exponentialRampToValueAtTime(freq * p.m * 0.996, t + 0.05);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(p.g, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + p.d);
+    o.connect(g); g.connect(lp);
+    o.start(t); o.stop(t + p.d + 0.05);
+  });
+
+  const dur = 0.05;
+  const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+  const ch = buf.getChannelData(0);
+  for(let i=0;i<ch.length;i++){ ch[i] = (Math.random()*2-1) * (1 - i/ch.length); }
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buf;
+  const ng = audioCtx.createGain();
+  ng.gain.value = 0.18;
+  const nf = audioCtx.createBiquadFilter();
+  nf.type = 'bandpass'; nf.frequency.value = 2200;
+  noise.connect(nf); nf.connect(ng); ng.connect(master);
+  noise.start(t); noise.stop(t + dur);
+}
+
+/* ====================== 画布尺寸 & 琴弦布局 ====================== */
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width  = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  computeLayout();
+}
+function computeLayout(){
+  let bw = Math.min(W * 0.94, H * 3.4);
+  let bh = bw / 6.0;
+  bh = Math.max(bh, H * 0.22);
+  bw = bh * 6.0;
+  const bx = (W - bw) / 2;
+  const by = (H - bh) / 2;
+  bodyRect = {x:bx, y:by, w:bw, h:bh};
+  const padTop = bh * 0.34, padBot = bh * 0.20;
+  const sTop = by + padTop, sBot = by + bh - padBot;
+  for(let i=0;i<N_STRING;i++){
+    stringYs[i] = sTop + (sBot - sTop) * (i / (N_STRING - 1));
+  }
+}
+window.addEventListener('resize', resize);
+
+/* ====================== 绘制：古琴琴身与七弦 ====================== */
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+const pluckedAt = new Array(N_STRING).fill(-1);
+
+function drawGuqinBody(bx,by,bw,bh){
+  const r = Math.min(bh*0.20, bw*0.05);
+  roundRect(bx, by, bw, bh, r);
+}
+function drawHui(x, y, rad){
+  const g = ctx.createRadialGradient(x-rad*0.3, y-rad*0.3, rad*0.2, x, y, rad);
+  g.addColorStop(0, '#fff8e8');
+  g.addColorStop(.55, '#ecdcab');
+  g.addColorStop(1, '#b69a62');
+  ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI*2);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(80,55,25,.45)'; ctx.lineWidth = 0.8; ctx.stroke();
+}
+
+function drawGuqin(){
+  const {x:bx,y:by,w:bw,h:bh} = bodyRect;
+  const stringStartX = bx + bw*0.075;
+  const stringEndX   = bx + bw*0.935;
+
+  // 1) 琴身投影 + 木质底色
+  ctx.save();
+  ctx.shadowColor = 'rgba(70,50,20,.35)';
+  ctx.shadowBlur = 38;
+  ctx.shadowOffsetY = 16;
+  drawGuqinBody(bx, by, bw, bh);
+  const grd = ctx.createLinearGradient(bx, by, bx, by+bh);
+  grd.addColorStop(0,    '#5b3e23');
+  grd.addColorStop(0.16, '#7c5430');
+  grd.addColorStop(0.5,  '#6c4828');
+  grd.addColorStop(0.84, '#4d331d');
+  grd.addColorStop(1,    '#3a2615');
+  ctx.fillStyle = grd; ctx.fill();
+  ctx.restore();
+
+  // 2) 面板细节（裁剪在琴身内）
+  ctx.save();
+  drawGuqinBody(bx, by, bw, bh); ctx.clip();
+  const hi = ctx.createLinearGradient(bx, by, bx, by+bh*0.55);
+  hi.addColorStop(0, 'rgba(255,230,185,.24)');
+  hi.addColorStop(1, 'rgba(255,230,185,0)');
+  ctx.fillStyle = hi; ctx.fillRect(bx, by, bw, bh*0.55);
+  ctx.strokeStyle = 'rgba(38,22,11,.16)';
+  ctx.lineWidth = 1;
+  for(let i=0;i<16;i++){
+    const yy = by + bh*(0.06 + 0.88*i/15);
+    ctx.beginPath();
+    ctx.moveTo(bx, yy);
+    for(let xx=bx; xx<=bx+bw; xx+=18){
+      const off = Math.sin((xx/bw)*Math.PI*3.2 + i*0.7) * (bh*0.013);
+      ctx.lineTo(xx, yy+off);
+    }
+    ctx.stroke();
+  }
+  const kx = stringStartX - bw*0.018;
+  for(let i=0;i<N_STRING;i++){
+    ctx.beginPath();
+    ctx.arc(kx, stringYs[i], Math.max(1.4, bh*0.012), 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(20,12,6,.7)';
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 3) 岳山（头端起弦玉梁）
+  const yx = stringStartX - bw*0.030, yw = bw*0.024;
+  const yg = ctx.createLinearGradient(0, by+bh*0.10, 0, by+bh*0.90);
+  yg.addColorStop(0, '#f4e4be'); yg.addColorStop(.5, '#d8bf86'); yg.addColorStop(1, '#b3975b');
+  ctx.fillStyle = yg;
+  roundRect(yx, by+bh*0.10, yw, bh*0.80, yw*0.5); ctx.fill();
+  ctx.strokeStyle = 'rgba(80,55,25,.4)'; ctx.lineWidth = 1; ctx.stroke();
+
+  // 4) 龙龈（尾端收弦）
+  const lx = stringEndX + bw*0.008;
+  ctx.fillStyle = '#c8a45c';
+  roundRect(lx, by+bh*0.22, bw*0.014, bh*0.56, bw*0.007); ctx.fill();
+
+  // 5) 十三徽（螺钿徽位，按真实泛音比例排布）
+  const huiFrac = [1/8,1/6,1/5,1/4,1/3,2/5,1/2,3/5,2/3,3/4,4/5,5/6,7/8];
+  const huiY = by + bh*0.13;
+  const huiR = Math.max(2.6, bh*0.038);
+  for(const f of huiFrac){
+    const hx = stringStartX + f*(stringEndX - stringStartX);
+    drawHui(hx, huiY, huiR);
+  }
+
+  // 6) 七弦
+  for(let i=0;i<N_STRING;i++){
+    const y = stringYs[i];
+    const since = performance.now() - pluckedAt[i];
+    const glow = since >= 0 && since < 750 ? (1 - since/750) : 0;
+    const sw = 2.4 - i*0.20;
+    ctx.lineWidth = sw;
+    ctx.strokeStyle = 'rgba(228,214,184,'+(0.55+0.10*glow)+')';
+    ctx.beginPath(); ctx.moveTo(stringStartX, y); ctx.lineTo(stringEndX, y); ctx.stroke();
+    ctx.lineWidth = Math.max(0.6, sw*0.3);
+    ctx.strokeStyle = 'rgba(255,245,220,.35)';
+    ctx.beginPath(); ctx.moveTo(stringStartX, y-sw*0.4); ctx.lineTo(stringEndX, y-sw*0.4); ctx.stroke();
+    if(glow > 0){
+      ctx.save();
+      ctx.shadowColor = 'rgba(200,150,60,'+glow+')';
+      ctx.shadowBlur = 20*glow;
+      ctx.lineWidth = sw + 3*glow;
+      ctx.strokeStyle = 'rgba(214,164,72,'+(0.55+0.45*glow)+')';
+      ctx.beginPath(); ctx.moveTo(stringStartX, y); ctx.lineTo(stringEndX, y); ctx.stroke();
+      const r = since/750;
+      ctx.globalAlpha = (1-r)*0.55;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(200,150,60,.9)';
+      ctx.beginPath();
+      ctx.ellipse((stringStartX+stringEndX)/2, y, bw*0.46*r+4, 6+10*r, 0, 0, Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+/* ====================== 点击 / 触摸 拨弦 ====================== */
+function nearestStringFromY(y){
+  let best=0, bestD=Infinity;
+  for(let i=0;i<N_STRING;i++){ const d=Math.abs(y-stringYs[i]); if(d<bestD){bestD=d;best=i;} }
+  return best;
+}
+function pluckAt(clientX, clientY){
+  initAudio();
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const b = bodyRect, m = 34;
+  if(x < b.x-m || x > b.x+b.w+m || y < b.y-m || y > b.y+b.h+m) return;
+  const s = nearestStringFromY(y);
+  pluck(STRING_FREQ[s]);
+  pluckedAt[s] = performance.now();
+  showToast('第 ' + (s+1) + ' 弦');
+  labelEl.textContent = '第 ' + (s+1) + ' 弦';
+}
+canvas.addEventListener('pointerdown', (e)=>{ e.preventDefault(); pluckAt(e.clientX, e.clientY); });
+window.addEventListener('keydown', (e)=>{
+  const n = parseInt(e.key, 10);
+  if(n>=1 && n<=7){
+    initAudio();
+    const s = n-1;
+    pluck(STRING_FREQ[s]);
+    pluckedAt[s] = performance.now();
+    showToast('第 ' + n + ' 弦');
+    labelEl.textContent = '第 ' + n + ' 弦';
+  }
+});
+
+/* ====================== 提示气泡 ====================== */
+let toastTimer = null;
+function showToast(text){
+  toastEl.textContent = text;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 650);
+}
+
+/* ====================== 渲染主循环 ====================== */
+function loop(){
+  ctx.clearRect(0, 0, W, H);
+  drawGuqin();
+  requestAnimationFrame(loop);
+}
+
+/* ====================== 初始化 ====================== */
+resize();
+loop();
+
+/* ====================== 载入官方数据（在线时） ====================== */
+(function loadOfficialData(){
+  fetch('../01-非遗项目/江西省全部非遗项目.json')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(data){
+      const item = data.find(function(d){ return String(d.id)==='550'; })
+                || data.find(function(d){ return d['名称']==='江西古琴艺术'; });
+      if(!item) return;
+      // 简介
+      const introEl = document.getElementById('dataIntro');
+      if(item['简介']) introEl.textContent = item['简介'];
+      // 详细介绍（富文本，补全 jxich 域名）
+      const detail = (item['详情HTML']||'').replace(/src=["']\/uploads\//g, 'src="https://www.jxich.cn/uploads/');
+      const detailEl = document.getElementById('dataDetail');
+      const detailBlock = document.getElementById('detailBlock');
+      if(detail && detail.replace(/<[^>]*>/g,'').trim()){
+        detailEl.innerHTML = detail;
+        detailBlock.classList.remove('hidden');
+      } else {
+        detailBlock.classList.add('hidden');
+      }
+      // 图集
+      const imgs = item['图片'] || [];
+      const gallery = document.getElementById('gallery');
+      const galleryBlock = document.getElementById('galleryBlock');
+      if(imgs.length){
+        gallery.innerHTML = imgs.map(function(im){
+          const u = im.url || '';
+          return u ? '<img src="'+u+'" alt="江西古琴艺术" loading="lazy" onerror="this.style.display=\'none\'">'
+                   : '';
+        }).join('');
+        galleryBlock.classList.remove('hidden');
+      } else {
+        galleryBlock.classList.add('hidden');
+      }
+    })
+    .catch(function(){
+      // 离线或读取失败时保留默认文案，不影响交互体验
+      const introEl = document.getElementById('dataIntro');
+      introEl.textContent = '江西古琴艺术为江西省省级非物质文化遗产，是南昌文脉的重要组成部分。点击上方琴弦，即可在线聆听古琴清音。';
+    });
+})();
+</script>
+
+<!-- 站点导航（接入江西文脉：导航栏 + 页脚 + 智能体） -->
+<script src="../shared.js"></script>
+</body>
+</html>

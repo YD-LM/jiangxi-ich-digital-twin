@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>指尖瓷花绽放</title>
+<style>
+  :root{
+    --bg:#070b0f; --porcelain:#f4efe6; --celadon:#7fd1c1; --celadon-soft:rgba(127,209,193,.35);
+    --bloom:#f3c6d6; --line:rgba(244,239,230,.14); --dim:rgba(244,239,230,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg)}
+  body{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; color:var(--porcelain);
+    background:
+      radial-gradient(1200px 700px at 50% 6%,rgba(127,209,193,.10),transparent 60%),
+      radial-gradient(900px 600px at 50% 102%,rgba(243,198,214,.07),transparent 55%),
+      var(--bg);
+    height:100%; display:flex; flex-direction:column; align-items:center;
+  }
+  .title{
+    margin-top:4.5vh;font-size:clamp(22px,3.4vw,40px);font-weight:600;letter-spacing:.35em;text-indent:.35em;
+    background:linear-gradient(90deg,var(--porcelain),var(--celadon),var(--porcelain));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 30px rgba(127,209,193,.22);
+  }
+  .stage{ flex:1;width:100%;position:relative;display:flex;align-items:center;justify-content:center;padding:3vh 4vw; }
+  .mainvid{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;
+    background:#000;opacity:0;transition:opacity .35s;pointer-events:none;
+    box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6),0 0 120px rgba(127,209,193,.10);
+  }
+  .mainvid.show{opacity:1}
+  .annos{position:fixed;bottom:5vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 6vw;pointer-events:none;}
+  .anno{
+    font-size:clamp(14px,1.6vw,20px);letter-spacing:.18em;padding:10px 22px;border-radius:999px;
+    border:1px solid var(--line);color:var(--dim);transition:.35s;backdrop-filter:blur(4px);
+  }
+  .anno.open.active{color:var(--bloom);border-color:rgba(243,198,214,.6);box-shadow:0 0 30px rgba(243,198,214,.35);text-shadow:0 0 18px rgba(243,198,214,.5)}
+  .anno.closed.active{color:var(--celadon);border-color:var(--celadon-soft);box-shadow:0 0 30px rgba(127,209,193,.35);text-shadow:0 0 18px rgba(127,209,193,.5)}
+  .startcue{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(7,11,15,.35);backdrop-filter:blur(2px);z-index:5}
+  .ring{width:90px;height:90px;border-radius:50%;border:1px solid var(--celadon-soft);position:relative}
+  .ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--celadon);animation:pulse 2s ease-out infinite}
+  .ring::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--celadon);box-shadow:0 0 20px var(--celadon)}
+  .startcue .tip{position:absolute;bottom:30%;font-size:14px;letter-spacing:.2em;color:var(--dim)}
+  @keyframes pulse{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  .started .startcue{display:none}
+  video#cam{position:fixed;top:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none;}
+  .pip{position:fixed;right:20px;bottom:calc(5vh + 4px);width:260px;z-index:8;border-radius:14px;overflow:hidden;border:1px solid var(--celadon-soft);box-shadow:0 12px 40px rgba(0,0,0,.5);background:#000;cursor:pointer;}
+  .pip canvas{display:block;width:100%;height:auto;background:#0a0f14}
+  .pip .pipbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;background:rgba(7,11,15,.9);font-size:12px;letter-spacing:.05em;}
+  .pip .pipbar .st{color:var(--dim);word-break:break-all}
+  .pip .pipbar .st.ok{color:var(--celadon)}
+  .pip .pipbar .st.err{color:#f87171}
+  .pip .gesture{font-weight:600;white-space:nowrap}
+  .pip .gesture.forward{color:var(--bloom)}
+  .pip .gesture.reverse{color:var(--celadon)}
+  .framenote{position:fixed;top:0;left:0;right:0;z-index:20;display:none;background:rgba(243,198,214,.14);border-bottom:1px solid rgba(243,198,214,.4);color:var(--porcelain);font-size:13px;letter-spacing:.05em;text-align:center;padding:9px 14px;}
+  .framenote a{color:var(--bloom);text-decoration:underline}
+  @media (max-width:640px){ .pip{width:180px;right:12px;bottom:calc(5vh + 60px)} }
+</style>
+</head>
+<body>
+  <div class="title">指尖瓷花绽放</div>
+
+  <div class="stage" id="stage">
+    <video id="videoOpen" class="mainvid show" src="video.mp4" playsinline preload="auto"></video>
+    <video id="videoClose" class="mainvid" src="video_close.mp4" playsinline preload="auto"></video>
+    <div class="startcue" id="startcue">
+      <div class="ring"></div>
+      <div class="tip">点击屏幕开启摄像头</div>
+    </div>
+  </div>
+
+  <div class="annos">
+    <div class="anno open" id="annoOpen">双手张开 · 陶瓷开花</div>
+    <div class="anno closed" id="annoClosed">双手合拢 · 花苞闭合</div>
+  </div>
+
+  <div class="framenote" id="framenote">当前在预览框内，摄像头可能被禁用。请 <a id="openNew" href="#" target="_blank">在新标签页打开</a> 后再点开启。</div>
+
+  <div class="pip" id="pip">
+    <canvas id="pipCanvas" width="320" height="240"></canvas>
+    <div class="pipbar">
+      <span class="st" id="pipStatus">点击画面开启摄像头</span>
+      <span class="gesture" id="pipGesture">—</span>
+    </div>
+  </div>
+
+  <video id="cam" playsinline muted></video>
+
+<script type="module">
+import { HandLandmarker, FilesetResolver } from "./vendor/vision_bundle.js";
+
+const stage     = document.getElementById('stage');
+const videoOpen = document.getElementById('videoOpen');
+const videoClose= document.getElementById('videoClose');
+const annoOpen  = document.getElementById('annoOpen');
+const annoClosed= document.getElementById('annoClosed');
+const pipCanvas = document.getElementById('pipCanvas');
+const pipCtx    = pipCanvas.getContext('2d');
+const pipStatus = document.getElementById('pipStatus');
+const pipGesture= document.getElementById('pipGesture');
+const camEl     = document.getElementById('cam');
+const framenote = document.getElementById('framenote');
+
+let handLandmarker = null, stream = null, currentDir = 'idle', lastTs = 0, modelReady = false;
+
+function setStatus(txt, cls){ pipStatus.textContent = txt; pipStatus.className = 'st' + (cls?(' '+cls):''); }
+if(window.self !== window.top){ framenote.style.display = 'block'; document.getElementById('openNew').href = window.location.href; }
+
+async function initModel(){
+  if(modelReady) return;
+  setStatus('加载识别模型…');
+  const fileset = await FilesetResolver.forVisionTasks("./vendor");
+  handLandmarker = await HandLandmarker.createFromOptions(fileset, {
+    baseOptions:{ modelAssetPath:"./vendor/hand_landmarker.task", delegate:"GPU" },
+    runningMode:"VIDEO", numHands:2,
+    minHandDetectionConfidence:0.5, minHandPresenceConfidence:0.5, minTrackingConfidence:0.5
+  });
+  modelReady = true;
+}
+
+async function startCamera(){
+  if(stream) return;
+  setStatus('请求摄像头权限…');
+  try{ stream = await navigator.mediaDevices.getUserMedia({ video:{ width:640, height:480, facingMode:'user' }, audio:false }); }
+  catch(err){
+    let msg = '摄像头开启失败：' + err.name;
+    if(err.name === 'NotAllowedError') msg = '摄像头权限被拒绝，请在地址栏允许摄像头';
+    else if(err.name === 'NotFoundError') msg = '未找到摄像头设备';
+    else if(err.name === 'NotReadableError') msg = '摄像头被其他程序占用';
+    setStatus(msg, 'err'); console.error(err); return;
+  }
+  camEl.srcObject = stream;
+  try{ await camEl.play(); }catch(e){ console.warn('cam play:', e); }
+  stage.classList.add('started');
+  try{ await initModel(); }catch(e){ setStatus('模型加载失败：' + (e.message||e), 'err'); console.error(e); return; }
+  setStatus('识别中', 'ok');
+  detectLoop();
+}
+
+const HAND_CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+function detectLoop(){
+  if(!handLandmarker || camEl.readyState < 2){ requestAnimationFrame(detectLoop); return; }
+  let ts = performance.now(); if(ts <= lastTs) ts = lastTs + 1; lastTs = ts;
+  let hands = [];
+  try{ const res = handLandmarker.detectForVideo(camEl, ts); hands = res.landmarks || []; }
+  catch(e){ console.warn('detect error:', e); }
+  const openness = hands.map(isOpen);
+  drawPip(hands, openness);
+  decidePlayback(hands.length, openness);
+  requestAnimationFrame(detectLoop);
+}
+
+function drawPip(hands, openness){
+  const W = pipCanvas.width, H = pipCanvas.height;
+  pipCtx.save(); pipCtx.clearRect(0,0,W,H); pipCtx.translate(W,0); pipCtx.scale(-1,1);
+  if(camEl.readyState >= 2) pipCtx.drawImage(camEl,0,0,W,H);
+  pipCtx.restore();
+  const px = p => (1 - p.x) * W, py = p => p.y * H;
+  hands.forEach((lm,i)=>{
+    const open = openness[i], col = open ? '#f3c6d6' : '#7fd1c1';
+    pipCtx.strokeStyle = col; pipCtx.lineWidth = 2;
+    for(const [a,b] of HAND_CONN){ pipCtx.beginPath(); pipCtx.moveTo(px(lm[a]),py(lm[a])); pipCtx.lineTo(px(lm[b]),py(lm[b])); pipCtx.stroke(); }
+    pipCtx.fillStyle = col;
+    for(const p of lm){ pipCtx.beginPath(); pipCtx.arc(px(p),py(p),2.6,0,Math.PI*2); pipCtx.fill(); }
+    pipCtx.fillStyle = col; pipCtx.font = 'bold 14px sans-serif'; pipCtx.textAlign='center';
+    pipCtx.fillText(open?'张开':'握拳', px(lm[0]), py(lm[0])+16);
+  });
+  setStatus(hands.length === 0 ? '识别中 · 未见手' : '识别中 · '+hands.length+' 只手', 'ok');
+}
+
+function fingersUp(lm){ let n=0; for(const [t,p] of [[8,6],[12,10],[16,14],[20,18]]) if(lm[t].y < lm[p].y - 0.015) n++; return n; }
+function isOpen(lm){ return fingersUp(lm) >= 3; }
+
+function decidePlayback(numHands, openness){
+  let dir = 'pause';
+  if(numHands >= 2){
+    const a = openness[0], b = openness[1];
+    if(a && b) dir = 'forward';
+    else if(!a && !b) dir = 'reverse';
+  }
+  applyDirection(dir);
+}
+
+// 双手张开 → 播放开花视频；双手合拢 → 播放闭合视频（均正向播放）
+function applyDirection(dir){
+  if(dir === currentDir) return;
+  currentDir = dir;
+  annoOpen.classList.toggle('active',  dir === 'forward');
+  annoClosed.classList.toggle('active', dir === 'reverse');
+  pipGesture.className = 'gesture' + (dir==='forward'?' forward':dir==='reverse'?' reverse':'');
+  pipGesture.textContent = dir==='forward'?'▶ 开花':dir==='reverse'?'◀ 闭合':'⏸';
+
+  if(dir === 'forward'){
+    showVideo(videoOpen); playFromStartIfEnded(videoOpen); videoClose.pause();
+  } else if(dir === 'reverse'){
+    showVideo(videoClose); playFromStartIfEnded(videoClose); videoOpen.pause();
+  } else {
+    videoOpen.pause(); videoClose.pause();
+  }
+}
+function showVideo(v){ videoOpen.classList.toggle('show', v===videoOpen); videoClose.classList.toggle('show', v===videoClose); }
+function playFromStartIfEnded(v){ if(v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) v.currentTime = 0; v.play().catch(()=>{}); }
+
+// 整页任意点击启动摄像头
+stage.addEventListener('click', startCamera);
+document.getElementById('pip').addEventListener('click', startCamera);
+document.addEventListener('click', startCamera);
+
+initModel().catch(e=>{ setStatus('模型预加载失败', 'err'); console.error(e); });
+</script>
+</body>
+</html>

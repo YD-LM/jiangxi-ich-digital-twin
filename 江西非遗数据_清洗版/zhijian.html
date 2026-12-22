@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>指尖元境 - 江西文脉</title>
+    <link rel="stylesheet" href="shared-nav.css" />
+    <style>
+        /* ===== 浅色主题 ===== */
+        body {
+            background: #f7f3ee;
+            padding-top: 56px;
+        }
+
+        .meta-hall {
+            padding: 60px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .meta-hall-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .meta-hall-title h2 {
+            font-size: 32px;
+            color: #3d2e1e;
+            letter-spacing: 6px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .meta-hall-title p {
+            color: #8a7a6a;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .meta-card {
+            background: #ffffff;
+            border: 1px solid rgba(180, 160, 140, 0.20);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .meta-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.10), 0 0 40px rgba(180, 140, 100, 0.10);
+            border-color: rgba(180, 140, 100, 0.30);
+        }
+
+        .meta-card-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.95);
+            transition: all 0.4s ease;
+        }
+
+        .meta-card:hover .meta-card-img {
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+
+        .meta-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 40%, rgba(245, 240, 235, 0.70) 100%);
+            pointer-events: none;
+        }
+
+        .meta-card-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 20px 20px;
+            z-index: 2;
+        }
+
+        .meta-card-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            background: rgba(180, 140, 100, 0.12);
+            color: #7a5f3e;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(180, 140, 100, 0.15);
+        }
+
+        .meta-card-title {
+            font-size: 20px;
+            color: #2d241c;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .meta-card-desc {
+            font-size: 13px;
+            color: #6a5f50;
+            line-height: 1.7;
+        }
+
+        .meta-card-enter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(180, 140, 100, 0.15);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5a4030;
+            font-size: 22px;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.35s ease;
+            border: 1px solid rgba(180, 140, 100, 0.20);
+            z-index: 3;
+        }
+
+        .meta-card:hover .meta-card-enter {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .meta-hall-hint {
+            text-align: center;
+            color: #9a8a7a;
+            font-size: 13px;
+            letter-spacing: 2px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(180, 160, 140, 0.15);
+        }
+
+        @media (max-width: 900px) {
+            .meta-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        /* ===== 页脚主题覆盖 ===== */
+        .footer {
+            background: #f3eee7;
+            color: #6a5f50;
+            border-top: 1px solid rgba(180,160,140,0.25);
+        }
+        .footer h3 { color: #b0832f; }
+        .footer .copyright { border-top: 1px solid rgba(180,160,140,0.30); color: #8a7a6a; }
+    </style>
+
+</head>
+<body data-nav="zhijian">
+    <div id="site-navbar"></div>
+
+    <div class="meta-hall" id="hallMeta">
+        <div class="meta-hall-title">
+            <h2>指尖元境</h2>
+            <p>手势交互 · 数字化非遗沉浸体验</p>
+        </div>
+
+        <div class="meta-grid">
+            <!-- 1.jpg 夏布绣富春山居图 -->
+            <a class="meta-card" href="https://xiabuxiu.netlify.app/xiabu.html" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/1.jpg" alt="夏布绣" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">夏布绣富春山居图</div>
+                    <div class="meta-card-desc">以黄公望富春山居图为蓝本，万针千线绣成水墨山水。手势交互缩放欣赏刺绣纹理与笔墨意境。</div>
+                </div>
+            </a>
+
+            <!-- 2.jpg 青花瓷花瓶 -->
+            <a class="meta-card" href="https://shimmering-malasada-3cbfde.netlify.app/huaping.html" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/2.jpg" alt="陶瓷花瓶" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">青花瓷花瓶</div>
+                    <div class="meta-card-desc">传统釉下青花工艺，蓝白对比素雅大气。手势交互旋转瓶身，全方位欣赏纹饰与器型之美。</div>
+                </div>
+            </a>
+
+            <!-- 3.jpg 文港毛笔 · 挥毫书写 -->
+            <a class="meta-card" href="https://23beea01ee584aa4bdf2ceb4f872c710.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/3.jpg" alt="文港毛笔" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">书写交互</span>
+                    <div class="meta-card-title">文港毛笔 · 挥毫书写</div>
+                    <div class="meta-card-desc">南昌进贤文港，华夏笔都。光标即为毛笔，起落提按间体验传统书法韵味，字帖临摹智能识别。</div>
+                </div>
+            </a>
+
+            <!-- 4.jpg 指尖瓷绘 -->
+            <a class="meta-card" href="https://8785343aa70a411695ac6c5850f15881.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/4.jpg" alt="指尖瓷绘" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">指尖瓷绘</div>
+                    <div class="meta-card-desc">景德镇传统釉下青花工艺，手势或鼠标操控，在瓷盘上自由绘制青花图案，体验瓷绘艺术的蓝白之美。</div>
+                </div>
+            </a>
+
+            <!-- 5.jpg 瑞昌剪纸 · 十二生肖邮票 -->
+            <a class="meta-card" href="https://ruichangjianzhi.netlify.app/jianzhi.html" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/5.jpg" alt="瑞昌剪纸" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">数字展览</span>
+                    <div class="meta-card-title">瑞昌剪纸 · 十二生肖邮票</div>
+                    <div class="meta-card-desc">瑞昌剪纸非遗数字特展，十二生肖系列邮票。一剪刻红韵，方寸藏岁时，记录十二地支岁月流转。</div>
+                </div>
+            </a>
+
+            <!-- 6.jpg 滕王阁 · 晚霞名楼 -->
+            <a class="meta-card" href="https://5b875dd28e2d453888b65589e552b235.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/6.jpg" alt="滕王阁" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">滕王阁 · 晚霞名楼</div>
+                    <div class="meta-card-desc">西江第一楼，王勃一曲《滕王阁序》千古绝唱。手势交互拼图展开，重温落霞与孤鹜齐飞的盛景。</div>
+                </div>
+            </a>
+
+            <!-- 7.jpg 指尖瓷花绽放 -->
+            <a class="meta-card" href="https://a6f95f1e074b448ab09a506688ebf04d.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/7.jpg" alt="指尖瓷花绽放" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">指尖瓷花绽放</div>
+                    <div class="meta-card-desc">景德镇传统瓷艺，指尖轻触让瓷花缓缓绽放，体验青花与釉彩在掌中盛开之美。</div>
+                </div>
+            </a>
+
+            <!-- 8.jpg 全丰花灯 · 手势推拉 -->
+            <a class="meta-card" href="https://afec2b2cc930419685ba3db226d1f503.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/8.jpg" alt="全丰花灯" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">全丰花灯 · 手势推拉</div>
+                    <div class="meta-card-desc">修水全丰花灯，赣北客家灯彩技艺代表。手势推拉操控花灯舞动，体验灯火阑珊处的民俗之美。</div>
+                </div>
+            </a>
+
+            <!-- 9.jpg 赣县木偶戏 · 手指勾拢 -->
+            <a class="meta-card" href="https://fa3692e918e044478e673c06101b5153.app.codebuddy.work" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/9.jpg" alt="赣县木偶戏" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">赣县木偶戏 · 手指勾拢</div>
+                    <div class="meta-card-desc">赣州赣县提线木偶，赣南客家曲艺瑰宝。手指勾拢触发木偶起舞，镜头捕捉手势随机切出经典片段，体验指尖上的非遗戏剧。</div>
+                </div>
+            </a>
+
+            <!-- 10.jpg 皮影戏 · 手势操控 -->
+            <a class="meta-card" href="https://piying.netlify.app/piying.html" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/10.jpg" alt="皮影戏" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">皮影戏 · 手势操控</div>
+                    <div class="meta-card-desc">以 MediaPipe 手势实时操控皮影人物：左手悟空、右手白骨精，指尖翻飞间演绎西游经典对决。</div>
+                </div>
+            </a>
+
+            <!-- 11 傩戏壁画 · 烛光探秘（nuoxi） -->
+            <a class="meta-card" href="https://nuoxi.netlify.app/nuoxi.html" target="_blank">
+                <img class="meta-card-img" src="04-图片资源/指尖元境/11.jpg" alt="傩戏壁画" />
+                <div class="meta-card-overlay"></div>
+                <div class="meta-card-enter">&#10132;</div>
+                <div class="meta-card-body">
+                    <span class="meta-card-tag">手势交互</span>
+                    <div class="meta-card-title">傩戏壁画 · 烛光探秘</div>
+                    <div class="meta-card-desc">傩戏被誉为「戏剧活化石」。举起手势烛火，照亮千年壁画，唤醒沉睡的傩神。</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="meta-hall-hint">点击卡片即可跳转至对应交互体验页面</div>
+    </div>
+
+    <div id="site-footer"></div>
+    <script src="shared-nav.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: 'agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="agent-ui/agent-widget.css" />
+  <script src="agent-ui/agent-avatar.js"></script>
+  <script src="agent-ui/agent-widget.js"></script>
+</body>
+</html>

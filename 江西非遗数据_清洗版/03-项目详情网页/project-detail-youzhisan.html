@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>婺源油纸伞 · 非遗匠艺</title>
+    <style>
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --ink: #1a1410;
+            --ink-light: #3d3229;
+            --paper: #f7f2e8;
+            --paper-dark: #e8dcc8;
+            --red: #b5342e;
+            --red-light: #d4453a;
+            --gold: #c49a45;
+            --gold-light: #e0c278;
+            --bamboo: #6b8e4e;
+            --bamboo-light: #8aad6a;
+            --stone: #8c8273;
+            --radius: 10px;
+            --shadow-sm: 0 2px 8px rgba(26,20,16,0.08);
+            --shadow-md: 0 6px 24px rgba(26,20,16,0.12);
+            --shadow-lg: 0 12px 40px rgba(26,20,16,0.18);
+            --transition: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", serif;
+            background: linear-gradient(180deg,
+                #d5dde2 0%, #cfd9df 8%, #dce4e8 20%, #e6eae8 35%, #ece8dd 55%, #f0ece2 72%, #f5f1e8 88%, #f7f3e9 100%);
+            color: var(--ink);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 30%, rgba(175,190,200,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 75% 50%, rgba(185,195,200,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 30% at 50% 70%, rgba(200,195,180,0.10) 0%, transparent 50%);
+        }
+
+        /* ============================================
+           HERO — 全屏视频 + 单页相册
+           ============================================ */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(26,20,16,0.25) 0%,
+                rgba(26,20,16,0.1) 40%,
+                rgba(26,20,16,0.45) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* --- 单页翻页相册 --- */
+        .album-book {
+            position: relative;
+            width: 600px;
+            height: 460px;
+            perspective: 1400px;
+            pointer-events: auto;
+            z-index: 10;
+            margin-bottom: 10px;
+        }
+        .book-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .book-container.open {
+            transform: rotateY(-20deg) rotateX(2deg);
+        }
+
+        /* 封面 */
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px 4px 4px 8px;
+            background: linear-gradient(145deg, #5a3d2b, #3d2819);
+            box-shadow: 
+                -8px 8px 40px rgba(0,0,0,0.6),
+                0 0 0 2px rgba(196,154,69,0.3),
+                inset 0 0 60px rgba(0,0,0,0.3);
+            transform: rotateY(0deg);
+            transform-origin: left center;
+            backface-visibility: hidden;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 3px solid #c49a45;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 30px;
+        }
+        .book-container.open .book-cover {
+            transform: rotateY(-160deg);
+        }
+
+        .cover-ornament {
+            width: 85%;
+            height: 75%;
+            border: 3px solid rgba(196,154,69,0.5);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(196,154,69,0.08) 0%, transparent 70%);
+            position: relative;
+        }
+        .cover-ornament::before {
+            content: "◆";
+            position: absolute;
+            top: 12px;
+            font-size: 1.2rem;
+            color: rgba(196,154,69,0.3);
+        }
+        .cover-ornament::after {
+            content: "◆";
+            position: absolute;
+            bottom: 12px;
+            font-size: 1.2rem;
+            color: rgba(196,154,69,0.3);
+        }
+        .cover-title {
+            font-size: 2.8rem;
+            color: #c49a45;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-shadow: 0 2px 20px rgba(196,154,69,0.2);
+            font-family: "Noto Serif SC", serif;
+            line-height: 1.4;
+        }
+        .cover-sub {
+            font-size: 0.9rem;
+            color: rgba(196,154,69,0.5);
+            letter-spacing: 0.3em;
+            margin-top: 8px;
+            border-top: 1px solid rgba(196,154,69,0.2);
+            padding-top: 8px;
+        }
+        .cover-icon {
+            font-size: 3.6rem;
+            margin-bottom: 6px;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 20px rgba(196,154,69,0.15));
+        }
+
+        /* 书脊 */
+        .book-spine {
+            position: absolute;
+            left: -18px;
+            top: 0;
+            width: 18px;
+            height: 100%;
+            background: linear-gradient(90deg, #2a1a0e, #4a2f1e, #2a1a0e);
+            border-radius: 4px 0 0 4px;
+            z-index: 6;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+        }
+        .book-spine::after {
+            content: "婺源 · 油纸伞";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            color: rgba(196,154,69,0.4);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            white-space: nowrap;
+            font-weight: 300;
+        }
+
+        /* 内页 — 单张图片展示 */
+        .book-page {
+            position: absolute;
+            inset: 0;
+            border-radius: 4px 8px 8px 4px;
+            background: linear-gradient(135deg, #f7f0e4, #ece2d0);
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.05);
+            padding: 18px 22px 18px 30px;
+            z-index: 1;
+            border-left: 3px solid #d4c4ac;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .book-page img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            background: #fff;
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .book-page img.fade-in {
+            animation: pageFadeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes pageFadeIn {
+            0% { opacity: 0; transform: scale(0.92) rotate(-1.5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* 页码指示器 - 显示图1 图2 等 */
+        .page-indicator {
+            position: absolute;
+            bottom: 14px;
+            right: 24px;
+            z-index: 10;
+            color: rgba(120,100,80,0.6);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            background: rgba(255,255,255,0.6);
+            padding: 2px 14px;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        /* 标题立在书上 (带阴影) — 放大 */
+        .hero-title-book {
+            position: absolute;
+            top: -65px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            font-size: clamp(3rem, 6vw, 5.2rem);
+            color: #fff;
+            letter-spacing: 0.15em;
+            text-shadow: 
+                0 4px 30px rgba(0,0,0,0.5),
+                0 8px 60px rgba(0,0,0,0.3),
+                0 20px 80px rgba(0,0,0,0.2);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            z-index: 20;
+            pointer-events: none;
+            white-space: nowrap;
+            filter: drop-shadow(0 12px 30px rgba(0,0,0,0.4));
+        }
+        .hero-title-book .shadow-text {
+            display: inline-block;
+            position: relative;
+        }
+        .hero-title-book .shadow-text::after {
+            content: "婺源油纸伞";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            color: rgba(0,0,0,0.15);
+            z-index: -1;
+            filter: blur(10px);
+            transform: scale(0.97);
+        }
+
+        /* 副标题 — 千年竹骨 · 一纸江南 */
+        .hero-subtitle-book {
+            position: absolute;
+            bottom: -36px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.3em;
+            font-weight: 300;
+            z-index: 20;
+            pointer-events: none;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+
+        .album-hint {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            z-index: 15;
+            pointer-events: none;
+            animation: hintPulse 2.5s ease-in-out infinite;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 18px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+        }
+        @keyframes hintPulse {
+            0%,100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.9; transform: translateX(-50%) scale(1.05); }
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            animation: floatDown 2s ease-in-out infinite;
+        }
+        .hero-scroll-hint .arrow {
+            width: 20px; height: 20px;
+            border-right: 2px solid rgba(255,255,255,0.5);
+            border-bottom: 2px solid rgba(255,255,255,0.5);
+            transform: rotate(45deg);
+        }
+        @keyframes floatDown {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        .hero-fallback {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1410 0%, #3d2b1f 30%, #2c1810 60%, #1a1410 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+        }
+        .hero-fallback .pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
+            background-image:
+                radial-gradient(circle at 20% 30%, #c49a45 1px, transparent 1px),
+                radial-gradient(circle at 70% 60%, #c49a45 1px, transparent 1px),
+                radial-gradient(circle at 40% 80%, #c49a45 1px, transparent 1px);
+            background-size: 60px 60px, 80px 80px, 50px 50px;
+        }
+
+        /* ============================================
+           其余样式与原版完全一致
+           ============================================ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        .section-header .cn-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 0.1em;
+        }
+        .section-header .en-title {
+            font-size: 0.75rem;
+            color: var(--stone);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-top: 0.5em;
+        }
+        .section-header .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--red);
+            margin: 1em auto 0;
+            border-radius: 2px;
+        }
+
+        .process-section {
+            background: linear-gradient(180deg,
+                    rgba(220,225,228,0.55) 0%,
+                    rgba(230,228,218,0.6) 30%,
+                    rgba(240,234,220,0.5) 60%,
+                    rgba(235,230,222,0.55) 100%);
+            padding: 100px 5vw;
+            position: relative;
+            z-index: 1;
+        }
+        .process-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .process-intro {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 60px;
+            color: var(--ink-light);
+            font-size: 1.05rem;
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 28px;
+            padding: 28px 36px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            opacity: 0.45;
+            filter: grayscale(0.3);
+            cursor: default;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step.active {
+            opacity: 1;
+            filter: grayscale(0);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            border-left: 4px solid var(--red);
+        }
+        .process-step.completed {
+            opacity: 0.85;
+            filter: grayscale(0);
+            border-left: 4px solid var(--bamboo);
+        }
+        .process-step.completed::after {
+            content: "✓";
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 32px;
+            height: 32px;
+            background: var(--bamboo);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .step-visual {
+            flex: 0 0 280px;
+            height: 200px;
+            background: linear-gradient(135deg, #dce8e6, #c8d8d4);
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(120,140,145,0.15);
+        }
+        .step-visual canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .step-visual .step-number {
+            position: absolute;
+            top: 10px;
+            left: 14px;
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: rgba(120,140,145,0.07);
+            line-height: 1;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .step-visual .click-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--red);
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 5;
+            background: rgba(255,255,255,0.7);
+            padding: 2px 12px;
+            border-radius: 10px;
+        }
+        .process-step.active .click-hint { opacity: 1; animation: pulse 1.5s ease-in-out infinite; }
+        .process-step.completed .click-hint { opacity: 0; }
+        @keyframes pulse {
+            0%,100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .step-info {
+            flex: 1;
+        }
+        .step-info .step-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.4em;
+            letter-spacing: 0.06em;
+        }
+        .step-info .step-desc {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+        .step-info .step-material {
+            margin-top: 0.8em;
+            font-size: 0.8rem;
+            color: var(--stone);
+            letter-spacing: 0.05em;
+        }
+        .step-info .step-material span {
+            display: inline-block;
+            background: rgba(196,154,69,0.15);
+            color: var(--gold);
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .process-progress {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+        .progress-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--paper-dark);
+            transition: all var(--transition);
+        }
+        .progress-dot.completed { background: var(--bamboo); }
+        .progress-dot.active {
+            background: var(--red);
+            transform: scale(1.4);
+            box-shadow: 0 0 12px rgba(181,52,46,0.4);
+        }
+
+        .video-intro-section {
+            padding: 60px 5vw 40px;
+            background: linear-gradient(180deg,
+                    rgba(220,225,228,0.3) 0%,
+                    rgba(240,238,228,0.2) 100%);
+            position: relative;
+            z-index: 1;
+        }
+        .video-intro-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background: #1a1410;
+            position: relative;
+        }
+        .video-intro-wrapper video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #1a1410;
+        }
+        .custom-video-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 16px;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 0.3s;
+            flex-wrap: wrap;
+        }
+        .video-intro-wrapper:hover .custom-video-controls,
+        .video-portrait-wrap:hover .custom-video-controls {
+            opacity: 1;
+        }
+        .custom-video-controls .ctrl-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            min-width: 28px;
+            text-align: center;
+        }
+        .custom-video-controls .ctrl-btn:hover { background: rgba(255,255,255,0.15); }
+        .custom-video-controls .time-display {
+            color: #fff;
+            font-size: 0.75rem;
+            font-family: monospace;
+            min-width: 80px;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+        .custom-video-controls .progress-bar {
+            flex: 1;
+            min-width: 60px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+        .custom-video-controls .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+        }
+        .custom-video-controls .progress-bar::-moz-range-thumb {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            border: none;
+        }
+        .custom-video-controls .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .custom-video-controls .vol-wrap input[type="range"] {
+            width: 50px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+        .custom-video-controls .vol-wrap input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+        }
+        .custom-video-controls .vol-wrap input[type="range"]::-moz-range-thumb {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            border: none;
+        }
+        .custom-video-controls .speed-select {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+        }
+        .custom-video-controls .speed-select option {
+            background: #1a1410;
+            color: #fff;
+        }
+        .custom-video-controls .progress-bar { display: none; }
+
+        .final-section {
+            padding: 80px 5vw 100px;
+            text-align: center;
+            background: linear-gradient(180deg,
+                    rgba(235,230,222,0.5) 0%,
+                    rgba(242,238,228,0.45) 100%);
+            position: relative;
+            z-index: 1;
+        }
+        .final-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px 60px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        .final-canvas-wrap {
+            flex: 0 0 500px;
+            max-width: 500px;
+            height: 500px;
+            position: relative;
+        }
+        .final-canvas-wrap canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .video-portrait-wrap {
+            flex: 0 0 240px;
+            max-width: 240px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background: #1a1410;
+            position: relative;
+        }
+        .video-portrait-wrap video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            background: #1a1410;
+        }
+        .video-portrait-wrap .custom-video-controls {
+            padding: 4px 10px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-portrait-wrap .custom-video-controls .time-display {
+            min-width: 60px;
+            font-size: 0.65rem;
+        }
+        .video-portrait-wrap .custom-video-controls .vol-wrap input[type="range"] {
+            width: 35px;
+        }
+        .video-portrait-wrap .custom-video-controls .ctrl-btn {
+            font-size: 0.9rem;
+            min-width: 22px;
+            padding: 2px 4px;
+        }
+        .final-controls { margin-top: 30px; text-align: center; }
+        .final-btn {
+            display: inline-block;
+            padding: 14px 48px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+        .final-btn:hover {
+            background: var(--red-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .final-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        .final-status {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--ink-light);
+            letter-spacing: 0.08em;
+            min-height: 2em;
+        }
+
+        .history-section {
+            padding: 100px 5vw;
+            background:
+                linear-gradient(135deg, rgba(196,154,69,0.04) 0%, transparent 50%),
+                linear-gradient(180deg,
+                    rgba(230,226,216,0.5) 0%,
+                    rgba(238,234,224,0.4) 40%,
+                    rgba(225,222,218,0.45) 100%);
+            position: relative;
+            z-index: 1;
+        }
+        .history-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+        .history-text {
+            padding-right: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .history-text .era {
+            font-size: 0.8rem;
+            color: var(--red);
+            letter-spacing: 0.2em;
+            font-weight: 700;
+        }
+        .history-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0.3em 0 0.8em;
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+        }
+        .history-text p {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            line-height: 2;
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+        .history-text .highlight {
+            color: var(--red);
+            font-weight: 600;
+        }
+        .history-text .timeline-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .history-right {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .photo-album-full { width: 100%; }
+        .photo-album {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: var(--radius);
+            padding: 16px 18px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid rgba(196,154,69,0.15);
+            position: relative;
+        }
+        .photo-album:hover { box-shadow: var(--shadow-md); }
+        .album-header .shoot-btn {
+            padding: 6px 22px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(181,52,46,0.4);
+            white-space: nowrap;
+            position: relative;
+            animation: btnBreathe 2s ease-in-out infinite;
+        }
+        @keyframes btnBreathe {
+            0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(181,52,46,0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 6px rgba(181,52,46,0.3); }
+        }
+        .album-header .shoot-btn:hover {
+            background: var(--red-light);
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(181,52,46,0.4);
+            animation: none;
+        }
+        .album-header .shoot-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+            animation: none !important;
+        }
+        .album-header .shoot-btn::after {
+            content: '👆';
+            position: absolute;
+            top: -18px;
+            right: -10px;
+            font-size: 0.9rem;
+            animation: pointUp 1.2s ease-in-out infinite;
+            opacity: 0.9;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        @keyframes pointUp {
+            0%,100% { transform: translateY(0) scale(1); opacity: 0.9; }
+            50% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+        }
+        .album-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: 0.06em;
+            flex-wrap: wrap;
+        }
+        .album-header .camera-icon {
+            font-size: 1.6rem;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        .photo-album.shooting .camera-icon {
+            animation: cameraShake 0.5s ease;
+        }
+        @keyframes cameraShake {
+            0% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.15); }
+            40% { transform: rotate(10deg) scale(1.15); }
+            60% { transform: rotate(-6deg) scale(1.08); }
+            80% { transform: rotate(6deg) scale(1.08); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .album-header .flash {
+            display: none;
+            font-size: 1.4rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255,255,200,0.9);
+        }
+        .photo-album.shooting .flash {
+            display: inline-block;
+            animation: flashAnim 0.4s ease;
+        }
+        @keyframes flashAnim {
+            0% { opacity: 1; transform: scale(1.4); }
+            100% { opacity: 0; transform: scale(0.7); }
+        }
+        .album-header .album-label {
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        .album-header .photo-counter {
+            font-size: 0.75rem;
+            color: var(--stone);
+            margin-left: 4px;
+        }
+        /* 自动轮播按钮 */
+        .album-header .auto-play-btn {
+            padding: 4px 14px;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-family: inherit;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .album-header .auto-play-btn:hover {
+            background: var(--gold-light);
+            transform: scale(1.05);
+        }
+        .album-header .auto-play-btn.active {
+            background: var(--bamboo);
+        }
+        .photo-display {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #e8e0d4;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+        }
+        .photo-display .photo-slot {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.85) rotate(-3deg);
+            transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+            pointer-events: none;
+        }
+        .photo-display .photo-slot.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+        .photo-display .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .photo-display .photo-slot .img-label {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(4px);
+        }
+        .photo-thumbs {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .photo-thumbs .thumb {
+            width: 48px; height: 48px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            opacity: 0.5;
+            background: #e8e0d4;
+            position: relative;
+        }
+        .photo-thumbs .thumb.active {
+            border-color: var(--red);
+            opacity: 1;
+        }
+        .photo-thumbs .thumb:hover { opacity: 0.8; }
+        .photo-thumbs .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-thumbs .thumb .thumb-label {
+            position: absolute;
+            bottom: 1px;
+            right: 3px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            font-size: 0.5rem;
+            padding: 0 4px;
+            border-radius: 4px;
+            line-height: 1.4;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 5vw;
+            background: var(--ink);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+        }
+        .footer .footer-divider {
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 20px;
+            opacity: 0.5;
+        }
+
+        /* ============================================
+           响应式
+           ============================================ */
+        @media (max-width: 900px) {
+            .history-grid { grid-template-columns: 1fr; gap: 40px; }
+            .history-right { order: -1; }
+            .process-step { flex-direction: column; gap: 24px; padding: 24px 20px; }
+            .step-visual { flex: 0 0 180px; width: 100%; }
+            .final-canvas-wrap { flex: 0 0 100%; max-width: 380px; height: 380px; }
+            .video-portrait-wrap { flex: 0 0 180px; max-width: 180px; }
+            .photo-thumbs .thumb { width: 40px; height: 40px; }
+            .album-header .shoot-btn::after { display: none; }
+
+            .album-book {
+                width: 90vw;
+                max-width: 500px;
+                height: 380px;
+            }
+            .cover-title { font-size: 1.8rem; }
+            .hero-title-book {
+                font-size: clamp(2.4rem, 5vw, 3.2rem);
+                top: -50px;
+            }
+            .album-hint { font-size: 0.65rem; bottom: 50px; }
+        }
+        @media (max-width: 500px) {
+            .hero-title { font-size: 2rem; }
+            .process-step { padding: 20px 16px; }
+            .step-visual { height: 150px; }
+            .final-canvas-wrap { height: 300px; }
+            .video-portrait-wrap { flex: 0 0 140px; max-width: 140px; }
+            .photo-thumbs .thumb { width: 34px; height: 34px; }
+            .custom-video-controls .time-display { min-width: 50px; font-size: 0.6rem; }
+            .custom-video-controls .vol-wrap input[type="range"] { width: 30px; }
+            .album-header .shoot-btn::after { display: none; }
+
+            .album-book {
+                width: 92vw;
+                max-width: 320px;
+                height: 260px;
+            }
+            .cover-title { font-size: 1.2rem; letter-spacing: 0.1em; }
+            .cover-icon { font-size: 2rem; }
+            .cover-sub { font-size: 0.55rem; }
+            .hero-title-book {
+                font-size: clamp(1.6rem, 4.5vw, 2rem);
+                top: -36px;
+            }
+            .hero-subtitle-book { font-size: 0.6rem; bottom: -22px; }
+            .book-page { padding: 10px 12px 10px 18px; }
+            .book-spine { left: -12px; width: 12px; }
+            .book-spine::after { font-size: 0.35rem; }
+            .album-hint { font-size: 0.5rem; padding: 2px 10px; bottom: 36px; }
+            .page-indicator { font-size: 0.55rem; right: 14px; bottom: 10px; padding: 1px 10px; }
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <!-- ============================================
+    HERO — 全屏视频 + 单页相册
+    ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-fallback"><div class="pattern"></div></div>
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+            <source src="../04-图片资源/youzhisan/wuyuan-hero.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay">
+            <!-- 单页翻页相册 -->
+            <div class="album-book" id="albumBook">
+                <div class="book-container" id="bookContainer">
+                    <!-- 书脊 -->
+                    <div class="book-spine"></div>
+
+                    <!-- 封面 -->
+                    <div class="book-cover" id="bookCover">
+                        <div class="cover-ornament">
+                            <div class="cover-icon">☂</div>
+                            <div class="cover-title">婺源油纸伞</div>
+                            <div class="cover-sub">—— 非遗 · 匠艺 ——</div>
+                        </div>
+                    </div>
+
+                    <!-- 内页 — 单张图片展示 -->
+                    <div class="book-page" id="bookPage">
+                        <img id="pageImage" src="../04-图片资源/youzhisan/13.jpg" alt="油纸伞" loading="lazy">
+                        <span class="page-indicator" id="pageIndicator">图1 / 10</span>
+                    </div>
+
+                    <!-- 标题 （带阴影，放大）-->
+                    <div class="hero-title-book">
+                        <span class="shadow-text">婺源油纸伞</span>
+                    </div>
+                    <!-- 副标题 -->
+                    <div class="hero-subtitle-book">千年竹骨 · 一纸江南</div>
+                </div>
+                <div class="album-hint">🖱 点击一下 · 悬停翻阅 · 移开合上</div>
+            </div>
+
+            <div class="hero-scroll-hint"><span>向下探索</span><div class="arrow"></div></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    VIDEO INTRO — 横屏 1.mp4
+    ============================================ -->
+    <section class="video-intro-section" id="videoIntro">
+        <div class="video-intro-wrapper" id="videoIntroWrapper">
+            <video id="video1" playsinline preload="auto" src="../04-图片资源/youzhisan/1.mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="custom-video-controls" id="controls1">
+                <button class="ctrl-btn" id="playBtn1">⏸</button>
+                <span class="time-display" id="timeDisplay1">0:00 / 0:00</span>
+                <input type="range" class="progress-bar" id="progress1" value="0" min="0" max="100" step="0.1">
+                <div class="vol-wrap">
+                    <button class="ctrl-btn" id="muteBtn1">🔊</button>
+                    <input type="range" id="volume1" min="0" max="1" step="0.05" value="0.8">
+                </div>
+                <select class="speed-select" id="speed1">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    PROCESS — 制伞工序
+    ============================================ -->
+    <section class="process-section" id="process">
+        <div class="process-container">
+            <div class="section-header">
+                <h2 class="cn-title">制伞工序</h2>
+                <p class="en-title">The Crafting Process</p>
+                <div class="divider"></div>
+            </div>
+            <p class="process-intro">
+                一把婺源油纸伞，从选竹到成品，需经历<b>八十三道工序</b>，耗时半月有余。
+                以下是其中最具代表性的六道核心工序，点击每一步观看匠人演示。
+            </p>
+            <div class="process-progress" id="progressDots">
+                <span class="progress-dot active" data-step="0"></span>
+                <span class="progress-dot" data-step="1"></span>
+                <span class="progress-dot" data-step="2"></span>
+                <span class="progress-dot" data-step="3"></span>
+                <span class="progress-dot" data-step="4"></span>
+                <span class="progress-dot" data-step="5"></span>
+            </div>
+            <div class="process-step active" data-step="0" id="step0">
+                <div class="step-visual"><span class="step-number">壹</span><canvas id="stepCanvas0" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">选竹伐竹</div>
+                    <div class="step-desc">选取婺源深山三年以上、五年以下的优质毛竹。竹节均匀、无虫蛀者为上品。伐竹须在冬季，此时竹子含水量低，不易虫蛀开裂。</div>
+                    <div class="step-material"><span>毛竹</span><span>柴刀</span></div>
+                </div>
+            </div>
+            <div class="process-step" data-step="1" id="step1">
+                <div class="step-visual"><span class="step-number">贰</span><canvas id="stepCanvas1" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">削制伞骨</div>
+                    <div class="step-desc">将竹段劈成细条，用刮刀反复削刮，使每根伞骨厚薄均匀、宽窄一致。一把伞需长短伞骨各数十根，根根手工打磨，误差不超过半毫米。</div>
+                    <div class="step-material"><span>刮刀</span><span>竹条</span><span>砂纸</span></div>
+                </div>
+            </div>
+            <div class="process-step" data-step="2" id="step2">
+                <div class="step-visual"><span class="step-number">叁</span><canvas id="stepCanvas2" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">钻孔拼架</div>
+                    <div class="step-desc">在伞骨特定位置钻孔，以上下伞盘为枢纽，将长短骨依次穿插拼合。伞架结构精巧如机关，靠传统木工榫卯智慧实现开合自如。</div>
+                    <div class="step-material"><span>手钻</span><span>伞盘</span><span>木楔</span></div>
+                </div>
+            </div>
+            <div class="process-step" data-step="3" id="step3">
+                <div class="step-visual"><span class="step-number">肆</span><canvas id="stepCanvas3" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">穿线裱面</div>
+                    <div class="step-desc">以坚韧丝线将伞骨首尾串联，再取手工抄制的构皮纸，用天然柿胶漆逐面裱糊。纸张需完全贴合伞骨弧度，不留气泡不起褶，全凭匠人指尖力道拿捏。</div>
+                    <div class="step-material"><span>丝线</span><span>构皮纸</span><span>柿胶漆</span></div>
+                </div>
+            </div>
+            <div class="process-step" data-step="4" id="step4">
+                <div class="step-visual"><span class="step-number">伍</span><canvas id="stepCanvas4" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">绘花上彩</div>
+                    <div class="step-desc">待伞面干透，以天然矿物颜料手绘图案。花鸟鱼虫、山水仕女、吉祥纹样，一笔一画皆见功夫。婺源伞画尤以水墨江南、徽派建筑为主题最具特色。</div>
+                    <div class="step-material"><span>矿物颜料</span><span>毛笔</span><span>画稿</span></div>
+                </div>
+            </div>
+            <div class="process-step" data-step="5" id="step5">
+                <div class="step-visual"><span class="step-number">陆</span><canvas id="stepCanvas5" width="560" height="400"></canvas><span class="click-hint">点击观看</span></div>
+                <div class="step-info">
+                    <div class="step-name">上油晾晒</div>
+                    <div class="step-desc">将熟桐油均匀涂刷伞面正反两面，阴干后再反复上油二至三遍。桐油渗透纸张纤维后形成天然防水膜，使油纸伞晴雨两用，历久弥新。</div>
+                    <div class="step-material"><span>熟桐油</span><span>毛刷</span><span>晾架</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FINAL — 撑伞/收伞 + 竖屏 2.mp4
+    ============================================ -->
+    <section class="final-section" id="final">
+        <div class="section-header">
+            <h2 class="cn-title">匠心成品</h2>
+            <p class="en-title">The Masterpiece</p>
+            <div class="divider"></div>
+        </div>
+        <div class="final-flex">
+            <div class="final-canvas-wrap">
+                <canvas id="umbrellaCanvas" width="500" height="500"></canvas>
+            </div>
+            <div class="video-portrait-wrap" id="videoPortraitWrap">
+                <video id="video2" playsinline preload="auto" src="../04-图片资源/youzhisan/2.mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="custom-video-controls" id="controls2">
+                    <button class="ctrl-btn" id="playBtn2">⏸</button>
+                    <span class="time-display" id="timeDisplay2">0:00 / 0:00</span>
+                    <input type="range" class="progress-bar" id="progress2" value="0" min="0" max="100" step="0.1">
+                    <div class="vol-wrap">
+                        <button class="ctrl-btn" id="muteBtn2">🔊</button>
+                        <input type="range" id="volume2" min="0" max="1" step="0.05" value="0.8">
+                    </div>
+                    <select class="speed-select" id="speed2">
+                        <option value="0.5">0.5×</option>
+                        <option value="0.75">0.75×</option>
+                        <option value="1" selected>1×</option>
+                        <option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option>
+                        <option value="2">2×</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="final-controls">
+            <button class="final-btn" id="finalBtn"><span class="btn-text">撑开油纸伞</span></button>
+        </div>
+        <p class="final-status" id="finalStatus">六道工序已成，点击上方按钮，见证油纸伞绽放。</p>
+    </section>
+
+    <!-- ============================================
+    HISTORY — 起源与发展 + 相册
+    ============================================ -->
+    <section class="history-section" id="history">
+        <div class="section-header">
+            <h2 class="cn-title">起源与发展</h2>
+            <p class="en-title">Origin &amp; Heritage</p>
+            <div class="divider"></div>
+        </div>
+        <div class="history-grid">
+            <div class="history-text">
+                <p class="era">—— 始于唐宋 ——</p>
+                <h3>千年伞艺，<br>源远流长</h3>
+                <p><span class="timeline-dot"></span>油纸伞的历史可追溯至<b class="highlight">唐代</b>，彼时称为"罗伞"或"油伞"，为皇室贵族出行遮阳避雨之器。至<b class="highlight">宋代</b>，随着造纸术与制伞工艺的成熟，油纸伞逐渐走入寻常百姓家。</p>
+                <p><span class="timeline-dot"></span>婺源地处<b class="highlight">赣东北山区</b>，盛产毛竹与桐油，加之徽商文化的繁荣，自明代起便成为江南油纸伞的重要产区。清代鼎盛时期，婺源有伞铺数十家，年产油纸伞数万把，远销苏杭、湖广乃至南洋。</p>
+                <p><span class="timeline-dot"></span><b class="highlight">民国时期</b>，婺源油纸伞以其精湛工艺屡获国际博览会奖项。一把上好的婺源油纸伞，反复开合<b class="highlight">三千次不坏</b>，日晒雨淋不变形不脱骨，成为远近闻名的"江南名伞"。</p>
+                <p><span class="timeline-dot"></span>如今，婺源油纸伞制作技艺已被列入<b class="highlight">江西省非物质文化遗产</b>名录。老匠人们坚守古法，年轻一辈推陈出新，让这门千年技艺在当代焕发新的生机。一把油纸伞，承载的不只是遮风挡雨，更是中国人对"圆满"与"平安"的美好寄托。</p>
+
+                <!-- 老匠人手绘伞面 -->
+                <div class="photo-album" data-album="1" style="margin-top:30px;">
+                    <div class="album-header">
+                        <span class="camera-icon">📷</span>
+                        <span class="flash">✨</span>
+                        <span class="album-label">老匠人手绘伞面</span>
+                        <span class="photo-counter" id="counter1">图1 / 9</span>
+                        <button class="shoot-btn" data-album="1">📸 拍照</button>
+                        <button class="auto-play-btn" data-album="1">▶ 自动轮播</button>
+                    </div>
+                    <div class="photo-display" id="display1">
+                        <div class="photo-slot show" data-img="../04-图片资源/youzhisan/6.jpg"><img src="../04-图片资源/youzhisan/6.jpg" alt="手绘"><span class="img-label">图1</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/8.jpg"><img src="../04-图片资源/youzhisan/8.jpg" alt="手绘"><span class="img-label">图2</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/11.jpg"><img src="../04-图片资源/youzhisan/11.jpg" alt="手绘"><span class="img-label">图3</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/9.jpg"><img src="../04-图片资源/youzhisan/9.jpg" alt="手绘"><span class="img-label">图4</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/19.jpg"><img src="../04-图片资源/youzhisan/19.jpg" alt="手绘"><span class="img-label">图5</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/20.jpg"><img src="../04-图片资源/youzhisan/20.jpg" alt="手绘"><span class="img-label">图6</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/22.jpg"><img src="../04-图片资源/youzhisan/22.jpg" alt="手绘"><span class="img-label">图7</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/26.jpg"><img src="../04-图片资源/youzhisan/26.jpg" alt="手绘"><span class="img-label">图8</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/27.jpg"><img src="../04-图片资源/youzhisan/27.jpg" alt="手绘"><span class="img-label">图9</span></div>
+                    </div>
+                    <div class="photo-thumbs" id="thumbs1"></div>
+                </div>
+            </div>
+
+            <div class="history-right">
+                <div class="photo-album photo-album-full" data-album="0">
+                    <div class="album-header">
+                        <span class="camera-icon">📷</span>
+                        <span class="flash">✨</span>
+                        <span class="album-label">婺源古村油纸伞作坊</span>
+                        <span class="photo-counter" id="counter0">图1 / 6</span>
+                        <button class="shoot-btn" data-album="0">📸 拍照</button>
+                        <button class="auto-play-btn" data-album="0">▶ 自动轮播</button>
+                    </div>
+                    <div class="photo-display" id="display0">
+                        <div class="photo-slot show" data-img="../04-图片资源/youzhisan/10.jpg"><img src="../04-图片资源/youzhisan/10.jpg" alt="作坊"><span class="img-label">图1</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/7.jpg"><img src="../04-图片资源/youzhisan/7.jpg" alt="作坊"><span class="img-label">图2</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/12.jpg"><img src="../04-图片资源/youzhisan/12.jpg" alt="作坊"><span class="img-label">图3</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/4.jpg"><img src="../04-图片资源/youzhisan/4.jpg" alt="作坊"><span class="img-label">图4</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/30.jpg"><img src="../04-图片资源/youzhisan/30.jpg" alt="作坊"><span class="img-label">图5</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/24.jpg"><img src="../04-图片资源/youzhisan/24.jpg" alt="作坊"><span class="img-label">图6</span></div>
+                    </div>
+                    <div class="photo-thumbs" id="thumbs0"></div>
+                </div>
+
+                <div class="photo-album photo-album-full" data-album="2">
+                    <div class="album-header">
+                        <span class="camera-icon">📷</span>
+                        <span class="flash">✨</span>
+                        <span class="album-label">成品油纸伞陈列</span>
+                        <span class="photo-counter" id="counter2">图1 / 6</span>
+                        <button class="shoot-btn" data-album="2">📸 拍照</button>
+                        <button class="auto-play-btn" data-album="2">▶ 自动轮播</button>
+                    </div>
+                    <div class="photo-display" id="display2">
+                        <div class="photo-slot show" data-img="../04-图片资源/youzhisan/1.jpg"><img src="../04-图片资源/youzhisan/1.jpg" alt="成品"><span class="img-label">图1</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/2.jpg"><img src="../04-图片资源/youzhisan/2.jpg" alt="成品"><span class="img-label">图2</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/3.jpg"><img src="../04-图片资源/youzhisan/3.jpg" alt="成品"><span class="img-label">图3</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/5.jpg"><img src="../04-图片资源/youzhisan/5.jpg" alt="成品"><span class="img-label">图4</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/29.jpg"><img src="../04-图片资源/youzhisan/29.jpg" alt="成品"><span class="img-label">图5</span></div>
+                        <div class="photo-slot" data-img="../04-图片资源/youzhisan/31.jpg"><img src="../04-图片资源/youzhisan/31.jpg" alt="成品"><span class="img-label">图6</span></div>
+                    </div>
+                    <div class="photo-thumbs" id="thumbs2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+    <div class="footer-divider"></div>
+    <p>婺源油纸伞 · 江西省非物质文化遗产</p>
+    <p style="margin-top:6px;">千年技艺 世代相传</p>
+
+    <!-- ====== 在这里粘贴版权来源 ====== -->
+    <div class="source-section" style="margin-top:30px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
+        <h3 style="font-size:0.9rem; color:rgba(255,255,255,0.5); letter-spacing:0.1em; margin-bottom:12px;">📷 图片来源说明</h3>
+        <div class="source-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:6px 30px; text-align:left; font-size:0.75rem; color:rgba(255,255,255,0.45); line-height:2;">
+            <div class="item">
+                <span class="fig" style="color:rgba(255,255,255,0.6); font-weight:500;">婺源油纸伞集册【图7、图8】</span>
+                <span class="author" style="color:rgba(255,255,255,0.3);">@书悦</span>
+            </div>
+            <div class="item">
+                <span class="fig" style="color:rgba(255,255,255,0.6); font-weight:500;">老匠人手绘伞面【图1、图3、图5、图6】</span>
+                <span class="author" style="color:rgba(255,255,255,0.3);">@书悦</span>
+            </div>
+            <div class="item">
+                <span class="fig" style="color:rgba(255,255,255,0.6); font-weight:500;">成品油纸伞陈列【图5】</span>
+                <span class="author" style="color:rgba(255,255,255,0.3);">from 摄影：慢慢的轻舟（小红书）地点：婺源县清华竹安堂伞厂</span>
+            </div>
+        </div>
+        <div class="source-note" style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.05); font-size:0.65rem; color:rgba(255,255,255,0.25); line-height:1.8;">
+            * 本网页部分非遗配图素材来源于小红书平台，图片版权归原作者所有，经博主同意后用于本次网页设计展示。
+        </div>
+    </div>
+    <!-- ====== 版权来源结束 ====== -->
+
+</footer>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ─── 0. 咔嚓声音 ───
+            function createShutterSound() {
+                try {
+                    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    const bufferSize = audioCtx.sampleRate * 0.12;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        const env = Math.exp(-i / (bufferSize * 0.08));
+                        data[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    for (let i = 0; i < bufferSize * 0.15; i++) {
+                        const idx = Math.floor(i + bufferSize * 0.2);
+                        if (idx < bufferSize) data[idx] += (Math.random() * 2 - 1) * 0.6;
+                    }
+                    return { play: function() {
+                        try {
+                            if (audioCtx.state === 'suspended') audioCtx.resume();
+                            const src = audioCtx.createBufferSource();
+                            src.buffer = buffer;
+                            const filter = audioCtx.createBiquadFilter();
+                            filter.type = 'bandpass';
+                            filter.frequency.value = 2500;
+                            filter.Q.value = 1.2;
+                            const gain = audioCtx.createGain();
+                            gain.gain.value = 0.8;
+                            src.connect(filter);
+                            filter.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            src.start();
+                        } catch(e) {}
+                    } };
+                } catch(e) { return { play: function() {} }; }
+            }
+            const shutterSound = createShutterSound();
+
+            // ─── 1. 单页相册 —— 悬停自动翻页 ───
+            const images = ['../04-图片资源/youzhisan/13.jpg', '../04-图片资源/youzhisan/14.jpg', '../04-图片资源/youzhisan/15.jpg', '../04-图片资源/youzhisan/16.jpg', '../04-图片资源/youzhisan/17.jpg', '../04-图片资源/youzhisan/18.jpg', '../04-图片资源/youzhisan/21.jpg', '../04-图片资源/youzhisan/23.jpg', '../04-图片资源/youzhisan/25.jpg', '../04-图片资源/youzhisan/28.jpg'];
+            let currentIndex = 0;
+            const totalImages = images.length;
+            const pageImage = document.getElementById('pageImage');
+            const pageIndicator = document.getElementById('pageIndicator');
+            const albumBook = document.getElementById('albumBook');
+            const bookContainer = document.getElementById('bookContainer');
+            const hint = document.querySelector('.album-hint');
+
+            let autoFlipTimer = null;
+            let isHovering = false;
+
+            function updatePage(index) {
+                pageImage.src = images[index];
+                pageIndicator.textContent = '图' + (index + 1) + ' / ' + totalImages;
+                pageImage.classList.remove('fade-in');
+                void pageImage.offsetWidth;
+                pageImage.classList.add('fade-in');
+            }
+
+            function nextPage() {
+                currentIndex = (currentIndex + 1) % totalImages;
+                updatePage(currentIndex);
+            }
+
+            function openBook() {
+                bookContainer.classList.add('open');
+                hint.style.opacity = '0';
+                setTimeout(() => { hint.style.display = 'none'; }, 300);
+            }
+
+            function closeBook() {
+                bookContainer.classList.remove('open');
+                hint.style.display = 'block';
+                setTimeout(() => { hint.style.opacity = '1'; }, 50);
+                if (autoFlipTimer) {
+                    clearInterval(autoFlipTimer);
+                    autoFlipTimer = null;
+                }
+            }
+
+            albumBook.addEventListener('mouseenter', function() {
+                isHovering = true;
+                openBook();
+                if (autoFlipTimer) clearInterval(autoFlipTimer);
+                autoFlipTimer = setInterval(nextPage, 700);
+            });
+
+            albumBook.addEventListener('mouseleave', function() {
+                isHovering = false;
+                closeBook();
+            });
+
+            updatePage(0);
+
+            setTimeout(() => {
+                openBook();
+                setTimeout(() => {
+                    if (!isHovering && bookContainer.classList.contains('open')) {
+                        closeBook();
+                    }
+                }, 3000);
+            }, 600);
+
+            // ─── 2. 视频控制 ───
+            function setupVideoControls(videoId, controlsId) {
+                const video = document.getElementById(videoId);
+                const controls = document.getElementById(controlsId);
+                if (!video || !controls) return;
+                const playBtn = controls.querySelector('.ctrl-btn:first-child');
+                const timeDisplay = controls.querySelector('.time-display');
+                const progressBar = controls.querySelector('.progress-bar');
+                const volumeSlider = controls.querySelector('.vol-wrap input[type="range"]');
+                const muteBtn = controls.querySelector('.vol-wrap .ctrl-btn');
+                const speedSelect = controls.querySelector('.speed-select');
+
+                video.volume = parseFloat(volumeSlider.value) || 0.8;
+
+                function formatTime(seconds) {
+                    if (isNaN(seconds)) return '0:00';
+                    const m = Math.floor(seconds / 60);
+                    const s = Math.floor(seconds % 60);
+                    return m + ':' + (s < 10 ? '0' : '') + s;
+                }
+                function updateProgress() {
+                    if (video.duration) {
+                        const pct = (video.currentTime / video.duration) * 100;
+                        progressBar.value = pct;
+                        timeDisplay.textContent = formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+                    }
+                }
+                playBtn.addEventListener('click', function() {
+                    if (video.paused) { video.play().catch(()=>{}); playBtn.textContent = '⏸'; }
+                    else { video.pause(); playBtn.textContent = '▶'; }
+                });
+                video.addEventListener('play', function() { playBtn.textContent = '⏸'; });
+                video.addEventListener('pause', function() { playBtn.textContent = '▶'; });
+                progressBar.addEventListener('input', function() {
+                    if (video.duration) video.currentTime = (this.value / 100) * video.duration;
+                });
+                video.addEventListener('timeupdate', updateProgress);
+                video.addEventListener('loadedmetadata', updateProgress);
+                volumeSlider.addEventListener('input', function() {
+                    const val = parseFloat(this.value);
+                    video.volume = val;
+                    video.muted = false;
+                    muteBtn.textContent = val > 0 ? '🔊' : '🔇';
+                });
+                muteBtn.addEventListener('click', function() {
+                    if (video.muted) {
+                        video.muted = false;
+                        const val = parseFloat(volumeSlider.value) || 0.5;
+                        video.volume = val;
+                        muteBtn.textContent = val > 0 ? '🔊' : '🔇';
+                    } else {
+                        video.muted = true;
+                        muteBtn.textContent = '🔇';
+                    }
+                });
+                speedSelect.addEventListener('change', function() {
+                    video.playbackRate = parseFloat(this.value);
+                });
+                video.addEventListener('click', function() {
+                    if (video.paused) { video.play().catch(()=>{}); playBtn.textContent = '⏸'; }
+                    else { video.pause(); playBtn.textContent = '▶'; }
+                });
+                video.disablePictureInPicture = true;
+                video.removeAttribute('controls');
+                video.controls = false;
+            }
+
+            // ─── 3. 视频自动播放 ───
+            let _audioUnlocked = false;
+            const _autoVideos = [];
+            function _unlockAudioOnce() {
+                if (_audioUnlocked) return;
+                _audioUnlocked = true;
+                _autoVideos.forEach(v => {
+                    if (!v.paused) {
+                        v.muted = false;
+                        const mb = document.getElementById(v.id === 'video1' ? 'muteBtn1' : 'muteBtn2');
+                        if (mb) mb.textContent = '🔊';
+                    }
+                });
+            }
+            ['pointerdown','keydown','touchstart','click','wheel','mousewheel'].forEach(evt => {
+                window.addEventListener(evt, _unlockAudioOnce, { once: false, passive: true });
+            });
+
+            function setupAutoPlay(videoId) {
+                const video = document.getElementById(videoId);
+                if (!video) return;
+                _autoVideos.push(video);
+                let isPlaying = false;
+                function setPlayBtn(symbol) {
+                    const controls = document.getElementById(videoId === 'video1' ? 'controls1' : 'controls2');
+                    if (controls) {
+                        const playBtn = controls.querySelector('.ctrl-btn:first-child');
+                        if (playBtn) playBtn.textContent = symbol;
+                    }
+                }
+                function setMuteBtn() {
+                    const mb = document.getElementById(videoId === 'video1' ? 'muteBtn1' : 'muteBtn2');
+                    if (mb) mb.textContent = video.muted ? '🔇' : '🔊';
+                }
+                function checkAndPlay() {
+                    const rect = video.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight - 50 && rect.bottom > 50;
+                    if (isVisible && !isPlaying) {
+                        video.muted = !_audioUnlocked;
+                        video.play().then(() => {
+                            isPlaying = true;
+                            if (_audioUnlocked) video.muted = false;
+                            setPlayBtn('⏸');
+                            setMuteBtn();
+                        }).catch(() => {
+                            video.muted = true;
+                            video.play().then(() => {
+                                isPlaying = true;
+                                setPlayBtn('⏸');
+                                setMuteBtn();
+                            }).catch(()=>{});
+                        });
+                    } else if (!isVisible && isPlaying) {
+                        video.pause();
+                        isPlaying = false;
+                        setPlayBtn('▶');
+                    }
+                }
+                setTimeout(checkAndPlay, 200);
+                window.addEventListener('scroll', checkAndPlay, { passive: true });
+                window.addEventListener('resize', checkAndPlay, { passive: true });
+                window.addEventListener('load', function() { setTimeout(checkAndPlay, 300); });
+            }
+
+            setupVideoControls('video1', 'controls1');
+            setupAutoPlay('video1');
+            setupVideoControls('video2', 'controls2');
+            setupAutoPlay('video2');
+
+            const heroVideo = document.getElementById('heroVideo');
+            heroVideo.removeAttribute('controls');
+            heroVideo.controls = false;
+            heroVideo.disablePictureInPicture = true;
+            heroVideo.addEventListener('contextmenu', e => e.preventDefault());
+            heroVideo.addEventListener('click', e => e.preventDefault());
+
+            // ─── 4. 工序动画 ───
+            function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+            const bgCache = {};
+            function getMistyRainBg(ctx, W, H) {
+                const key = W + 'x' + H;
+                if (bgCache[key]) { ctx.drawImage(bgCache[key], 0, 0); return; }
+                const off = document.createElement('canvas');
+                off.width = W; off.height = H;
+                const o = off.getContext('2d');
+                const sky = o.createLinearGradient(0,0,0,H*0.55);
+                sky.addColorStop(0,'#c8d6db');
+                sky.addColorStop(0.5,'#d5dfe3');
+                sky.addColorStop(1,'#e2e7ea');
+                o.fillStyle = sky;
+                o.fillRect(0,0,W,H*0.55);
+                const mtLayers = [
+                    { y: H*0.38, color:'#8a9ba0', alpha:0.65, points:[[0,30],[W*0.15,8],[W*0.3,22],[W*0.5,0],[W*0.65,15],[W*0.8,5],[W,25]] },
+                    { y: H*0.43, color:'#9babaf', alpha:0.50, points:[[0,20],[W*0.2,5],[W*0.4,15],[W*0.6,2],[W*0.85,12],[W,8]] },
+                    { y: H*0.48, color:'#b0bec2', alpha:0.35, points:[[0,15],[W*0.25,3],[W*0.55,10],[W*0.75,0],[W,12]] },
+                    { y: H*0.53, color:'#c5d0d3', alpha:0.22, points:[[0,8],[W*0.3,0],[W*0.6,6],[W,2]] }
+                ];
+                mtLayers.forEach(layer => {
+                    o.fillStyle = layer.color;
+                    o.globalAlpha = layer.alpha;
+                    o.beginPath();
+                    o.moveTo(0, layer.y);
+                    layer.points.forEach(([rx,ry]) => o.lineTo(rx, layer.y - ry));
+                    o.lineTo(W, H*0.6);
+                    o.lineTo(0, H*0.6);
+                    o.closePath();
+                    o.fill();
+                    o.globalAlpha = 1;
+                });
+                const water = o.createLinearGradient(0,H*0.6,0,H);
+                water.addColorStop(0,'#b8c6ca');
+                water.addColorStop(0.3,'#c5d1d4');
+                water.addColorStop(1,'#d0dadc');
+                o.fillStyle = water;
+                o.fillRect(0,H*0.6,W,H*0.4);
+                o.strokeStyle = 'rgba(255,255,255,0.25)';
+                o.lineWidth = 0.8;
+                for (let i=0; i<8; i++) {
+                    const sy = H*0.62 + Math.random()*H*0.3;
+                    o.beginPath();
+                    o.moveTo(0, sy);
+                    for (let x=0; x<W; x+=30) o.lineTo(x, sy + Math.sin(x*0.03)*2);
+                    o.stroke();
+                }
+                const px=W*0.72, py=H*0.5;
+                o.fillStyle='#7a8c91';
+                o.globalAlpha=0.55;
+                o.beginPath();
+                o.moveTo(px-25,py);
+                o.lineTo(px,py-18);
+                o.lineTo(px+25,py);
+                o.closePath();
+                o.fill();
+                o.fillRect(px-10,py,20,14);
+                o.fillStyle='#8a9ba0';
+                o.fillRect(px-8,py+14,3,10);
+                o.fillRect(px+5,py+14,3,10);
+                o.globalAlpha=1;
+                const wx=W*0.12, wy=H*0.2;
+                o.strokeStyle='#8a9b8e';
+                o.lineWidth=1;
+                o.globalAlpha=0.5;
+                for (let b=0; b<6; b++) {
+                    o.beginPath();
+                    o.moveTo(wx,wy);
+                    const bx=wx+(b-2.5)*15;
+                    const by=wy+20+b*25;
+                    o.quadraticCurveTo(bx-5,wy+30,bx-10,by);
+                    o.stroke();
+                    for (let l=0; l<5; l++) {
+                        const lt=0.4+l*0.15;
+                        const lx=wx+(bx-10-wx)*lt+(l-2)*4;
+                        const ly=wy+(by-wy)*lt;
+                        o.fillStyle='#9aab98';
+                        o.beginPath();
+                        o.ellipse(lx,ly,3,1.2,0.3,0,Math.PI*2);
+                        o.fill();
+                    }
+                }
+                o.globalAlpha=1;
+                bgCache[key]=off;
+                ctx.drawImage(off,0,0);
+            }
+            function drawMistOverlay(ctx,W,H,time) {
+                for (let i=0; i<5; i++) {
+                    const mx=(Math.sin(time*0.0003+i*1.7)*0.4+0.5)*W;
+                    const my=H*0.45+Math.cos(time*0.0004+i)*H*0.08;
+                    const mr=40+Math.sin(time*0.0005+i)*15;
+                    const grad=ctx.createRadialGradient(mx,my,0,mx,my,mr);
+                    grad.addColorStop(0,'rgba(220,225,228,0.2)');
+                    grad.addColorStop(1,'rgba(220,225,228,0)');
+                    ctx.fillStyle=grad;
+                    ctx.fillRect(mx-mr,my-mr,mr*2,mr*2);
+                }
+                const rainStart=Math.floor(time/40)%100;
+                ctx.strokeStyle='rgba(200,210,215,0.18)';
+                ctx.lineWidth=0.6;
+                for (let r=0; r<14; r++) {
+                    const rx=((rainStart*17+r*73)%W);
+                    const ry=((rainStart*11+r*47)%H);
+                    ctx.beginPath();
+                    ctx.moveTo(rx,ry);
+                    ctx.lineTo(rx-3,ry+12);
+                    ctx.stroke();
+                }
+            }
+            function drawSelectBamboo(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const stalks = [
+                    {x:W*0.22, baseY:H*0.62, h:130, w:8},
+                    {x:W*0.42, baseY:H*0.6, h:160, w:10},
+                    {x:W*0.62, baseY:H*0.63, h:120, w:7},
+                    {x:W*0.78, baseY:H*0.61, h:145, w:9},
+                    {x:W*0.32, baseY:H*0.64, h:100, w:6}
+                ];
+                stalks.forEach((s,i) => {
+                    const growH = s.h * ease;
+                    const nodes = Math.floor(growH/28);
+                    ctx.strokeStyle = i===1 ? '#6b8e4e' : '#86a868';
+                    ctx.lineWidth = s.w;
+                    ctx.lineCap='round';
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, s.baseY);
+                    ctx.lineTo(s.x, s.baseY-growH);
+                    ctx.stroke();
+                    for (let n=1; n<=nodes; n++) {
+                        const ny = s.baseY - (growH/(nodes+1))*n;
+                        ctx.fillStyle='#4a6a36';
+                        ctx.fillRect(s.x-s.w-3, ny-1.5, s.w*2+6, 3);
+                    }
+                    if (progress>0.5) {
+                        const leafP=Math.min((progress-0.5)/0.5,1);
+                        const topY=s.baseY-growH;
+                        for (let a=0; a<4; a++) {
+                            const angle=-Math.PI/2+(a-1.5)*0.55*leafP;
+                            const lx=s.x+Math.cos(angle)*24*leafP;
+                            const ly=topY+Math.sin(angle)*22*leafP;
+                            ctx.fillStyle=`rgba(98,138,70,${leafP*0.85})`;
+                            ctx.beginPath();
+                            ctx.ellipse(lx,ly,16*leafP,5*leafP,angle,0,Math.PI*2);
+                            ctx.fill();
+                        }
+                    }
+                });
+                if (progress>0.65) {
+                    const glowA=Math.min((progress-0.65)/0.35,1);
+                    const sel=stalks[1];
+                    ctx.save();
+                    ctx.shadowColor=`rgba(196,154,69,${glowA*0.7})`;
+                    ctx.shadowBlur=18;
+                    ctx.strokeStyle=`rgba(196,154,69,${glowA*0.5})`;
+                    ctx.lineWidth=3;
+                    ctx.strokeRect(sel.x-18, sel.baseY-sel.h-8, 36, sel.h+16);
+                    ctx.restore();
+                }
+            }
+            function drawCarveRibs(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const benchY=H*0.62;
+                ctx.fillStyle='#b8956e';
+                ctx.fillRect(0,benchY,W,H-benchY);
+                ctx.fillStyle='#c4a47e';
+                ctx.fillRect(0,benchY,W,4);
+                const bx=W*0.1, by=benchY-28, bw=W*0.8, bh=24;
+                ctx.fillStyle='#9bc47a';
+                ctx.fillRect(bx,by,bw,bh);
+                ctx.strokeStyle='#6b8e4e';
+                ctx.lineWidth=1.5;
+                ctx.strokeRect(bx,by,bw,bh);
+                ctx.strokeStyle='rgba(107,142,78,0.3)';
+                ctx.lineWidth=0.8;
+                for (let g=0; g<5; g++) {
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by+5+g*4);
+                    ctx.lineTo(bx+bw, by+3+g*4+Math.sin(g)*3);
+                    ctx.stroke();
+                }
+                const ribCount=5;
+                const spacing=bw/(ribCount+1);
+                for (let i=1; i<=ribCount; i++) {
+                    const rp=Math.min(Math.max((progress-i*0.1)*2,0),1);
+                    const rx=bx+spacing*i;
+                    if (rp>0) {
+                        ctx.fillStyle=`rgba(222,198,145,${rp})`;
+                        ctx.fillRect(rx-5, by+bh, 10, 45*rp);
+                        ctx.strokeStyle=`rgba(180,150,100,${rp})`;
+                        ctx.lineWidth=1;
+                        ctx.strokeRect(rx-5, by+bh, 10, 45*rp);
+                    }
+                }
+                const bladeX=bx+bw*ease;
+                ctx.save();
+                ctx.translate(bladeX, by-10);
+                ctx.fillStyle='#6b4e3d';
+                ctx.fillRect(-36,-3,36,6);
+                ctx.fillStyle='#8b6e5d';
+                ctx.fillRect(-40,-2,44,4);
+                ctx.fillStyle='#c8c8c8';
+                ctx.beginPath();
+                ctx.moveTo(0,-5);
+                ctx.lineTo(12,-1);
+                ctx.lineTo(12,1);
+                ctx.lineTo(0,5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle='#999';
+                ctx.lineWidth=0.8;
+                ctx.stroke();
+                ctx.restore();
+                if (progress>0.2 && progress<0.95) {
+                    for (let s=0; s<6; s++) {
+                        const sx=bladeX+(s-3)*20+Math.sin(time*0.01+s)*10;
+                        const sy=by+15+Math.sin(time*0.015+s*2)*5;
+                        ctx.fillStyle='rgba(222,198,145,0.5)';
+                        ctx.beginPath();
+                        ctx.arc(sx,sy,3+Math.random(),0,Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+            }
+            function drawAssemble(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const cx=W/2, cy=H*0.34;
+                ctx.fillStyle='#7a5c3e';
+                ctx.beginPath();
+                ctx.arc(cx,cy,14,0,Math.PI*2);
+                ctx.fill();
+                ctx.fillStyle='#5c3d20';
+                ctx.beginPath();
+                ctx.arc(cx,cy,7,0,Math.PI*2);
+                ctx.fill();
+                ctx.strokeStyle='rgba(196,154,69,0.5)';
+                ctx.lineWidth=1.5;
+                ctx.beginPath();
+                ctx.arc(cx,cy,14,0,Math.PI*2);
+                ctx.stroke();
+                const ribCount=14;
+                const maxAngle=Math.PI*0.6;
+                for (let i=0; i<ribCount; i++) {
+                    const angleP=Math.min(Math.max((progress-i*0.03)*1.6,0),1);
+                    const angle=-Math.PI/2-maxAngle/2+(maxAngle/(ribCount-1))*i;
+                    const len=68*angleP+12;
+                    const isEdge=i===0||i===ribCount-1;
+                    ctx.strokeStyle=isEdge?'#a8c888':'#bdd6a0';
+                    ctx.lineWidth=isEdge?3:1.8;
+                    ctx.lineCap='round';
+                    ctx.beginPath();
+                    ctx.moveTo(cx,cy);
+                    ctx.lineTo(cx+Math.cos(angle)*len, cy+Math.sin(angle)*len);
+                    ctx.stroke();
+                    if (angleP>0.75) {
+                        ctx.fillStyle='#c49a45';
+                        ctx.beginPath();
+                        ctx.arc(cx+Math.cos(angle)*len, cy+Math.sin(angle)*len, 2.5, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+                if (progress>0.55) {
+                    const tp=Math.min((progress-0.55)/0.45,1);
+                    ctx.strokeStyle=`rgba(200,180,140,${tp*0.45})`;
+                    ctx.lineWidth=0.8;
+                    ctx.setLineDash([6,5]);
+                    for (let i=0; i<ribCount-1; i++) {
+                        const a1=-Math.PI/2-maxAngle/2+(maxAngle/(ribCount-1))*i;
+                        const a2=-Math.PI/2-maxAngle/2+(maxAngle/(ribCount-1))*(i+1);
+                        const r=55*tp+15;
+                        ctx.beginPath();
+                        ctx.moveTo(cx+Math.cos(a1)*r, cy+Math.sin(a1)*r);
+                        ctx.lineTo(cx+Math.cos(a2)*r, cy+Math.sin(a2)*r);
+                        ctx.stroke();
+                    }
+                    ctx.setLineDash([]);
+                }
+                ctx.strokeStyle='#7a5c3e';
+                ctx.lineWidth=5;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy+12);
+                ctx.lineTo(cx,H*0.72);
+                ctx.stroke();
+                ctx.lineWidth=4;
+                ctx.beginPath();
+                ctx.arc(cx,H*0.72,10,-Math.PI*0.1,Math.PI*1.1);
+                ctx.stroke();
+            }
+            function drawPasteCanopy(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const cx=W/2, cy=H*0.32;
+                const ribCount=14;
+                const maxAngle=Math.PI*0.6;
+                for (let i=0; i<ribCount; i++) {
+                    const angle=-Math.PI/2-maxAngle/2+(maxAngle/(ribCount-1))*i;
+                    ctx.strokeStyle='#bdd6a0';
+                    ctx.lineWidth=1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(cx,cy);
+                    ctx.lineTo(cx+Math.cos(angle)*80, cy+Math.sin(angle)*80);
+                    ctx.stroke();
+                }
+                const paperP=ease;
+                const paperRadius=75*paperP;
+                if (paperP>0.02) {
+                    ctx.fillStyle=`rgba(248,240,220,${0.75*paperP})`;
+                    ctx.strokeStyle=`rgba(190,170,140,${0.5*paperP})`;
+                    ctx.lineWidth=1.2;
+                    ctx.beginPath();
+                    for (let a=-maxAngle/2; a<=maxAngle/2; a+=0.06) {
+                        const angle=-Math.PI/2+a;
+                        const px=cx+Math.cos(angle)*paperRadius;
+                        const py=cy+Math.sin(angle)*paperRadius;
+                        if (a===-maxAngle/2) ctx.moveTo(px,py);
+                        else ctx.lineTo(px,py);
+                    }
+                    ctx.fill();
+                    ctx.stroke();
+                }
+                ctx.fillStyle='#7a5c3e';
+                ctx.beginPath();
+                ctx.arc(cx,cy,10,0,Math.PI*2);
+                ctx.fill();
+                ctx.strokeStyle='#7a5c3e';
+                ctx.lineWidth=4;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy+10);
+                ctx.lineTo(cx,H*0.74);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(cx,H*0.74,9,0,Math.PI);
+                ctx.stroke();
+                if (progress<0.98 && paperRadius>5) {
+                    const brushAngle=-Math.PI/2-maxAngle/2+maxAngle*ease;
+                    const brx=cx+Math.cos(brushAngle)*paperRadius;
+                    const bry=cy+Math.sin(brushAngle)*paperRadius;
+                    ctx.fillStyle='#c49a45';
+                    ctx.beginPath();
+                    ctx.arc(brx,bry,7,0,Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle='rgba(200,180,140,0.3)';
+                    ctx.beginPath();
+                    ctx.arc(brx+4,bry-2,4,0,Math.PI*2);
+                    ctx.fill();
+                }
+            }
+            function drawPaintFlower(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const cx=W/2, cy=H*0.24;
+                const canopyR=72;
+                const spreadAngle=Math.PI*0.7;
+                const leftA=-Math.PI/2-spreadAngle/2;
+                const rightA=-Math.PI/2+spreadAngle/2;
+                const grad=ctx.createRadialGradient(cx,cy,canopyR*0.4,cx,cy,canopyR);
+                grad.addColorStop(0,'rgba(250,244,228,0.92)');
+                grad.addColorStop(0.7,'rgba(242,232,208,0.9)');
+                grad.addColorStop(1,'rgba(228,215,188,0.85)');
+                ctx.fillStyle=grad;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy);
+                for (let a=leftA; a<=rightA; a+=0.04) ctx.lineTo(cx+Math.cos(a)*canopyR, cy+Math.sin(a)*canopyR);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle='rgba(180,160,130,0.45)';
+                ctx.lineWidth=1.2;
+                ctx.beginPath();
+                for (let a=leftA; a<=rightA; a+=0.04) {
+                    const px=cx+Math.cos(a)*canopyR;
+                    const py=cy+Math.sin(a)*canopyR;
+                    if (a===leftA) ctx.moveTo(px,py);
+                    else ctx.lineTo(px,py);
+                }
+                ctx.stroke();
+                const ribCount=15;
+                for (let i=0; i<ribCount; i++) {
+                    const angle=leftA+(spreadAngle/(ribCount-1))*i;
+                    ctx.strokeStyle='rgba(175,195,155,0.35)';
+                    ctx.lineWidth=0.9;
+                    ctx.beginPath();
+                    ctx.moveTo(cx,cy);
+                    ctx.lineTo(cx+Math.cos(angle)*canopyR, cy+Math.sin(angle)*canopyR);
+                    ctx.stroke();
+                }
+                ctx.fillStyle='#7a5c3e';
+                ctx.beginPath();
+                ctx.arc(cx,cy,8,0,Math.PI*2);
+                ctx.fill();
+                ctx.fillStyle='#5c3d20';
+                ctx.beginPath();
+                ctx.arc(cx,cy,3.5,0,Math.PI*2);
+                ctx.fill();
+                const shaftLen=H*0.52;
+                ctx.strokeStyle='#4a3528';
+                ctx.lineWidth=3.5;
+                ctx.lineCap='round';
+                ctx.beginPath();
+                ctx.moveTo(cx,cy+7);
+                ctx.lineTo(cx,cy+shaftLen);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(cx,cy+shaftLen,9,0,Math.PI);
+                ctx.stroke();
+
+                function drawFullPeony(ctx2,cx2,cy2,paintP,scaleFactor) {
+                    if (paintP<=0) return;
+                    const s=scaleFactor||1;
+                    for (let p=0; p<5; p++) {
+                        const pa=(p/5)*Math.PI*2-Math.PI/2;
+                        const pg=Math.min(Math.max((paintP-p*0.09)*1.7,0),1);
+                        if (pg<=0) continue;
+                        const px=cx2+Math.cos(pa)*18*s*pg;
+                        const py=cy2+Math.sin(pa)*18*s*pg;
+                        ctx2.fillStyle=`rgba(218,78,55,${0.84*pg})`;
+                        ctx2.beginPath();
+                        ctx2.arc(px,py,10*s*pg,0,Math.PI*2);
+                        ctx2.fill();
+                        ctx2.strokeStyle=`rgba(235,110,90,${0.25*pg})`;
+                        ctx2.lineWidth=0.7;
+                        ctx2.stroke();
+                    }
+                    if (paintP>0.35) {
+                        const ip=Math.min((paintP-0.35)/0.65,1);
+                        [-0.45,0.45,0].forEach(ipa => {
+                            const px=cx2+Math.cos(ipa)*7*s*ip;
+                            const py=cy2+Math.sin(ipa)*7*s*ip;
+                            ctx2.fillStyle=`rgba(238,105,75,${0.88*ip})`;
+                            ctx2.beginPath();
+                            ctx2.arc(px,py,5.5*s*ip,0,Math.PI*2);
+                            ctx2.fill();
+                        });
+                    }
+                    if (paintP>0.6) {
+                        const cp=(paintP-0.6)/0.4;
+                        ctx2.fillStyle=`rgba(196,154,69,${cp})`;
+                        ctx2.beginPath();
+                        ctx2.arc(cx2,cy2,4*s*cp,0,Math.PI*2);
+                        ctx2.fill();
+                        for (let st=0; st<6; st++) {
+                            const sa=(st/6)*Math.PI*2;
+                            ctx2.fillStyle=`rgba(220,180,100,${0.55*cp})`;
+                            ctx2.beginPath();
+                            ctx2.arc(cx2+Math.cos(sa)*2.5*s*cp, cy2+Math.sin(sa)*2.5*s*cp, 1.2, 0, Math.PI*2);
+                            ctx2.fill();
+                        }
+                    }
+                }
+                if (progress>0) {
+                    const paintP=Math.min(progress*1.15,1);
+                    if (paintP>0.1) {
+                        const bp=Math.min((paintP-0.1)/0.9,1);
+                        ctx.strokeStyle=`rgba(180,130,60,${0.5*bp})`;
+                        ctx.lineWidth=1;
+                        ctx.setLineDash([3,8]);
+                        ctx.beginPath();
+                        for (let a=leftA; a<=rightA; a+=0.06) {
+                            const r=canopyR-6;
+                            const px=cx+Math.cos(a)*r;
+                            const py=cy+Math.sin(a)*r;
+                            if (a===leftA) ctx.moveTo(px,py);
+                            else ctx.lineTo(px,py);
+                        }
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+                    const peonyCX=cx+2, peonyCY=cy-20;
+                    drawFullPeony(ctx, peonyCX, peonyCY, paintP);
+                    if (paintP>0.3) {
+                        const sp=Math.min((paintP-0.3)/0.7,1);
+                        drawFullPeony(ctx, cx-36, cy-8, sp, 0.55);
+                    }
+                    if (paintP>0.45) {
+                        const sp=Math.min((paintP-0.45)/0.55,1);
+                        drawFullPeony(ctx, cx+38, cy-4, sp, 0.5);
+                    }
+                    if (paintP>0.22) {
+                        const sp=Math.min((paintP-0.22)/0.78,1);
+                        ctx.strokeStyle=`rgba(80,50,30,${sp*0.5})`;
+                        ctx.lineWidth=1.4;
+                        ctx.lineCap='round';
+                        ctx.beginPath();
+                        ctx.moveTo(peonyCX-8, peonyCY+6);
+                        ctx.quadraticCurveTo(cx-20, cy-10, cx-38, cy-4);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(peonyCX+8, peonyCY+4);
+                        ctx.quadraticCurveTo(cx+24, cy-2, cx+40, cy);
+                        ctx.stroke();
+                    }
+                    if (paintP>0.5) {
+                        const lp=Math.min((paintP-0.5)/0.5,1);
+                        const leafSets = [
+                            [cx-18, cy-8, -0.35],
+                            [cx-28, cy-6, -0.55],
+                            [cx+16, cy-2, 0.3],
+                            [cx+26, cy-1, 0.5],
+                            [peonyCX-14, peonyCY+14, -0.2],
+                            [peonyCX+12, peonyCY+12, 0.25]
+                        ];
+                        leafSets.forEach(([lx,ly,rot]) => {
+                            ctx.save();
+                            ctx.translate(lx,ly);
+                            ctx.rotate(rot);
+                            const sc=0.65+0.35*lp;
+                            ctx.fillStyle=`rgba(98,138,70,${0.65*lp})`;
+                            ctx.beginPath();
+                            ctx.ellipse(0,0,10*sc,4*sc,0,0,Math.PI*2);
+                            ctx.fill();
+                            ctx.strokeStyle=`rgba(70,100,50,${0.3*lp})`;
+                            ctx.lineWidth=0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(-8*sc,0);
+                            ctx.lineTo(8*sc,0);
+                            ctx.stroke();
+                            ctx.restore();
+                        });
+                    }
+                }
+                if (progress<0.96) {
+                    const peonyCX=cx+2, peonyCY=cy-20;
+                    const brushX=peonyCX+(1-ease)*25*Math.cos(ease*Math.PI*2.5);
+                    const brushY=peonyCY+10+(1-ease)*18*Math.sin(ease*Math.PI*2);
+                    ctx.strokeStyle='#5a4a3a';
+                    ctx.lineWidth=1.8;
+                    ctx.lineCap='round';
+                    ctx.beginPath();
+                    ctx.moveTo(brushX,brushY);
+                    ctx.lineTo(brushX-5,brushY-16);
+                    ctx.stroke();
+                    ctx.fillStyle='#3a2a1a';
+                    ctx.beginPath();
+                    ctx.arc(brushX-5,brushY-16,2.8,0,Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle=`rgba(210,80,55,${0.35+Math.random()*0.15})`;
+                    ctx.beginPath();
+                    ctx.arc(brushX-5,brushY-18,2,0,Math.PI*2);
+                    ctx.fill();
+                    if (Math.random()>0.72) {
+                        ctx.fillStyle='rgba(40,20,10,0.2)';
+                        ctx.beginPath();
+                        ctx.arc(brushX-5,brushY-10,1.3,0,Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+            }
+            function drawApplyOil(ctx,W,H,time,ease,progress) {
+                getMistyRainBg(ctx,W,H);
+                drawMistOverlay(ctx,W,H,time);
+                const cx=W/2, cy=H*0.3;
+                const maxAngle=Math.PI*0.6;
+                const paperRadius=75;
+                const ribCount=14;
+                ctx.fillStyle='rgba(248,240,220,0.9)';
+                ctx.strokeStyle='rgba(190,170,140,0.4)';
+                ctx.lineWidth=1;
+                ctx.beginPath();
+                for (let a=-maxAngle/2; a<=maxAngle/2; a+=0.08) {
+                    const angle=-Math.PI/2+a;
+                    const px=cx+Math.cos(angle)*paperRadius;
+                    const py=cy+Math.sin(angle)*paperRadius;
+                    if (a===-maxAngle/2) ctx.moveTo(px,py);
+                    else ctx.lineTo(px,py);
+                }
+                ctx.fill();
+                ctx.stroke();
+                const oilP=ease;
+                if (oilP>0.02) {
+                    const oilGrad=ctx.createRadialGradient(cx,cy-8,0,cx,cy,paperRadius);
+                    oilGrad.addColorStop(0,`rgba(255,255,240,${0.35*oilP})`);
+                    oilGrad.addColorStop(0.5,`rgba(255,250,230,${0.18*oilP})`);
+                    oilGrad.addColorStop(1,'rgba(255,250,230,0)');
+                    ctx.fillStyle=oilGrad;
+                    ctx.beginPath();
+                    for (let a=-maxAngle/2; a<=maxAngle/2; a+=0.08) {
+                        const angle=-Math.PI/2+a;
+                        const px=cx+Math.cos(angle)*paperRadius;
+                        const py=cy+Math.sin(angle)*paperRadius;
+                        if (a===-maxAngle/2) ctx.moveTo(px,py);
+                        else ctx.lineTo(px,py);
+                    }
+                    ctx.fill();
+                }
+                for (let i=0; i<ribCount; i++) {
+                    const angle=-Math.PI/2-maxAngle/2+(maxAngle/(ribCount-1))*i;
+                    ctx.strokeStyle='rgba(180,200,160,0.3)';
+                    ctx.lineWidth=1;
+                    ctx.beginPath();
+                    ctx.moveTo(cx,cy);
+                    ctx.lineTo(cx+Math.cos(angle)*paperRadius, cy+Math.sin(angle)*paperRadius);
+                    ctx.stroke();
+                }
+                const dropCount=10;
+                for (let d=0; d<dropCount; d++) {
+                    const da=-Math.PI/2-maxAngle/2+(maxAngle/(dropCount-1))*d;
+                    const dx=cx+Math.cos(da)*(paperRadius-12);
+                    const dy=cy+Math.sin(da)*(paperRadius-12);
+                    const dp=Math.min(Math.max((progress-d*0.05)*2.5,0),1);
+                    if (dp>0) {
+                        ctx.fillStyle=`rgba(196,154,69,${0.55*dp})`;
+                        ctx.beginPath();
+                        ctx.arc(dx,dy+6*(1-dp),3.5*dp,0,Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+                ctx.fillStyle='#7a5c3e';
+                ctx.beginPath();
+                ctx.arc(cx,cy,9,0,Math.PI*2);
+                ctx.fill();
+                ctx.strokeStyle='#7a5c3e';
+                ctx.lineWidth=3.5;
+                ctx.beginPath();
+                ctx.moveTo(cx,cy+8);
+                ctx.lineTo(cx,H*0.8);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(cx,H*0.8,8,0,Math.PI);
+                ctx.stroke();
+                if (progress<0.93) {
+                    const brushA=-Math.PI/2-maxAngle/2+maxAngle*ease;
+                    const bx=cx+Math.cos(brushA)*(paperRadius+4);
+                    const by=cy+Math.sin(brushA)*(paperRadius+4);
+                    ctx.fillStyle='#c49a45';
+                    ctx.beginPath();
+                    ctx.arc(bx,by,5.5,0,Math.PI*2);
+                    ctx.fill();
+                    if (Math.random()>0.4 && progress>0.3) {
+                        ctx.fillStyle='rgba(255,255,200,0.6)';
+                        ctx.beginPath();
+                        ctx.arc(bx+3,by-3,2,0,Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+                if (progress>0.5) {
+                    ctx.strokeStyle='rgba(140,110,80,0.3)';
+                    ctx.lineWidth=1;
+                    ctx.beginPath();
+                    ctx.moveTo(W*0.25,H*0.85);
+                    ctx.lineTo(W*0.75,H*0.85);
+                    ctx.stroke();
+                }
+            }
+
+            // ─── 5. 步骤点击 ───
+            function playStepAnimation(stepIndex) {
+                const canvas=document.getElementById('stepCanvas'+stepIndex);
+                if (!canvas) return Promise.resolve();
+                const ctx=canvas.getContext('2d');
+                const W=canvas.width, H=canvas.height;
+                const fns=[drawSelectBamboo, drawCarveRibs, drawAssemble, drawPasteCanopy, drawPaintFlower, drawApplyOil];
+                const fn=fns[stepIndex];
+                if (!fn) return Promise.resolve();
+                return new Promise(resolve => {
+                    let start=null;
+                    const duration=stepIndex===4?2500:1800;
+                    function draw(timestamp) {
+                        if (!start) start=timestamp;
+                        const elapsed=timestamp-start;
+                        const progress=Math.min(elapsed/duration,1);
+                        const ease=easeInOutCubic(progress);
+                        ctx.clearRect(0,0,W,H);
+                        fn(ctx,W,H,elapsed,ease,progress);
+                        if (progress<1) requestAnimationFrame(draw);
+                        else { fn(ctx,W,H,duration,1,1); setTimeout(resolve,200); }
+                    }
+                    requestAnimationFrame(draw);
+                });
+            }
+
+            const TOTAL_STEPS=6;
+            let currentStep=0;
+            let stepLocked=false;
+
+            function markProgressDot(index, status) {
+                document.querySelectorAll('.progress-dot').forEach((dot,i) => {
+                    if (i===index) dot.className='progress-dot '+status;
+                });
+            }
+            function handleStepClick(stepIndex) {
+                if (stepLocked) return;
+                if (stepIndex!==currentStep) return;
+                const stepEl=document.getElementById('step'+stepIndex);
+                if (!stepEl || stepEl.classList.contains('completed')) return;
+                stepLocked=true;
+                playStepAnimation(stepIndex).then(() => {
+                    stepEl.classList.remove('active');
+                    stepEl.classList.add('completed');
+                    markProgressDot(stepIndex,'completed');
+                    currentStep++;
+                    if (currentStep<TOTAL_STEPS) {
+                        const nextEl=document.getElementById('step'+currentStep);
+                        if (nextEl) { nextEl.classList.add('active'); markProgressDot(currentStep,'active'); nextEl.scrollIntoView({behavior:'smooth',block:'center'}); }
+                    } else {
+                        markProgressDot(TOTAL_STEPS-1,'completed');
+                        document.getElementById('final').scrollIntoView({behavior:'smooth'});
+                        document.getElementById('finalBtn').disabled=false;
+                        document.getElementById('finalBtn').querySelector('.btn-text').textContent='撑开油纸伞';
+                        document.getElementById('finalStatus').textContent='六道工序已成，点击上方按钮，见证油纸伞绽放。';
+                    }
+                    stepLocked=false;
+                });
+            }
+            for (let i=0; i<TOTAL_STEPS; i++) {
+                const el=document.getElementById('step'+i);
+                if (el) el.addEventListener('click', ()=>handleStepClick(i));
+            }
+            setTimeout(() => {
+                const canvas=document.getElementById('stepCanvas0');
+                if (canvas) {
+                    const ctx=canvas.getContext('2d');
+                    drawSelectBamboo(ctx,canvas.width,canvas.height,0,0.3,0.3);
+                }
+            },100);
+
+            // ─── 6. 油纸伞 ───
+            const umbrellaCanvas=document.getElementById('umbrellaCanvas');
+            const umbCtx=umbrellaCanvas.getContext('2d');
+            const finalBtn=document.getElementById('finalBtn');
+            const finalStatus=document.getElementById('finalStatus');
+            let umbrellaState='closed';
+            let umbrellaAnimId=null;
+            let _currentRatio=0;
+
+            function drawUmbrella(ratio) {
+                const W=500,H=500;
+                umbCtx.clearRect(0,0,W,H);
+                const cx=W/2, cy=H*0.42;
+                const t=easeInOutCubic(ratio);
+                const r=150*t;
+                if (t>0.01) {
+                    const grad=umbCtx.createRadialGradient(cx,cy-10,0,cx,cy,r);
+                    grad.addColorStop(0,'#d4453a');
+                    grad.addColorStop(0.5,'#c4382d');
+                    grad.addColorStop(0.85,'#a82a22');
+                    grad.addColorStop(1,'#8c1f18');
+                    umbCtx.fillStyle=grad;
+                    umbCtx.beginPath();
+                    for (let a=0; a<=Math.PI*2; a+=0.03) {
+                        const px=cx+Math.cos(a)*r;
+                        const py=cy+Math.sin(a)*r*0.9;
+                        if (a===0) umbCtx.moveTo(px,py);
+                        else umbCtx.lineTo(px,py);
+                    }
+                    umbCtx.closePath();
+                    umbCtx.fill();
+                    for (let i=0; i<16; i++) {
+                        const a=(i/16)*Math.PI*2;
+                        umbCtx.strokeStyle='rgba(255,255,255,0.15)';
+                        umbCtx.lineWidth=0.8;
+                        umbCtx.beginPath();
+                        umbCtx.moveTo(cx,cy);
+                        umbCtx.lineTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r*0.9);
+                        umbCtx.stroke();
+                    }
+                    if (t>0.5) {
+                        const fp=(t-0.5)/0.5;
+                        for (let p=0; p<6; p++) {
+                            const pa=(p/6)*Math.PI*2;
+                            const px=cx+Math.cos(pa)*12*fp;
+                            const py=cy+Math.sin(pa)*12*fp*0.9;
+                            umbCtx.fillStyle=`rgba(244,222,150,${0.85*fp})`;
+                            umbCtx.beginPath();
+                            umbCtx.arc(px,py,7*fp,0,Math.PI*2);
+                            umbCtx.fill();
+                        }
+                        umbCtx.fillStyle=`rgba(200,60,45,${fp})`;
+                        umbCtx.beginPath();
+                        umbCtx.arc(cx,cy,4*fp,0,Math.PI*2);
+                        umbCtx.fill();
+                        for (let r2=0; r2<8; r2++) {
+                            const ra=(r2/8)*Math.PI*2+0.2;
+                            const rd=r*0.5;
+                            const fx=cx+Math.cos(ra)*rd;
+                            const fy=cy+Math.sin(ra)*rd*0.9;
+                            for (let p2=0; p2<5; p2++) {
+                                const pa2=(p2/5)*Math.PI*2;
+                                const px2=fx+Math.cos(pa2)*5*fp;
+                                const py2=fy+Math.sin(pa2)*5*fp*0.9;
+                                umbCtx.fillStyle=`rgba(244,222,150,${0.6*fp})`;
+                                umbCtx.beginPath();
+                                umbCtx.arc(px2,py2,3.5*fp,0,Math.PI*2);
+                                umbCtx.fill();
+                            }
+                        }
+                    }
+                    if (t>0.3) {
+                        const gp=Math.min((t-0.3)/0.7,1);
+                        umbCtx.strokeStyle=`rgba(224,194,120,${0.5*gp})`;
+                        umbCtx.lineWidth=2;
+                        umbCtx.setLineDash([6,4]);
+                        umbCtx.beginPath();
+                        for (let a=0; a<=Math.PI*2; a+=0.03) {
+                            const px=cx+Math.cos(a)*r;
+                            const py=cy+Math.sin(a)*r*0.9;
+                            if (a===0) umbCtx.moveTo(px,py);
+                            else umbCtx.lineTo(px,py);
+                        }
+                        umbCtx.closePath();
+                        umbCtx.stroke();
+                        umbCtx.setLineDash([]);
+                    }
+                }
+                umbCtx.strokeStyle='#4a3528';
+                umbCtx.lineWidth=5;
+                umbCtx.lineCap='round';
+                umbCtx.beginPath();
+                umbCtx.moveTo(cx,cy+6);
+                umbCtx.lineTo(cx,cy+200);
+                umbCtx.stroke();
+                umbCtx.strokeStyle='#4a3528';
+                umbCtx.lineWidth=4;
+                umbCtx.beginPath();
+                umbCtx.arc(cx,cy+200,12,-Math.PI*0.1,Math.PI*1.1);
+                umbCtx.stroke();
+                umbCtx.fillStyle='#c49a45';
+                umbCtx.beginPath();
+                umbCtx.arc(cx,cy,8,0,Math.PI*2);
+                umbCtx.fill();
+                const tipLen=18+(1-t)*12;
+                umbCtx.strokeStyle='#3d2b1f';
+                umbCtx.lineWidth=3;
+                umbCtx.beginPath();
+                umbCtx.moveTo(cx,cy);
+                umbCtx.lineTo(cx,cy-tipLen);
+                umbCtx.stroke();
+                umbCtx.fillStyle='#c49a45';
+                umbCtx.beginPath();
+                umbCtx.arc(cx,cy-tipLen,3,0,Math.PI*2);
+                umbCtx.fill();
+                const tasselY=cy+210;
+                umbCtx.strokeStyle='#c49a45';
+                umbCtx.lineWidth=1.5;
+                for (let ti=0; ti<7; ti++) {
+                    const tx=cx+(ti-3)*5;
+                    umbCtx.beginPath();
+                    umbCtx.moveTo(tx,tasselY);
+                    umbCtx.lineTo(tx+(ti-3)*1.5,tasselY+18);
+                    umbCtx.stroke();
+                }
+                umbCtx.fillStyle='#c49a45';
+                umbCtx.beginPath();
+                umbCtx.arc(cx,tasselY,4,0,Math.PI*2);
+                umbCtx.fill();
+            }
+
+            function animateUmbrella(from,to,duration,onDone) {
+                const startTime=performance.now();
+                if (umbrellaAnimId) cancelAnimationFrame(umbrellaAnimId);
+                function frame(now) {
+                    const elapsed=now-startTime;
+                    const progress=Math.min(elapsed/duration,1);
+                    const eased=easeInOutCubic(progress);
+                    const ratio=from+(to-from)*eased;
+                    _currentRatio=ratio;
+                    if ((to===1 && ratio>0.98) || (to===0 && ratio<0.02) || progress>=1) {
+                        const finalR=to===0 && ratio<0.02 ? 0 : to===1 && ratio>0.98 ? 1 : to;
+                        _currentRatio=finalR;
+                        drawUmbrella(finalR);
+                        if (onDone) onDone();
+                        umbrellaAnimId=null;
+                        return;
+                    }
+                    drawUmbrella(ratio);
+                    umbrellaAnimId=requestAnimationFrame(frame);
+                }
+                umbrellaAnimId=requestAnimationFrame(frame);
+            }
+            drawUmbrella(0);
+            finalBtn.disabled=true;
+
+            finalBtn.addEventListener('click', function() {
+                if (umbrellaAnimId) return;
+                if (umbrellaState==='closed' || umbrellaState==='closing') {
+                    umbrellaState='opening';
+                    finalBtn.disabled=true;
+                    finalStatus.textContent='油纸伞正在缓缓撑开……';
+                    animateUmbrella(_currentRatio,1,2500,()=>{
+                        umbrellaState='open';
+                        finalBtn.disabled=false;
+                        finalBtn.querySelector('.btn-text').textContent='收起油纸伞';
+                        finalStatus.textContent='纸伞轻展，圆满如月。—— 点击按钮收伞回拢。';
+                    });
+                } else if (umbrellaState==='open' || umbrellaState==='opening') {
+                    umbrellaState='closing';
+                    finalBtn.disabled=true;
+                    finalStatus.textContent='油纸伞正在缓缓收起……';
+                    animateUmbrella(_currentRatio,0,2500,()=>{
+                        umbrellaState='closed';
+                        finalBtn.disabled=false;
+                        finalBtn.querySelector('.btn-text').textContent='撑开油纸伞';
+                        finalStatus.textContent='一开一合间，尽显千年匠心。—— 点击再次撑开。';
+                    });
+                }
+            });
+
+            // ─── 7. 相机拍照 + 自动轮播 ───
+            const albumData = {
+                0: {
+                    displayId:'display0',
+                    thumbsId:'thumbs0',
+                    counterId:'counter0',
+                    images:['../04-图片资源/youzhisan/10.jpg','../04-图片资源/youzhisan/7.jpg','../04-图片资源/youzhisan/12.jpg','../04-图片资源/youzhisan/4.jpg','../04-图片资源/youzhisan/30.jpg','../04-图片资源/youzhisan/24.jpg'],
+                    labels:['图1','图2','图3','图4','图5','图6'],
+                    currentIndex:0,
+                    total:6,
+                    autoTimer: null,
+                    isAutoPlaying: false
+                },
+                1: {
+                    displayId:'display1',
+                    thumbsId:'thumbs1',
+                    counterId:'counter1',
+                    images:['../04-图片资源/youzhisan/6.jpg','../04-图片资源/youzhisan/8.jpg','../04-图片资源/youzhisan/11.jpg','../04-图片资源/youzhisan/9.jpg','../04-图片资源/youzhisan/19.jpg','../04-图片资源/youzhisan/20.jpg','../04-图片资源/youzhisan/22.jpg','../04-图片资源/youzhisan/26.jpg','../04-图片资源/youzhisan/27.jpg'],
+                    labels:['图1','图2','图3','图4','图5','图6','图7','图8','图9'],
+                    currentIndex:0,
+                    total:9,
+                    autoTimer: null,
+                    isAutoPlaying: false
+                },
+                2: {
+                    displayId:'display2',
+                    thumbsId:'thumbs2',
+                    counterId:'counter2',
+                    images:['../04-图片资源/youzhisan/1.jpg','../04-图片资源/youzhisan/2.jpg','../04-图片资源/youzhisan/3.jpg','../04-图片资源/youzhisan/5.jpg','../04-图片资源/youzhisan/29.jpg','../04-图片资源/youzhisan/31.jpg'],
+                    labels:['图1','图2','图3','图4','图5','图6'],
+                    currentIndex:0,
+                    total:6,
+                    autoTimer: null,
+                    isAutoPlaying: false
+                }
+            };
+
+            Object.keys(albumData).forEach(key => {
+                const data=albumData[key];
+                const thumbsContainer=document.getElementById(data.thumbsId);
+                if (!thumbsContainer) return;
+                data.images.forEach((img,idx)=>{
+                    const thumb=document.createElement('div');
+                    thumb.className='thumb'+(idx===0?' active':'');
+                    thumb.dataset.index=idx;
+                    const imgEl=document.createElement('img');
+                    imgEl.src=img;
+                    imgEl.alt='thumb';
+                    imgEl.onerror=function(){ this.style.display='none'; };
+                    thumb.appendChild(imgEl);
+                    const label=document.createElement('span');
+                    label.className='thumb-label';
+                    label.textContent=data.labels[idx];
+                    thumb.appendChild(label);
+                    thumb.addEventListener('click',function(){
+                        const idx2=parseInt(this.dataset.index);
+                        showPhoto(key,idx2);
+                        // 点击缩略图时暂停自动轮播
+                        stopAutoPlay(key);
+                    });
+                    thumbsContainer.appendChild(thumb);
+                });
+                updateCounter(key);
+            });
+
+            function showPhoto(albumKey,index) {
+                const data=albumData[albumKey];
+                if (!data) return;
+                const display=document.getElementById(data.displayId);
+                const slots=display.querySelectorAll('.photo-slot');
+                const thumbs=document.querySelectorAll(`#${data.thumbsId} .thumb`);
+                data.currentIndex=index;
+                slots.forEach((slot,i)=>{ slot.classList.toggle('show', i===index); });
+                thumbs.forEach((thumb,i)=>{ thumb.classList.toggle('active', i===index); });
+                updateCounter(albumKey);
+            }
+
+            function updateCounter(albumKey) {
+                const data=albumData[albumKey];
+                if (!data) return;
+                const counter=document.getElementById(data.counterId);
+                if (counter) counter.textContent=data.labels[data.currentIndex]+' / '+data.total;
+            }
+
+            // 自动轮播
+            function startAutoPlay(albumKey) {
+                const data=albumData[albumKey];
+                if (!data) return;
+                if (data.isAutoPlaying) return;
+                data.isAutoPlaying = true;
+                const btn = document.querySelector(`.auto-play-btn[data-album="${albumKey}"]`);
+                if (btn) { btn.textContent = '⏹ 停止轮播'; btn.classList.add('active'); }
+                data.autoTimer = setInterval(() => {
+                    const nextIndex = (data.currentIndex + 1) % data.total;
+                    showPhoto(albumKey, nextIndex);
+                }, 2000);
+            }
+
+            function stopAutoPlay(albumKey) {
+                const data=albumData[albumKey];
+                if (!data) return;
+                if (data.autoTimer) {
+                    clearInterval(data.autoTimer);
+                    data.autoTimer = null;
+                }
+                data.isAutoPlaying = false;
+                const btn = document.querySelector(`.auto-play-btn[data-album="${albumKey}"]`);
+                if (btn) { btn.textContent = '▶ 自动轮播'; btn.classList.remove('active'); }
+            }
+
+            function toggleAutoPlay(albumKey) {
+                const data=albumData[albumKey];
+                if (!data) return;
+                if (data.isAutoPlaying) {
+                    stopAutoPlay(albumKey);
+                } else {
+                    startAutoPlay(albumKey);
+                }
+            }
+
+            document.querySelectorAll('.auto-play-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const albumKey = this.dataset.album;
+                    toggleAutoPlay(albumKey);
+                });
+            });
+
+            // 拍照按钮
+            document.querySelectorAll('.shoot-btn').forEach(btn=>{
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const album=this.closest('.photo-album');
+                    if (!album) return;
+                    const albumKey=album.dataset.album;
+                    const data=albumData[albumKey];
+                    if (!data) return;
+                    if (this.disabled) return;
+                    this.disabled=true;
+                    shutterSound.play();
+                    album.classList.remove('shooting');
+                    void album.offsetWidth;
+                    album.classList.add('shooting');
+                    // 拍照时暂停自动轮播
+                    stopAutoPlay(albumKey);
+                    const nextIndex=(data.currentIndex+1)%data.total;
+                    setTimeout(()=>{
+                        showPhoto(albumKey,nextIndex);
+                        setTimeout(()=>{
+                            this.disabled=false;
+                            album.classList.remove('shooting');
+                        },350);
+                    },400);
+                });
+            });
+
+            setTimeout(()=>{
+                Object.keys(albumData).forEach(key=>updateCounter(key));
+            },200);
+
+        })();
+    </script>
+
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

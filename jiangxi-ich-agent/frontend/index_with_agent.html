@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>江西文脉 · 青绿瓷韵</title>
+  <link rel="stylesheet" href="其他/shared.css" />
+  <style>
+    /* ===== 全局重置 & 青春色系变量 ===== */
+    :root {
+      --bg: #f0f4f3;
+      --bg-soft: #f8faf9;
+      --text: #1a2f2e;
+      --text-soft: #3d5c5a;
+      --text-muted: #6b8a88;
+      --accent: #2c5f5d;
+      --accent-light: #4a8a88;
+      --accent-glow: rgba(44,95,93,0.15);
+      --card-bg: rgba(255,255,255,0.65);
+      --card-border: rgba(44,95,93,0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      background: var(--bg); color: var(--text);
+    }
+    /* 背景由 Canvas 动态水彩晕染接管 */
+/* ===== 滚动入场动画 ===== */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes fadeInScale{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes lineExpand{from{width:0}to{width:80px}}
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.reveal-left.show{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1) 0.15s}
+.reveal-right.show{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(0.92);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.reveal-scale.show{opacity:1;transform:none}
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* 导航栏与日历样式统一由 其他/shared.css 提供（金色暗色主题） */
+
+    /* ===== 全屏滚动 ===== */
+    .fp-container {
+      height: 100vh; overflow-y: scroll; scroll-snap-type: y proximity;
+      scroll-behavior: smooth;
+    }
+    .fp-section {
+      height: 100vh; scroll-snap-align: start;
+      position: relative; overflow: hidden;
+    }
+
+    /* 滚动指示器 — 青春圆点 */
+    .fp-nav {
+      position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+      z-index: 999; display: flex; flex-direction: column; gap: 16px;
+    }
+    .fp-nav .fp-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: rgba(100, 130, 128, 0.3);
+      cursor: pointer; transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .fp-nav .fp-dot.active {
+      background: #2c5f5d; border-color: #e8f0ef;
+      transform: scale(1.3);
+      box-shadow: 0 0 0 3px rgba(44,95,93,0.18);
+    }
+    @media (max-width: 768px) { .fp-nav { display: none; } }
+
+    /* ===== 第1屏: 轮播 (青春柔和) ===== */
+    .carousel { width: 100%; height: 100%; position: relative; background: #eef2f1; }
+    .carousel-main { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .carousel-main-slide {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0; background-size: cover; background-position: center;
+      transition: opacity 0.8s ease;
+    }
+    .carousel-main-slide.active { opacity: 1; }
+    .carousel-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(232,244,243,0.1) 0%, rgba(225,235,234,0.3) 60%, rgba(210,225,224,0.6) 100%);
+      pointer-events: none;
+    }
+    .carousel-content {
+      position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; z-index: 2; width: 80%;
+      color: var(--text);
+    }
+    .carousel-content h1 {
+      font-size: 48px; font-weight: 300; letter-spacing: 12px;
+      margin-bottom: 16px; text-shadow: 0 2px 12px rgba(232,244,243,0.6);
+      color: #1a2f2e;
+    }
+    .carousel-content p {
+      font-size: 18px; letter-spacing: 4px;
+      color: #3d5c5a; text-shadow: 0 1px 6px rgba(232,244,243,0.5);
+    }
+    .carousel-thumbs {
+      position: absolute; bottom: 28px; right: 28px; z-index: 10;
+      display: flex; gap: 8px; padding: 8px 12px;
+      background: rgba(255, 248, 235, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid rgba(44,95,93,0.18);
+    }
+    .carousel-thumb {
+      width: 100px; height: 60px; cursor: pointer; overflow: hidden;
+      border-radius: 10px; border: 2px solid transparent;
+      transition: all 0.3s; opacity: 0.5;
+    }
+    .carousel-thumb:hover { transform: scale(1.08); }
+    .carousel-thumb.active {
+      border-color: #2c5f5d; opacity: 1;
+      box-shadow: 0 0 0 3px rgba(44,95,93,0.18);
+    }
+    .carousel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-thumb .thumb-label {
+      position: absolute; bottom: 2px; left: 0; width: 100%;
+      text-align: center; color: #1a2f2e; font-size: 10px; font-weight: 600;
+      background: rgba(255,248,235,0.7); padding: 1px 0;
+      backdrop-filter: blur(2px);
+    }
+    .scroll-hint {
+      position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+      color: #6b8a88; font-size: 13px; letter-spacing: 2px;
+      z-index: 3; animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100%{ transform: translateX(-50%) translateY(0); }
+      50%{ transform: translateX(-50%) translateY(8px); }
+    }
+    @media (max-width: 768px) {
+      .carousel-content h1 { font-size: 28px; letter-spacing: 6px; }
+      .carousel-content p { font-size: 14px; }
+      .carousel-thumbs { bottom: 12px; right: 12px; padding: 6px; gap: 4px; }
+      .carousel-thumb { width: 60px; height: 40px; }
+      .scroll-hint { bottom: 70px; }
+    }
+
+    /* ===== 第2屏: 非遗门类 (青春色) ===== */
+    .cat-stagger-section {
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cat-stagger-section::before {
+      content: ''; position: absolute; top: -10%; left: -5%;
+      width: 50%; height: 60%;
+      background: radial-gradient(circle, rgba(180,123,74,0.05) 0%, transparent 60%);
+    }
+    .cat-stagger-title {
+      position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+      text-align: center; z-index: 2; width: 100%;
+    }
+    .cat-stagger-title h2 {
+      font-size: 30px; color: #2c5f5d; letter-spacing: 6px;
+      margin-bottom: 6px; font-weight: 400;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cat-stagger-title p { font-size: 13px; color: #6b8a88; letter-spacing: 3px; }
+    .cat-stagger-title .line {
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      margin: 16px auto 0; border-radius: 1px;
+      transition: width 1s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cat-stagger-title .line.show { width: 80px; }
+
+    .cat-gallery {
+      display: flex; gap: 8px; width: 100%; max-width: 1300px;
+      height: 520px; padding: 0 40px; margin-top: 20px;
+      position: relative; z-index: 1;
+    }
+    .cat-hero {
+      width: 36%; flex-shrink: 0; position: relative; overflow: hidden;
+      border-radius: 18px; cursor: pointer; background: #eef2f1;
+      opacity: 0; transform: translateX(-40px) scale(0.96);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .cat-hero.visible { opacity: 1; transform: translateX(0) scale(1); }
+    .cat-hero .ch-img {
+      position: absolute; top: -5%; left: -5%; width: 110%; height: 110%;
+      background-size: cover; background-position: center;
+      transition: transform 1s;
+    }
+    .cat-hero:hover .ch-img { transform: scale(1.05); }
+    .cat-hero .ch-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(225,235,234,0.9) 0%, rgba(225,235,234,0.2) 60%);
+    }
+    .cat-hero .ch-content {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+      padding: 32px 28px 30px; color: var(--text); z-index: 2;
+    }
+    .cat-hero .ch-label {
+      display: inline-block; font-size: 10px; color: #2c5f5d;
+      border: 1px solid rgba(180,123,74,0.3); padding: 2px 12px;
+      border-radius: 20px; letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .cat-hero .ch-count {
+      font-size: 60px; font-weight: 700; color: #2c5f5d; line-height: 1;
+    }
+    .cat-hero .ch-count::after {
+      content: '项'; font-size: 16px; font-weight: 400;
+      color: #5a7876; margin-left: 4px; vertical-align: super;
+    }
+    .cat-hero .ch-name {
+      font-size: 26px; font-weight: 600; letter-spacing: 4px;
+      margin-top: 6px; color: #1a2f2e;
+    }
+    .cat-hero .ch-desc {
+      font-size: 14px; color: #4a5e5c; margin-top: 6px;
+      letter-spacing: 1px; max-width: 260px;
+    }
+
+    .cat-list {
+      flex: 1; display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr; gap: 8px;
+    }
+    .cat-item {
+      position: relative; overflow: hidden; border-radius: 16px;
+      cursor: pointer; background: #eef2f1;
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .cat-item.visible { opacity: 1; transform: translateY(0); }
+    .cat-item .ci-img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 1s;
+    }
+    .cat-item:hover .ci-img { transform: scale(1.06); }
+    .cat-item .ci-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(225,235,234,0.9) 0%, rgba(225,235,234,0.1) 70%);
+    }
+    .cat-item .ci-content {
+      position: absolute; bottom: 0; left: 0; width: 100%;
+      padding: 14px 14px 14px; color: var(--text); z-index: 2;
+    }
+    .cat-item .ci-count {
+      font-size: 28px; font-weight: 700; color: #2c5f5d; line-height: 1;
+    }
+    .cat-item .ci-count::after {
+      content: '项'; font-size: 10px; font-weight: 400;
+      color: #5a7876; margin-left: 2px; vertical-align: super;
+    }
+    .cat-item .ci-name {
+      font-size: 15px; font-weight: 600; letter-spacing: 2px;
+      margin-top: 2px; color: #1a2f2e;
+    }
+    .cat-item .ci-desc {
+      font-size: 11px; color: #4a5e5c; margin-top: 2px;
+      max-height: 0; overflow: hidden; transition: max-height 0.3s;
+    }
+    .cat-item:hover .ci-desc { max-height: 40px; }
+
+    @media (max-width: 1024px) {
+      .cat-gallery { flex-direction: column; height: auto; padding: 0 20px; }
+      .cat-hero { width: 100%; min-height: 220px; }
+      .cat-list { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .cat-list { grid-template-columns: repeat(2, 1fr); }
+      .cat-hero .ch-count { font-size: 40px; }
+    }
+
+    .cat-card:hover,.map-stats:hover,.tree-card:hover,.gantt-card:hover,.wall-card:hover{
+      transform: translateY(-5px) scale(1.012);
+      box-shadow: 0 24px 60px rgba(44,95,93,0.08), 0 10px 24px rgba(0,0,0,0.04);
+      border-color: rgba(44,95,93,0.2);
+    }
+
+    /* ===== 第3屏: 江西非遗地图 (保留原版) ===== */
+    .map-section {
+      background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 0;
+    }
+    .map-title {
+      text-align: center; color: var(--text); margin-bottom: 20px;
+    }
+    .map-title h2 { font-size: 28px; color: #2c5f5d; letter-spacing: 6px; font-weight: 400; margin-bottom: 6px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .map-title p { font-size: 13px; color: #5a7876; letter-spacing: 3px; }
+    .map-title .line { width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); margin: 10px auto 0; border-radius: 1px; transition: width 1s cubic-bezier(0.22,1,0.36,1); }
+    .map-title .line.show { width: 80px; }
+    .map-inner {
+      display: flex; gap: 40px; width: 88%; max-width: 1100px; align-items: flex-start;
+    }
+    .jx-map-col { flex-shrink: 0; width: 320px; }
+    .jx-map { width: 320px; position: relative; }
+    .jx-map svg { width: 100%; height: auto; }
+    .map-path {
+      fill: rgba(180,123,74,0.08); stroke: rgba(180,123,74,0.3); stroke-width: 1;
+      transition: fill 0.3s, stroke 0.3s;
+    }
+    .map-path:hover { fill: rgba(44,95,93,0.18); stroke: #b47b4a; }
+    .map-stats {
+      flex: 1; background: rgba(248,250,249,0.5); border: 1px solid rgba(44,95,93,0.12);
+      border-radius: 20px; padding: 20px 24px;
+      backdrop-filter: blur(4px);
+    }
+    .map-stats h3 { font-size: 16px; color: #2c5f5d; letter-spacing: 2px; margin-bottom: 12px; }
+    .map-stats table { width: 100%; border-collapse: collapse; }
+    .map-stats th {
+      font-size: 12px; color: #5a7876; padding: 6px 8px; text-align: left;
+      border-bottom: 1px solid rgba(44,95,93,0.12);
+    }
+    .map-stats td {
+      font-size: 12px; color: #1a2f2e; padding: 5px 8px;
+      border-bottom: 1px solid rgba(180,123,74,0.06);
+    }
+    .map-stats td:first-child { color: #2c5f5d; }
+    .map-stats tbody tr { transition: background 0.2s; }
+    .map-stats tbody tr:hover { background: rgba(180,123,74,0.08); }
+    .map-hotspot {
+      position: absolute; width: 11px; height: 11px; border-radius: 50%;
+      background: #2c5f5d; cursor: pointer; z-index: 5;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px rgba(180,123,74,0.4);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .map-hotspot:hover { transform: translate(-50%, -50%) scale(1.4); box-shadow: 0 0 16px rgba(180,123,74,0.6); }
+    /* ===== 点亮（点击选中）状态 ===== */
+    .map-hotspot.active {
+      background: #ff8a3d;
+      transform: translate(-50%, -50%) scale(1.8);
+      box-shadow: 0 0 0 6px rgba(255,138,61,0.20), 0 0 24px 7px rgba(255,153,80,0.75);
+      z-index: 9;
+    }
+    .map-hotspot .ring {
+      position: absolute; left: 50%; top: 50%; width: 100%; height: 100%;
+      border-radius: 50%; transform: translate(-50%,-50%);
+      border: 2px solid rgba(255,138,61,0.75); opacity: 0; pointer-events: none;
+    }
+    .map-hotspot.active .ring { animation: hotspotPulse 1.6s ease-out infinite; }
+    @keyframes hotspotPulse {
+      0%   { opacity: 0.85; transform: translate(-50%,-50%) scale(1); }
+      100% { opacity: 0;    transform: translate(-50%,-50%) scale(3.8); }
+    }
+    .hotspot-label {
+      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      white-space: nowrap; font-size: 11px; color: #2c5f5d;
+      background: rgba(255,248,235,0.9); padding: 3px 10px; border-radius: 8px;
+      border: 1px solid rgba(44,95,93,0.18); opacity: 0; transition: opacity 0.2s;
+      pointer-events: none; backdrop-filter: blur(4px);
+    }
+    .map-hotspot:hover .hotspot-label,
+    .map-hotspot.active .hotspot-label { opacity: 1; }
+    .map-hotspot.active .hotspot-label {
+      background: #ff8a3d; color: #fff; border-color: #ff8a3d; font-weight: 700;
+      box-shadow: 0 2px 10px rgba(255,138,61,0.45);
+    }
+    /* 选中城市读数条 */
+    .map-readout {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px; padding: 10px 14px; border-radius: 14px;
+      background: linear-gradient(120deg, rgba(255,229,163,0.55), rgba(255,176,193,0.35));
+      border: 1px solid rgba(180,123,74,0.18); font-size: 13px; color: #4a5e5c;
+      transition: background 0.3s;
+    }
+    .map-readout .ro-city { font-size: 16px; font-weight: 700; color: #b4562a; letter-spacing: 1px; }
+    .map-readout .ro-count { font-weight: 700; color: #ff8a3d; }
+    .map-readout .ro-hint { color: #6b8a88; }
+    /* 提示：点击地图上的城市点亮它 */
+    .map-tip { text-align:center; font-size:12px; color:#6b8a88; margin-top:12px; letter-spacing:1px; }
+    @media (max-width: 768px) {
+      .map-inner { flex-direction: column; align-items: center; }
+      .jx-map-col { width: 200px; }
+      .jx-map { width: 200px; }
+    }
+
+    /* ===== 第4屏: 甘特图 (从 非遗技术申报甘特图.html 移植) ===== */
+    .gantt-section {
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 0;
+    }
+    .gantt-card {
+      width: 94%; max-width: 1200px;
+      background: rgba(255,253,248,0.72);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      border: 1px solid rgba(236,228,216,0.8);
+      padding: 28px 24px 24px;
+      box-shadow: 0 8px 32px rgba(180,123,74,0.10);
+    }
+    .gantt-card .legend {
+      display: flex; flex-wrap: wrap; gap: 10px 18px;
+      margin: 0 0 14px; font-size: 12.5px; color: #4a5e5c;
+    }
+    .gantt-card .legend span {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .gantt-card .swatch {
+      width: 13px; height: 13px; border-radius: 6px; display: inline-block;
+    }
+    .gantt-card .gantt-title {
+      font-size: 18px; font-weight: 600; color: #1a2f2e;
+      margin-bottom: 6px; letter-spacing: 2px;
+    }
+    .gantt-card .gantt-sub {
+      font-size: 13px; color: #5a7876; margin-bottom: 14px;
+    }
+    /* 五批次概览带 */
+    .gantt-card .gantt-batches {
+      display: flex; gap: 10px; margin: 0 0 16px;
+    }
+    .gantt-card .batch-pill {
+      flex: 1; text-align: center; padding: 9px 4px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,246,233,0.35));
+      border: 1px solid rgba(180,123,74,0.18);
+    }
+    .gantt-card .batch-pill .bp-name { font-size: 12.5px; font-weight: 700; color: #7a3f1a; letter-spacing: 1px; }
+    .gantt-card .batch-pill .bp-year { font-size: 19px; font-weight: 700; color: #b4562a; line-height: 1.1; }
+    .gantt-card .batch-pill .bp-count { font-size: 11px; color: #6b8a88; margin-top: 2px; }
+    /* 时间轴 + 类目行 */
+    .gantt-card .gantt-scroll { overflow-x: auto; }
+    .gantt-card .gantt-inner { min-width: 640px; }
+    .gantt-card .gantt-axis {
+      position: relative; height: 44px; margin-left: 200px;
+      border-bottom: 2px solid rgba(44,95,93,0.22);
+    }
+    .gantt-card .gantt-axis .ax-mark {
+      position: absolute; top: 0; transform: translateX(-50%); text-align: center;
+    }
+    .gantt-card .gantt-axis .ax-mark .ax-batch { font-size: 10px; color: #2c5f5d; white-space: nowrap; }
+    .gantt-card .gantt-axis .ax-mark .ax-yr { font-size: 13px; font-weight: 700; color: #1a2f2e; }
+    .gantt-card .gantt-axis .ax-mark::after {
+      content: ''; position: absolute; top: 34px; left: 50%; width: 2px; height: 10px;
+      background: rgba(180,123,74,0.4); transform: translateX(-50%);
+    }
+    .gantt-card .gantt-row {
+      display: grid; grid-template-columns: 200px 1fr; align-items: center;
+      min-height: 34px; border-bottom: 1px solid #f0e8de;
+    }
+    .gantt-card .gantt-row .gr-label {
+      font-size: 12.5px; color: #1a2f2e; padding-right: 10px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .gantt-card .gantt-row .gr-track { position: relative; height: 34px; }
+    .gantt-card .gr-marker {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 2px 7px rgba(120,90,60,0.22);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .gantt-card .gr-marker:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 4px 12px rgba(120,90,60,0.32); z-index: 3;
+    }
+    .gantt-card .gr-marker.active {
+      transform: translate(-50%, -50%) scale(1.28);
+      box-shadow: 0 0 0 4px rgba(180,123,74,0.28), 0 4px 14px rgba(120,90,60,0.36); z-index: 4;
+    }
+
+    /* 批次概览卡可点击 + 浮层名单 */
+    .gantt-card { position: relative; }
+    .gantt-card .batch-pill {
+      cursor: pointer; transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+    .gantt-card .batch-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(180,123,74,0.18);
+      background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,243,228,0.5));
+    }
+    .gantt-card .batch-pill.active {
+      box-shadow: 0 0 0 2px rgba(180,123,74,0.4), 0 6px 16px rgba(44,95,93,0.18);
+    }
+    .gantt-card .gantt-pop {
+      position: absolute; top: 56px; right: 24px; z-index: 30;
+      width: 290px; max-height: 76%; overflow-y: auto;
+      background: rgba(255,252,246,0.94); backdrop-filter: blur(14px);
+      border: 1px solid rgba(180,123,74,0.30); border-radius: 18px;
+      box-shadow: 0 16px 44px rgba(120,90,60,0.22);
+      padding: 16px 18px 18px;
+      opacity: 0; transform: translateY(-8px) scale(0.98);
+      pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    }
+    .gantt-card .gantt-pop.show { opacity: 1; transform: none; pointer-events: auto; }
+    .gantt-card .gantt-pop .gp-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+    }
+    .gantt-card .gantt-pop .gp-title { font-size: 15px; font-weight: 700; color: #1a2f2e; letter-spacing: 1px; }
+    .gantt-card .gantt-pop .gp-sub { font-size: 12px; color: #2c5f5d; margin-top: 3px; letter-spacing: 0.5px; }
+    .gantt-card .gantt-pop .gp-close {
+      cursor: pointer; border: none; flex-shrink: 0;
+      background: rgba(180,123,74,0.12); color: #7a3f1a;
+      width: 26px; height: 26px; border-radius: 50%; font-size: 16px; line-height: 1;
+      transition: background 0.16s;
+    }
+    .gantt-card .gantt-pop .gp-close:hover { background: rgba(180,123,74,0.24); }
+    .gantt-card .gantt-pop ul { list-style: none; margin: 0; padding: 0; }
+    .gantt-card .gantt-pop li {
+      font-size: 13px; color: #4a4036; padding: 8px 11px; border-radius: 10px;
+      margin-bottom: 6px; background: rgba(180,123,74,0.08);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .gantt-card .gantt-pop li .gp-note { font-size: 11px; color: #6b8a88; }
+    .gantt-card .gantt-pop .gp-empty { font-size: 13px; color: #6b8a88; padding: 6px 2px; }
+    @media (max-width: 768px) {
+      .gantt-card .gantt-pop { right: 12px; left: 12px; width: auto; top: 50px; }
+    }
+
+    /* ===== 第4屏: 非遗分类树 (手绘风) ===== */
+    .tree-section {
+      background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 0;
+    }
+    .tree-title { text-align: center; color: var(--text); margin-bottom: 14px; }
+    .tree-title h2 { font-size: 28px; color: #2c5f5d; letter-spacing: 6px; font-weight: 400; margin-bottom: 6px;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tree-title p { font-size: 13px; color: #5a7876; letter-spacing: 2px; }
+    .tree-title .line { width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); margin: 10px auto 0; border-radius: 1px; transition: width 1s cubic-bezier(0.22,1,0.36,1); }
+    .tree-title .line.show { width: 80px; }
+    .tree-card {
+      width: 96%; max-width: 1500px;
+      background: rgba(255,255,255,0.62);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(236,228,216,0.85);
+      box-shadow: 0 8px 32px rgba(180,123,74,0.10);
+      padding: 16px 18px;
+      overflow: hidden;
+    }
+    .tree-card svg.diagram { display:block; width:100%; height:auto; }
+    .tree-card .edge{ fill:none; stroke:#5a4a3a; stroke-width:2; stroke-linecap:round; transition:opacity .15s ease, stroke-width .15s ease; }
+    .tree-card .edge.dim{ opacity:.12; }
+    .tree-card .edge.active{ stroke-width:3.4; }
+    .tree-card .spine{ fill:none; stroke-linecap:round; transition:opacity .15s ease, stroke-width .15s ease; }
+    .tree-card .spine.dim{ opacity:.14; }
+    .tree-card .spine.active{ stroke-width:3.2; }
+    .tree-card .node{ cursor:pointer; transition:opacity .15s ease; }
+    .tree-card .node.dim{ opacity:.3; }
+    .tree-card .hit{ fill:transparent; pointer-events:all; }
+    .tree-card .root-title{ font-size:20px; font-weight:700; fill:#7a3f1a; text-anchor:middle; }
+    .tree-card .root-sub{ font-size:12px; fill:#8a6a4a; text-anchor:middle; }
+    .tree-card .cat-title{ font-size:13.5px; font-weight:700; fill:#3a2a1a; text-anchor:middle; }
+    .tree-card .cat-gtag{ font-size:10.5px; fill:#6a5a4a; text-anchor:middle; }
+    .tree-card .pill-title{ font-size:12px; fill:#333; text-anchor:middle; }
+    .tree-card .pill.dim{ opacity:.24; }
+    .tree-card .title-big{ font-size:21px; fill:#7a3f1a; font-weight:700; }
+    .tree-card .title-sub{ font-size:12px; fill:#6b8a88; }
+    .tree-card .legend-label{ font-size:12.5px; fill:#5a4a3a; }
+    /* 树 · 点击弹出小卡 */
+    .tree-info-card{
+      position:fixed; z-index:1200; width:248px;
+      background:#fffdf9; border:2px solid #7a3f1a; border-radius:14px;
+      box-shadow:0 12px 30px rgba(0,0,0,.20);
+      color:#2a2a2a; opacity:0; pointer-events:none; transition:opacity .12s ease;
+      font-family:inherit;
+    }
+    .tree-info-card.show{ opacity:1; pointer-events:auto; }
+    .tree-info-card .ic-head{ display:flex; justify-content:space-between; align-items:center;
+      padding:9px 13px; border-radius:11px 11px 0 0; font-weight:700; font-size:15px;
+      border-bottom:1px dashed rgba(0,0,0,.18); }
+    .tree-info-card .ic-close{ cursor:pointer; font-size:17px; line-height:1; opacity:.45; }
+    .tree-info-card .ic-close:hover{ opacity:1; }
+    .tree-info-card .ic-body{ padding:9px 13px 12px; }
+    .tree-info-card .ic-group{ font-size:11.5px; color:#8a8a8a; margin-bottom:7px; }
+    .tree-info-card .ic-list{ list-style:none; margin:0; padding:0; }
+    .tree-info-card .ic-list li{ font-size:12.5px; padding:2px 0 2px 15px; position:relative; line-height:1.4; }
+    .tree-info-card .ic-list li::before{ content:"·"; position:absolute; left:3px; top:1px; }
+    .tree-info-card .ic-jump{ margin-top:11px; font-size:12px; color:#b4562a; cursor:pointer; text-decoration:underline; }
+    @media (max-width: 1024px) { .tree-card { max-width: 100%; } }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: rgba(243,237,228,0.62); backdrop-filter: blur(8px);
+      color: #4a5e5c; padding: 40px 60px 24px;
+    }
+    .footer-inner { max-width: 1400px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 24px;
+    }
+    .footer-col h3 { color: #2c5f5d; font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+    .footer-col a {
+      display: block; color: #4a5e5c; font-size: 13px; line-height: 2.2;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #2c5f5d; }
+    .footer-col .social-icons {
+      display: flex; gap: 12px; margin-top: 8px;
+    }
+    .footer-col .social-icons span {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #d8e4e3; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: #2c5f5d; cursor: pointer;
+      transition: all 0.2s; border: 1px solid #c5d5d3;
+    }
+    .footer-col .social-icons span:hover {
+      background: #2c5f5d; color: #fff; border-color: #2c5f5d;
+    }
+    .footer .copyright {
+      text-align: center; padding-top: 20px;
+      border-top: 1px solid #c5d5d3;
+      font-size: 12px; color: #6b8a88; letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer { padding: 30px 20px; }
+    }
+    /* ===== 第6屏: 留言墙 ===== */
+    .wall-section { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 40px; }
+    .wall-title { text-align: center; margin-bottom: 40px; }
+    .wall-title h2 { font-size: 36px; font-weight: 300; letter-spacing: 8px; color: var(--text);
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .wall-title p { font-size: 15px; color: var(--text-soft); margin-top: 10px; letter-spacing: 2px; }
+    .wall-title .line { width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); margin: 10px auto 0; border-radius: 1px; transition: width 1s cubic-bezier(0.22,1,0.36,1); }
+    .wall-title .line.show { width: 80px; }
+    .wall-card {
+      width: min(1180px, 94%); background: rgba(255,255,255,0.6); backdrop-filter: blur(12px);
+      border-radius: 20px; padding: 36px; border: 1px solid rgba(44,95,93,0.12);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+    }
+    .wall-layout { display: flex; gap: 28px; align-items: stretch; }
+    .wall-left { flex: 1 1 48%; display: flex; flex-direction: column; min-width: 0; }
+    .wall-right { flex: 1 1 52%; display: flex; flex-direction: column; min-width: 0; min-height: 360px; }
+    .wall-cloud-title { font-size: 15px; color: var(--accent); font-weight: 600; letter-spacing: 2px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .wall-cloud-title::before { content: ''; width: 4px; height: 16px; background: var(--accent-light); border-radius: 2px; }
+    .wall-cloud-box { flex: 1; border-radius: 16px; border: 1px solid rgba(44,95,93,0.12); background: rgba(248,250,249,0.5); overflow: hidden; position: relative; min-height: 320px; }
+    #wallCloud { width: 100%; height: 100%; display: block; }
+    .wall-cloud-hint { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; letter-spacing: 1px; }
+    .wall-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .wall-form input, .wall-form textarea {
+      padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(44,95,93,0.18);
+      background: rgba(255,255,255,0.7); font-size: 14px; color: var(--text); outline: none;
+      font-family: inherit; transition: border-color 0.2s;
+    }
+    .wall-form input:focus, .wall-form textarea:focus { border-color: var(--accent); }
+    .wall-form textarea { resize: vertical; }
+    .wall-form button {
+      align-self: flex-end; padding: 10px 28px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wall-form button:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(44,95,93,0.25); }
+    .wall-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; max-height: 360px; overflow-y: auto; padding-right: 6px; }
+    .wall-item {
+      background: rgba(255,255,255,0.8); border-radius: 14px; padding: 18px;
+      border: 1px solid rgba(44,95,93,0.1); transition: transform 0.2s;
+    }
+    .wall-item:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+    .wall-item .w-name { font-weight: 700; color: var(--accent); font-size: 14px; margin-bottom: 6px; }
+    .wall-item .w-text { font-size: 13.5px; color: var(--text-soft); line-height: 1.7; }
+    .wall-item .w-time { font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: right; }
+    @media (max-width: 768px) {
+      .wall-section { padding: 60px 20px; }
+      .wall-title h2 { font-size: 26px; letter-spacing: 4px; }
+      .wall-card { padding: 20px; }
+      .wall-layout { flex-direction: column; }
+      .wall-right { min-height: 320px; }
+    }
+
+    /* ===== 数字展厅 / 指尖元境 / VR展馆 ===== */
+    .digital-section, .zhijian-section, .vrg-section {
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+    }
+    .digital-title, .zhijian-title, .vrg-title {
+      position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+      text-align: center; z-index: 2; width: 100%;
+    }
+    .digital-title h2, .zhijian-title h2, .vrg-title h2 {
+      font-size: 30px; color: #2c5f5d; letter-spacing: 6px; margin-bottom: 6px; font-weight: 400;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .digital-title p, .zhijian-title p, .vrg-title p { font-size: 13px; color: #6b8a88; letter-spacing: 3px; }
+    .digital-title .line, .zhijian-title .line, .vrg-title .line {
+      width: 64px; height: 2px; margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    }
+
+    /* 数字展厅 tab viewer */
+    .digital-wrap { width: min(1100px, 92vw); margin-top: 30px; }
+    .digital-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .digital-tab {
+      padding: 10px 20px; border-radius: 999px; cursor: pointer;
+      background: rgba(255,248,235,0.6); border: 1px solid rgba(44,95,93,0.2);
+      color: #3d5c5a; font-size: 14px; letter-spacing: 2px; transition: all .3s;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .digital-tab:hover { transform: translateY(-2px); }
+    .digital-tab.active {
+      background: #2c5f5d; color: #f0f4f3; border-color: #2c5f5d;
+      box-shadow: 0 6px 18px rgba(44,95,93,0.25);
+    }
+    .digital-viewer {
+      position: relative; width: 100%; height: 60vh; border-radius: 18px; overflow: hidden;
+      background: rgba(255,255,255,0.5); border: 1px solid rgba(44,95,93,0.18);
+      -webkit-box-shadow: 0 20px 50px rgba(44,95,93,0.12); box-shadow: 0 20px 50px rgba(44,95,93,0.12);
+    }
+    .digital-frame { width: 100%; height: 100%; border: 0; display: block; }
+    .digital-empty {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #6b8a88; font-size: 14px; letter-spacing: 2px;
+    }
+    .digital-open {
+      position: absolute; top: 12px; right: 12px; z-index: 5; padding: 7px 14px;
+      border-radius: 999px; background: rgba(255,248,235,0.92); color: #2c5f5d;
+      font-size: 12px; letter-spacing: 1px; text-decoration: none;
+      -webkit-box-shadow: 0 4px 12px rgba(44,95,93,0.18); box-shadow: 0 4px 12px rgba(44,95,93,0.18);
+    }
+    .digital-open:hover { background: #fff; }
+    .digital-hint { text-align: center; margin-top: 10px; font-size: 12px; color: #8aa6a4; }
+
+    /* 指尖元境 entry card */
+    .zhijian-card {
+      width: min(720px, 90vw); margin-top: 26px; cursor: pointer; text-decoration: none;
+      display: block; border-radius: 20px; overflow: hidden; position: relative;
+      background: linear-gradient(135deg, rgba(44,95,93,0.94), rgba(74,138,136,0.86));
+      border: 1px solid rgba(232,240,239,0.5);
+      -webkit-box-shadow: 0 24px 60px rgba(44,95,93,0.25); box-shadow: 0 24px 60px rgba(44,95,93,0.25);
+      transition: transform .4s, box-shadow .4s; color: #f0f4f3;
+    }
+    .zhijian-card:hover { transform: translateY(-6px); -webkit-box-shadow: 0 30px 70px rgba(44,95,93,0.34); box-shadow: 0 30px 70px rgba(44,95,93,0.34); }
+    .zhijian-card-inner { padding: 46px 44px; position: relative; z-index: 2; }
+    .zhijian-card .zk-kicker { font-size: 13px; letter-spacing: 4px; opacity: .85; }
+    .zhijian-card .zk-title { font-size: 34px; font-weight: 300; letter-spacing: 8px; margin: 14px 0 12px; }
+    .zhijian-card .zk-desc { font-size: 15px; line-height: 1.9; opacity: .92; max-width: 520px; }
+    .zhijian-card .zk-go {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
+      padding: 12px 26px; border-radius: 999px; background: rgba(255,248,235,0.94); color: #2c5f5d;
+      font-size: 14px; letter-spacing: 2px; font-weight: 600;
+    }
+    .zhijian-card .zk-deco {
+      position: absolute; right: -40px; bottom: -40px; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(180,123,74,0.35), transparent 70%); z-index: 1;
+    }
+
+    /* VR展馆 grid */
+    .vrg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: min(1100px, 92vw); margin-top: 36px; }
+    .vrg-card {
+      text-decoration: none; color: #2c4a48; border-radius: 18px; overflow: hidden;
+      background: rgba(255,248,235,0.72); border: 1px solid rgba(44,95,93,0.18);
+      -webkit-box-shadow: 0 14px 34px rgba(44,95,93,0.1); box-shadow: 0 14px 34px rgba(44,95,93,0.1);
+      transition: transform .35s, box-shadow .35s; display: flex; flex-direction: column;
+    }
+    .vrg-card:hover { transform: translateY(-6px); -webkit-box-shadow: 0 22px 48px rgba(44,95,93,0.2); box-shadow: 0 22px 48px rgba(44,95,93,0.2); }
+    .vrg-thumb { height: 150px; position: relative; background: linear-gradient(135deg, #2c5f5d, #4a8a88); display: flex; align-items: center; justify-content: center; }
+    .vrg-thumb .vrg-ico { font-size: 44px; }
+    .vrg-body { padding: 18px 20px 22px; }
+    .vrg-body h3 { font-size: 18px; font-weight: 500; letter-spacing: 2px; margin-bottom: 8px; color: #1a2f2e; }
+    .vrg-body p { font-size: 13px; color: #6b8a88; line-height: 1.7; }
+    .vrg-body .vrg-link { margin-top: 14px; display: inline-block; color: #2c5f5d; font-size: 13px; letter-spacing: 2px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .vrg-grid { grid-template-columns: 1fr; }
+      .digital-viewer { height: 52vh; }
+      .zhijian-card-inner { padding: 34px 26px; }
+      .zhijian-card .zk-title { font-size: 26px; letter-spacing: 5px; }
+    }
+
+    /* ===== VR数字展馆（合并 数字展厅 + VR展馆） ===== */
+    .vr-section { background: transparent; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .vr-title { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 2; width: 100%; }
+    .vr-title h2 { font-size: 30px; color: #2c5f5d; letter-spacing: 6px; margin-bottom: 6px; font-weight: 400;
+      background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .vr-title p { font-size: 13px; color: #6b8a88; letter-spacing: 3px; }
+    .vr-title .line { width: 64px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+    .vr-subtabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; position: relative; z-index: 3; }
+    .vr-subtab { padding: 9px 22px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 14px; letter-spacing: 2px;
+      background: rgba(255,248,235,0.6); border: 1px solid rgba(44,95,93,0.2); color: #3d5c5a; transition: all .3s; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .vr-subtab:hover { transform: translateY(-2px); }
+    .vr-subtab.active { background: #2c5f5d; color: #f0f4f3; border-color: #2c5f5d; box-shadow: 0 6px 18px rgba(44,95,93,0.25); }
+    .vr-panes { width: min(1100px, 92vw); position: relative; }
+    .vr-pane { display: none; }
+    .vr-pane.active { display: block; }
+    @media (max-width: 768px) {
+      .vr-subtabs { flex-wrap: wrap; }
+      .vr-title { top: 48px; }
+    }
+
+    /* ===== 江右人文 ===== */
+    .jy-section { padding: 0; background: #1c150e; }
+    .jy-frame { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* ===== 留言墙·地图词云 ===== */
+    .map-cloud-box {
+      position: relative; flex: 1 1 50%; min-height: 180px; margin-bottom: 4px;
+      background: linear-gradient(160deg, rgba(44,95,93,0.06), rgba(74,138,136,0.03));
+      border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden;
+    }
+    #mapCloud { width: 100%; height: 100%; display: block; }
+    .wall-cloud-title.sm { font-size: 13px; margin-top: 6px; }
+
+    /* ===== VR数字展馆·快速链接 ===== */
+    .vr-quick { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 4px 0 14px; }
+    .vr-quick-link {
+      padding: 10px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      color: #fff; background: linear-gradient(135deg, #2c5f5d, #4a8a88);
+      box-shadow: 0 6px 18px rgba(44,95,93,0.25); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .vr-quick-link:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(44,95,93,0.35); }
+
+    /* ===== 嵌入板块（江右人文 / 数字展厅） ===== */
+    .embed-section { background: #1e1712; }
+    .embed-bar {
+      position: absolute; top: 56px; left: 0; right: 0; z-index: 4;
+      display: flex; align-items: baseline; gap: 14px; padding: 12px 28px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0));
+    }
+    .embed-bar-title { color: #d4aa61; font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+    .embed-bar-sub { color: rgba(255,255,255,0.6); font-size: 13px; }
+    .embed-wrap { position: absolute; top: 100px; left: 0; right: 0; bottom: 0; }
+    .embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .embed-next {
+      position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 5;
+      padding: 9px 22px; border-radius: 999px; font-size: 14px; color: #fff; text-decoration: none;
+      background: rgba(44,95,93,0.85); border: 1px solid rgba(212,170,97,0.5);
+      backdrop-filter: blur(4px); transition: background .2s ease;
+    }
+    .embed-next:hover { background: rgba(74,138,136,0.95); }
+
+  </style>
+</head>
+<body>
+<canvas id="bgCanvas" style="position:fixed;inset:0;z-index:-3;pointer-events:none;"></canvas>
+<!-- ===== 导航 ===== -->
+<nav class="navbar" id="navbar">
+  <div class="logo">江西文脉</div>
+  <ul class="nav-links">
+    <li><a href="#screen0" class="active">首页</a></li>
+    <li><a href="city.html">城市</a></li>
+    <li><a href="projects.html">非遗名录</a></li>
+    <li><a href="zhijian.html">指尖元境</a></li>
+    <li><a href="ar.html">AR创意展</a></li>
+    <li><a href="#screenVr">VR数字展馆</a></li>
+    <li><a href="#screenJy">江右人文</a></li>
+  </ul>
+  <div class="calendar-bar" id="calendarBar">
+    <span class="cal-item cal-date" id="calDate"></span>
+    <span class="cal-sep">|</span>
+    <span class="cal-item cal-week" id="calWeek"></span>
+    <span class="cal-sep">|</span>
+    <span class="cal-item cal-lunar" id="calLunar"></span>
+    <span class="cal-sep">|</span>
+    <span class="cal-item cal-term" id="calTerm"></span>
+    <span class="cal-item cal-icon" id="calIcon"></span>
+    <span class="cal-sep">|</span>
+    <span class="cal-item cal-time" id="calTime"></span>
+  </div>
+</nav>
+
+<!-- ===== 滚动指示器 ===== -->
+<div class="fp-nav" id="fpNav">
+  <div class="fp-dot active" data-target="0"></div>
+  <div class="fp-dot" data-target="1"></div>
+  <div class="fp-dot" data-target="2"></div>
+  <div class="fp-dot" data-target="3"></div>
+  <div class="fp-dot" data-target="4"></div>
+    </div>
+
+<!-- ===== 全屏容器 ===== -->
+<div class="fp-container" id="fpContainer">
+
+  <!-- 第1屏: 轮播 -->
+  <section class="fp-section" id="screen0">
+    <div class="carousel" id="carousel">
+      <div class="carousel-main" id="carouselMain"></div>
+      <div class="scroll-hint">向下滚动 &or;</div>
+      <div class="carousel-thumbs" id="carouselThumbs"></div>
+    </div>
+<!-- SVG波浪分隔 -->
+<svg style="position:absolute;bottom:0;left:0;width:100%;height:40px;z-index:2;pointer-events:none;" viewBox="0 0 1440 40" preserveAspectRatio="none">
+  <path fill="rgba(240,244,243,0.6)" d="M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,40 L0,40 Z"/>
+</svg>
+  </section>
+
+
+  <!-- 第2屏: 留言墙 -->
+  <section class="fp-section wall-section" id="screen5">
+    <div class="wall-title">
+      <h2 class="reveal">文脉留言墙</h2>
+      <p class="reveal">写下你与江西非遗的故事 · 让文化在交流中传承</p>
+      <div class="line reveal-scale"></div>
+    </div>
+    <div class="wall-card">
+      <div class="wall-layout">
+        <div class="wall-left">
+          <div class="wall-form">
+            <input type="text" id="wallName" placeholder="你的名字" maxlength="20">
+            <textarea id="wallMsg" placeholder="写下你的留言..." maxlength="200" rows="3"></textarea>
+            <button id="wallSubmit">发布留言</button>
+          </div>
+          <div class="wall-list" id="wallList"></div>
+        </div>
+        <div class="wall-right">
+          <div class="wall-cloud-title">江西非遗地图词云</div>
+          <div class="map-cloud-box">
+            <canvas id="mapCloud"></canvas>
+          </div>
+          <div class="wall-cloud-title sm">留言词云</div>
+          <div class="wall-cloud-box">
+            <canvas id="wallCloud"></canvas>
+          </div>
+          <div class="wall-cloud-hint">地图词云随留言中的城市/非遗关键词实时生成 · 字号越大代表相关留言越多</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 江右人文（iframe 内嵌，点击导航本页跳转，板块自带导航栏） -->
+  <section class="fp-section embed-section" id="screenJy">
+    <div class="embed-bar">
+      <span class="embed-bar-title">江右人文</span>
+      <span class="embed-bar-sub">点击板块内导航可漫游书架 · 视频 · 人物</span>
+    </div>
+    <div class="embed-wrap">
+      <iframe src="非遗项目/jiangyou/index.html" title="江右人文" loading="lazy"></iframe>
+    </div>
+    <a class="embed-next" href="#screenVr" data-next="screenVr">下一屏 · VR数字展馆 ↓</a>
+  </section>
+
+  <!-- VR数字展馆（合并 数字展厅 + VR展馆） -->
+  <section class="fp-section vr-section" id="screenVr">
+    <div class="vr-title">
+      <h2 class="reveal">VR数字展馆</h2>
+      <p class="reveal">线上虚拟展馆 · 沉浸式漫游赣鄱非遗</p>
+      <div class="line reveal-scale"></div>
+    </div>
+    <div class="vr-quick reveal">
+      <a class="vr-quick-link" href="https://vr.justeasy.cn/view/17g851154t6u42x3-1785396639.html" target="_blank" rel="noopener">VR展馆 · 壹 ↗</a>
+      <a class="vr-quick-link" href="https://vr.justeasy.cn/view/17b8425k2841b975-1784370725.html" target="_blank" rel="noopener">VR展馆 · 贰 ↗</a>
+      <a class="vr-quick-link" href="https://vr.justeasy.cn/view/1v784k2v8w92k679-1784356024.html" target="_blank" rel="noopener">VR展馆 · 叁 ↗</a>
+    </div>
+    <div class="vr-subtabs" id="vrSubtabs">
+      <button type="button" class="vr-subtab active" data-pane="vrPaneDigital">全景展厅</button>
+      <button type="button" class="vr-subtab" data-pane="vrPaneCards">VR展馆</button>
+    </div>
+    <div class="vr-panes reveal">
+      <div class="vr-pane active" id="vrPaneDigital">
+        <div class="digital-wrap">
+          <div class="digital-tabs" id="digitalTabs"></div>
+          <div class="digital-viewer" id="digitalViewer">
+            <div class="digital-empty" id="digitalEmpty">请选择上方展厅，开启全景漫游</div>
+          </div>
+          <div class="digital-hint">全景由 vr.justeasy.cn 提供 · 若页面无法内嵌，可点击右上角在新窗口打开</div>
+        </div>
+      </div>
+      <div class="vr-pane" id="vrPaneCards">
+        <div class="vrg-grid" id="vrgGrid"></div>
+      </div>
+    </div>
+<!-- SVG波浪分隔 -->
+<svg style="position:absolute;bottom:0;left:0;width:100%;height:40px;z-index:2;pointer-events:none;" viewBox="0 0 1440 40" preserveAspectRatio="none">
+  <path fill="rgba(240,244,243,0.6)" d="M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,40 L0,40 Z"/>
+</svg>
+  </section>
+
+
+  <!-- 数字展厅（下翻导入 digital.html） -->
+  <section class="fp-section embed-section" id="screenDigital">
+    <div class="embed-bar">
+      <span class="embed-bar-title">数字展厅</span>
+      <span class="embed-bar-sub">江西文脉 · 数字展陈</span>
+    </div>
+    <div class="embed-wrap">
+      <iframe src="digital.html" title="数字展厅" loading="lazy"></iframe>
+    </div>
+    <a class="embed-next" href="#screen0" data-next="screen0">回到首页 ↑</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>江西文脉</h3>
+          <a href="#">关于我们</a>
+          <a href="#">联系我们</a>
+          <a href="#">版权声明</a>
+        </div>
+        <div class="footer-col">
+          <h3>友情链接</h3>
+          <a href="#">江西省非遗数字馆</a>
+          <a href="#">中国非遗网</a>
+        </div>
+        <div class="footer-col">
+          <h3>关注我们</h3>
+          <div class="social-icons">
+            <span>微信</span><span>微博</span><span>B站</span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">&copy;2026 江西文脉 · 青绿瓷韵 | 全国电子信息类专业新生创客大赛</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // ========== 日历 ==========
+  (function() {
+    const lunarInfo = [0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0];
+    const lunarMonthStr = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
+    const lunarDayStr1 = ['初','十','廿','卅'];
+    const lunarDayStr2 = ['一','二','三','四','五','六','七','八','九','十'];
+    const solarTerms = ['小寒','大寒','立春','雨水','惊蛰','春分','清明','谷雨','立夏','小满','芒种','夏至','小暑','大暑','立秋','处暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至'];
+    const termIcons = { '立春':'🌱','雨水':'💧','惊蛰':'🐞','春分':'🌸','清明':'🌿','谷雨':'🌾','立夏':'☀️','小满':'🌾','芒种':'🌻','夏至':'🍜','小暑':'🍉','大暑':'🔥','立秋':'🍂','处暑':'🌤️','白露':'💧','秋分':'🌙','寒露':'❄️','霜降':'🍂','立冬':'🧣','小雪':'🌨️','大雪':'⛄','冬至':'🥟','小寒':'🥶','大寒':'🧊' };
+    function lYearDays(y) { let s=348; for(let i=0x8000;i>0x8;i>>=1) s+=(lunarInfo[y-1900]&i)?1:0; return s+leapDays(y); }
+    function leapMonth(y) { return lunarInfo[y-1900]&0xf; }
+    function leapDays(y) { return leapMonth(y)?((lunarInfo[y-1900]&0x10000)?30:29):0; }
+    function monthDays(y,m) { return (lunarInfo[y-1900]&(0x10000>>m))?30:29; }
+    function solarToLunar(date) {
+      let base=new Date(1900,0,31), offset=Math.floor((date-base)/86400000), temp=0, lunarYear,lunarMonth,lunarDay,isLeap=false;
+      for(lunarYear=1900; lunarYear<2101&&offset>0; lunarYear++){ temp=lYearDays(lunarYear); offset-=temp; }
+      if(offset<0){ offset+=temp; lunarYear--; }
+      for(lunarMonth=1; lunarMonth<13&&offset>0; lunarMonth++){
+        if(leapMonth(lunarYear)===lunarMonth&&!isLeap){ lunarMonth--; isLeap=true; temp=leapDays(lunarYear); }
+        else { temp=monthDays(lunarYear,lunarMonth); }
+        if(isLeap&&lunarMonth===leapMonth(lunarYear)) isLeap=false;
+        offset-=temp;
+      }
+      if(offset===0&&leapMonth(lunarYear)===lunarMonth&&!isLeap){ isLeap=true; lunarMonth--; }
+      if(offset<0){ offset+=temp; lunarMonth--; }
+      lunarDay=offset+1;
+      let monthName=(isLeap?'闰':'')+lunarMonthStr[lunarMonth-1]+'月';
+      let dayName;
+      if(lunarDay===10) dayName='初十';
+      else if(lunarDay===20) dayName='二十';
+      else if(lunarDay===30) dayName='三十';
+      else dayName=lunarDayStr1[Math.floor((lunarDay-1)/10)]+lunarDayStr2[(lunarDay-1)%10];
+      return { month: monthName, day: dayName };
+    }
+    function getSolarTerm(date) {
+      let m=date.getMonth()+1, d=date.getDate();
+      for(let i=0;i<24;i++){ let info=[[6,1],[20,1],[4,2],[19,2],[6,3],[21,3],[5,4],[20,4],[6,5],[21,5],[6,6],[21,6],[7,7],[23,7],[8,8],[23,8],[8,9],[23,9],[8,10],[24,10],[7,11],[22,11],[7,12],[22,12]][i]; if(info[1]===m&&Math.abs(info[0]-d)<=1) return solarTerms[i]; }
+      return null;
+    }
+    function pad(n){ return n<10?'0'+n:''+n; }
+    function updateCalendar(){
+      let now=new Date(), y=now.getFullYear(), mo=now.getMonth()+1, d=now.getDate(), h=now.getHours(), mi=now.getMinutes(), s=now.getSeconds();
+      document.getElementById('calDate').textContent=y+'-'+pad(mo)+'-'+pad(d);
+      document.getElementById('calWeek').textContent=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][now.getDay()];
+      let lunar=solarToLunar(now);
+      document.getElementById('calLunar').textContent='农历'+lunar.month+lunar.day;
+      let term=getSolarTerm(now);
+      if(term){ document.getElementById('calTerm').textContent=term; document.getElementById('calIcon').textContent=termIcons[term]||'📅'; }
+      else { document.getElementById('calTerm').textContent=''; document.getElementById('calIcon').textContent='📅'; }
+      document.getElementById('calTime').textContent=pad(h)+':'+pad(mi)+':'+pad(s);
+    }
+    updateCalendar(); setInterval(updateCalendar,1000);
+  })();
+
+  // ===== 导航滚动 =====
+  window.addEventListener('scroll', function() {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>50);
+  });
+
+  // ===== 轮播 =====
+  (function() {
+    const data = [
+      {img:'images/banner1.jpg', title:'江西文脉', subtitle:'千年赣鄱 · 非遗传承'},
+      {img:'images/banner2.jpg', title:'瓷韵千年', subtitle:'景德镇陶瓷 · 匠心独运'},
+      {img:'images/banner3.jpg', title:'傩舞赣风', subtitle:'古老傩戏 · 活态传承'},
+      {img:'images/景德镇手工制瓷技艺.jpg', title:'手工制瓷', subtitle:'火与土的艺术 · 千年传承'},
+      {img:'images/婺源傩舞.jpg', title:'婺源傩舞', subtitle:'千年傩韵 · 古朴神秘'}
+    ];
+    let index=0, timer=null, animating=false;
+    const main=document.getElementById('carouselMain'), thumbs=document.getElementById('carouselThumbs');
+    data.forEach((d,i)=>{
+      let slide=document.createElement('div');
+      slide.className='carousel-main-slide'+(i===0?' active':'');
+      slide.dataset.index=i;
+      slide.style.backgroundImage="url('"+d.img+"')";
+      slide.innerHTML='<div class="carousel-overlay"></div><div class="carousel-content"><h1>'+d.title+'</h1><p>'+d.subtitle+'</p></div>';
+      main.appendChild(slide);
+      let thumb=document.createElement('div');
+      thumb.className='carousel-thumb'+(i===0?' active':'');
+      thumb.dataset.index=i;
+      thumb.innerHTML='<img src="'+d.img+'" alt=""><span class="thumb-label">'+d.title+'</span>';
+      thumb.addEventListener('click', function(){ let idx=parseInt(this.dataset.index); if(idx!==index&&!animating) switchTo(idx); });
+      thumbs.appendChild(thumb);
+    });
+    function switchTo(newIdx){
+      if(animating) return; animating=true;
+      document.querySelectorAll('.carousel-main-slide').forEach(s=>{ s.classList.remove('active','leaving'); });
+      let newSlide=main.querySelector('.carousel-main-slide[data-index="'+newIdx+'"]');
+      if(newSlide) newSlide.classList.add('active');
+      document.querySelectorAll('.carousel-thumb').forEach(t=>{ t.classList.toggle('active', parseInt(t.dataset.index)===newIdx); });
+      index=newIdx;
+      setTimeout(()=>{ animating=false; }, 700);
+    }
+    function advance(){ let next=(index+1)%data.length; switchTo(next); }
+    function startTimer(){ timer=setInterval(advance,5000); }
+    function stopTimer(){ clearInterval(timer); timer=null; }
+    startTimer();
+    document.getElementById('carousel').addEventListener('mouseenter', stopTimer);
+    document.getElementById('carousel').addEventListener('mouseleave', startTimer);
+    window.carouselStart = startTimer;
+    window.carouselStop = stopTimer;
+  })();
+
+  // ===== 全屏滚动导航 =====
+  (function() {
+    const container=document.getElementById('fpContainer');
+    const dots=document.querySelectorAll('.fp-nav .fp-dot');
+    const sections=document.querySelectorAll('.fp-section');
+    let scrolling=false;
+    dots.forEach((dot,i)=>{
+      dot.addEventListener('click', function(){
+        if(scrolling) return;
+        scrolling=true;
+        sections[i].scrollIntoView({behavior:'smooth'});
+        setTimeout(()=>{ scrolling=false; },800);
+      });
+    });
+    container.addEventListener('wheel', function(e){
+      if(scrolling){ e.preventDefault(); return; }
+      if(Math.abs(e.deltaY)<8) return;
+      e.preventDefault();
+      let current=Math.round(container.scrollTop/window.innerHeight);
+      let target=e.deltaY>0?current+1:current-1;
+      target=Math.max(0, Math.min(target, sections.length-1));
+      if(target!==current){
+        scrolling=true;
+        sections[target].scrollIntoView({behavior:'smooth'});
+        setTimeout(()=>{ scrolling=false; },800);
+      }
+    }, {passive:false});
+    container.addEventListener('scroll', function(){
+      let idx=Math.round(container.scrollTop/window.innerHeight);
+      idx=Math.min(idx, dots.length-1);
+      dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+      document.querySelectorAll('.nav-links a[href^="#"]').forEach(a=>{
+        const id=a.getAttribute('href').slice(1);
+        a.classList.toggle('active', sections[idx] && sections[idx].id===id);
+      });
+      if(idx===0){ if(!window.carouselTimer) { window.carouselStart(); } }
+      else { if(window.carouselTimer) { window.carouselStop(); } }
+    });
+  })();
+
+// ===== 动态水彩晕染背景 =====
+(function(){
+  const c=document.getElementById('bgCanvas'),x=c.getContext('2d');
+  let W,H,blobs=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  const colors=[
+    {r:200,g:220,b:215,a:0.25},{r:180,g:210,b:205,a:0.2},
+    {r:160,g:200,b:195,a:0.18},{r:210,g:225,b:220,a:0.15},
+    {r:140,g:190,b:185,a:0.12},{r:220,g:230,b:225,a:0.1}
+  ];
+  for(let i=0;i<8;i++){
+    blobs.push({
+      x:Math.random()*W,y:Math.random()*H,r:100+Math.random()*300,
+      vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.2,
+      col:colors[i%colors.length],phase:Math.random()*Math.PI*2
+    });
+  }
+  function draw(){
+    x.fillStyle='#f0f4f3';x.fillRect(0,0,W,H);
+    blobs.forEach(b=>{
+      b.x+=b.vx;b.y+=b.vy;b.phase+=0.003;
+      if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;
+      if(b.y<-b.r)b.y=H+b.r;if(b.y>H+b.r)b.y=-b.r;
+      const pulse=b.r+Math.sin(b.phase)*40;
+      const g=x.createRadialGradient(b.x,b.y,0,b.x,b.y,pulse);
+      const co=b.col;
+      g.addColorStop(0,`rgba(${co.r},${co.g},${co.b},${co.a})`);
+      g.addColorStop(1,`rgba(${co.r},${co.g},${co.b},0)`);
+      x.fillStyle=g;x.beginPath();x.arc(b.x,b.y,pulse,0,Math.PI*2);x.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== 鼠标光晕 =====
+(function(){
+  const glow=document.getElementById('cursorGlow');
+  let mx=0,my=0,px=0,py=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;glow.style.opacity='1';});
+  document.addEventListener('mouseleave',()=>glow.style.opacity='0');
+  function loop(){px+=(mx-px)*0.08;py+=(my-py)*0.08;glow.style.left=px+'px';glow.style.top=py+'px';requestAnimationFrame(loop);}
+  loop();
+})();
+
+// ===== 滚动入场观察器 =====
+(function(){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>io.observe(el));
+})();
+
+// ===== 轮播标题逐字淡入 =====
+(function(){
+  function animateText(el){
+    const text=el.textContent;
+    el.textContent='';
+    el.style.opacity='1';
+    const chars=text.split('');
+    chars.forEach((ch,i)=>{
+      const span=document.createElement('span');
+      span.textContent=ch;
+      span.style.opacity='0';
+      span.style.display='inline-block';
+      span.style.transition='opacity 0.4s ease';
+      span.style.transitionDelay=(i*0.06)+'s';
+      el.appendChild(span);
+      setTimeout(()=>{span.style.opacity='1';},50);
+    });
+  }
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const h1=entry.target.querySelector('h1');
+        if(h1 && !h1.dataset.animated){ h1.dataset.animated='1'; animateText(h1); }
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('.carousel-content').forEach(el=>obs.observe(el));
+})();
+
+// ===== VR数字展馆（合并 数字展厅 + VR展馆） =====
+(function(){
+  const pavilions=[
+    {name:'全景展馆 · 壹', url:'https://vr.justeasy.cn/view/17g851154t6u42x3-1785396639.html'},
+    {name:'全景展馆 · 贰', url:'https://vr.justeasy.cn/view/17b8425k2841b975-1784370725.html'},
+    {name:'全景展馆 · 叁', url:'https://vr.justeasy.cn/view/1v784k2v8w92k679-1784356024.html'}
+  ];
+
+  // 子标签切换：全景展厅 / VR展馆
+  const subTabs=document.querySelectorAll('.vr-subtab');
+  subTabs.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      subTabs.forEach(b=>b.classList.toggle('active', b===btn));
+      const pane=btn.dataset.pane;
+      document.querySelectorAll('.vr-pane').forEach(p=>p.classList.toggle('active', p.id===pane));
+    });
+  });
+
+  // 数字展厅：标签式全景查看器（懒加载，避免同时加载多个重全景）
+  const tabsEl=document.getElementById('digitalTabs');
+  const viewer=document.getElementById('digitalViewer');
+  const empty=document.getElementById('digitalEmpty');
+  const openBtn=document.createElement('a');
+  openBtn.className='digital-open'; openBtn.target='_blank'; openBtn.rel='noopener';
+  openBtn.textContent='新窗口打开 ↗';
+  const loaded={};
+  function activate(i){
+    document.querySelectorAll('.digital-tab').forEach((t,idx)=>t.classList.toggle('active', idx===i));
+    openBtn.href=pavilions[i].url;
+    if(loaded[i]){ empty.style.display='none'; return; }
+    empty.style.display='flex'; empty.textContent='全景加载中…';
+    if(!viewer.contains(openBtn)) viewer.appendChild(openBtn);
+    const f=document.createElement('iframe');
+    f.className='digital-frame'; f.src=pavilions[i].url;
+    f.setAttribute('allow','fullscreen'); f.setAttribute('loading','lazy'); f.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+    f.onload=()=>{ empty.style.display='none'; };
+    f.onerror=()=>{ empty.style.display='flex'; empty.textContent='全景加载失败，请点击右上角在新窗口打开'; };
+    viewer.appendChild(f); loaded[i]=true;
+  }
+  pavilions.forEach((p,i)=>{
+    const b=document.createElement('div'); b.className='digital-tab'; b.textContent=p.name;
+    b.addEventListener('click',()=>activate(i)); tabsEl.appendChild(b);
+  });
+  // 仅在 VR数字展馆 进入视口后才加载首个全景，避免无谓的资源消耗
+  let started=false;
+  const secVr=document.getElementById('screenVr');
+  if(secVr){
+    const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting && !started){ started=true; activate(0); } }); },{threshold:0.2});
+    io.observe(secVr);
+  }
+
+  // VR展馆：三馆导航卡片（新窗口打开全景）
+  const grid=document.getElementById('vrgGrid');
+  if(grid){
+    grid.innerHTML=pavilions.map(p=>
+      '<a class="vrg-card" href="'+p.url+'" target="_blank" rel="noopener">'+
+        '<div class="vrg-thumb"><span class="vrg-ico">🏛️</span></div>'+
+        '<div class="vrg-body"><h3>'+p.name+'</h3>'+
+        '<p>点击进入'+p.name+'，在新窗口中开启 360° 全景漫游。</p>'+
+        '<span class="vrg-link">进入全景 &rarr;</span></div>'+
+      '</a>'
+    ).join('');
+  }
+
+  // 导航锚点平滑滚动（fpContainer 为滚动容器）
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+})();
+
+// 嵌入板块的「下一屏」按钮：在滚动容器内平滑翻屏
+(function(){
+  document.querySelectorAll('.embed-next').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.preventDefault();
+      const t=document.getElementById(b.dataset.next);
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+</script>
+  <script src="wall_cloud.js"></script>
+  <div id="cursorGlow" style="position:fixed;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(44,95,93,0.08),transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity 0.3s;opacity:0;"></div>
+
+  <!-- ===== 智能体组件（形象：小赣 / 戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: 'agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="agent-ui/agent-widget.css" />
+  <!-- 先加载形象状态组件，再加载聊天组件，确保 idle/thinking/talking/happy 动画类生效 -->
+  <script src="agent-ui/agent-avatar.js"></script>
+  <script src="agent-ui/agent-widget.js"></script>
+</body>
+</html>

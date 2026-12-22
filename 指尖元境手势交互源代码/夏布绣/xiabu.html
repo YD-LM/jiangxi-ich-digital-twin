@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>夏布绣</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background-color: #000000;
+            font-family: -apple-system, sans-serif;
+            touch-action: none;
+        }
+
+        #video-bg { position: absolute; opacity: 0; width: 1px; height: 1px; z-index: -10; pointer-events: none; }
+        #main-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+        #loading-panel {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000000; z-index: 50;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; transition: opacity 1s ease;
+        }
+        #loading-panel h1 { letter-spacing: 4px; font-weight: normal; margin-bottom: 20px; text-shadow: 0 0 10px rgba(96,165,250,0.5); }
+        .spinner {
+            width: 40px; height: 40px; border: 3px solid rgba(96, 165, 250, 0.3);
+            border-top-color: #60a5fa; border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+
+        #ui-panel {
+            position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
+            padding: 15px 25px; display: none; flex-direction: column; gap: 8px;
+            z-index: 10; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            width: max-content;
+        }
+        .ui-item { color: #ccc; font-size: 13px; display: flex; align-items: center; }
+        .ui-icon { color: #60a5fa; width: 60px; text-align: right; margin-right: 15px; font-weight: bold;}
+        
+        .progress-group { display: flex; gap: 10px; width: 100%; margin-top: 5px; }
+        .progress-col { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #888; text-align: center; }
+        .progress-bar-container { width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden; }
+        .progress-bar { width: 0%; height: 100%; background: #60a5fa; transition: width 0.1s linear; }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <video id="video-bg" autoplay playsinline></video>
+    <canvas id="main-canvas"></canvas>
+
+    <div id="loading-panel">
+        <div class="spinner"></div>
+        <h1>夏布绣织造</h1>
+        <p style="color:#888; font-size:14px;" id="loading-text">正在分割奇偶线矩阵...</p>
+    </div>
+
+    <div id="ui-panel">
+        <div class="ui-item" style="justify-content:center; color:#fff; margin-bottom:5px; letter-spacing:2px;">❖ 夏布绣织造 ❖</div>
+        <div class="ui-item"><span class="ui-icon">👆 食指</span> 控制全屏【偶数】阵列的经纬坠落与穿插</div>
+        <div class="ui-item"><span class="ui-icon">🖖 无名指</span> 控制全屏【奇数】阵列，完美填补缝合</div>
+        <div class="progress-group">
+            <div class="progress-col">
+                偶数线引擎 (食指)
+                <div class="progress-bar-container"><div id="index-bar" class="progress-bar"></div></div>
+            </div>
+            <div class="progress-col">
+                奇数线引擎 (无名指)
+                <div class="progress-bar-container"><div id="ring-bar" class="progress-bar"></div></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const IMAGE_PATH = 'xiabu.png'; 
+
+const videoElement = document.getElementById('video-bg');
+const canvasElement = document.getElementById('main-canvas');
+const ctx = canvasElement.getContext('2d', { alpha: false });
+const offscreenCanvas = document.createElement('canvas');
+const offCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true });
+
+// ==========================================
+// 🚀 经纬双引擎变量
+// ==========================================
+let currentIndex = 0; let targetIndex = 0;  
+let currentRing = 0;  let targetRing = 0;  
+
+const smoothFactor = 0.05; 
+const MAX_SPEED = 0.012; 
+
+const hThreads = []; 
+const vThreads = []; 
+let threadSize = 3; 
+let timeStamp = 0; 
+
+function smoothStep(t) {
+    return t * t * (3 - 2 * t);
+}
+
+function getDist(p1, p2) {
+    return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+}
+
+window.onload = function() { loadSourceImage(); };
+
+function loadSourceImage() {
+    const img = new Image();
+    img.crossOrigin = "Anonymous"; 
+    img.onload = function() {
+        document.getElementById('loading-text').innerText = "图像解析完毕，正在唤醒摄像头...";
+        processSourceImage(img);
+        initMediaPipe();
+    };
+    img.onerror = function() {
+        document.getElementById('loading-text').innerText = "❌ 图片加载失败...";
+        document.querySelector('.spinner').style.display = 'none';
+    };
+    img.src = IMAGE_PATH; 
+}
+
+function processSourceImage(img) {
+    canvasElement.width = window.innerWidth;
+    canvasElement.height = window.innerHeight;
+    const w = canvasElement.width;
+    const h = canvasElement.height;
+    offscreenCanvas.width = w;
+    offscreenCanvas.height = h;
+
+    const imgRatio = img.width / img.height;
+    const canvasRatio = w / h;
+    let drawW, drawH, drawX, drawY;
+    if (imgRatio > canvasRatio) {
+        drawH = h; drawW = img.width * (h / img.height);
+        drawX = (w - drawW) / 2; drawY = 0;
+    } else {
+        drawW = w; drawH = img.height * (w / img.width);
+        drawX = 0; drawY = (h - drawH) / 2;
+    }
+    
+    offCtx.clearRect(0, 0, w, h);
+    offCtx.drawImage(img, drawX, drawY, drawW, drawH);
+
+    threadSize = Math.max(2, Math.floor(w / 400)); 
+
+    offCtx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    for(let i = 0; i < w; i += threadSize) offCtx.fillRect(i + threadSize - 1, 0, 1, h); 
+    for(let i = 0; i < h; i += threadSize) offCtx.fillRect(0, i + threadSize - 1, w, 1); 
+
+    // 初始化横向丝线：奇偶行交替
+    hThreads.length = 0;
+    let rowNum = 0;
+    for(let y = 0; y < h; y += threadSize) {
+        hThreads.push({
+            y: y, 
+            driver: rowNum % 2 === 0 ? 'INDEX' : 'RING',
+            speedMult: 0.8 + Math.random() * 0.4, 
+            delay: Math.random() * 0.4, 
+            noisePhase: Math.random() * Math.PI * 2 
+        });
+        rowNum++;
+    }
+
+    // 初始化纵向丝线：完全变更为奇偶列交替 (取代原本的左右半区)
+    vThreads.length = 0;
+    let colNum = 0;
+    for(let x = 0; x < w; x += threadSize) {
+        vThreads.push({
+            x: x, 
+            driver: colNum % 2 === 0 ? 'INDEX' : 'RING',
+            speedMult: 0.8 + Math.random() * 0.4,
+            delay: Math.random() * 0.4,
+            noisePhase: Math.random() * Math.PI * 2
+        });
+        colNum++;
+    }
+}
+
+function initMediaPipe() {
+    let isCameraReady = false;
+    const hands = new Hands({locateFile: (file) => {
+      return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+    }});
+    hands.setOptions({
+      maxNumHands: 1, modelComplexity: 1,
+      minDetectionConfidence: 0.5, minTrackingConfidence: 0.5
+    });
+    
+    hands.onResults((results) => {
+        if (!isCameraReady) {
+            isCameraReady = true;
+            document.getElementById('loading-panel').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loading-panel').style.display = 'none';
+                document.getElementById('ui-panel').style.display = 'flex';
+                render(); 
+            }, 800);
+        }
+
+        if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+            const landmarks = results.multiHandLandmarks[0]; 
+            const wrist = landmarks[0]; 
+            const mcp = landmarks[9];   
+            const palmSize = getDist(wrist, mcp);
+            
+            // 独立计算食指弯曲度
+            const indexDist = getDist(wrist, landmarks[8]);
+            let indexRatio = indexDist / palmSize;
+            let iDegree = (1.9 - indexRatio) / (1.9 - 0.8);
+            iDegree = Math.max(0, Math.min(1, iDegree));
+            targetIndex = iDegree * 1.5;
+
+            // 独立计算无名指弯曲度
+            const ringDist = getDist(wrist, landmarks[16]);
+            let ringRatio = ringDist / palmSize;
+            let rDegree = (1.9 - ringRatio) / (1.9 - 0.8);
+            rDegree = Math.max(0, Math.min(1, rDegree));
+            targetRing = rDegree * 1.5;
+
+            // UI 反馈
+            document.getElementById('index-bar').style.width = (iDegree * 100) + "%";
+            document.getElementById('ring-bar').style.width = (rDegree * 100) + "%";
+
+        } else {
+            targetIndex = 0; targetRing = 0;
+            document.getElementById('index-bar').style.width = "0%";
+            document.getElementById('ring-bar').style.width = "0%";
+        }
+    });
+
+    const camera = new Camera(videoElement, {
+      onFrame: async () => { await hands.send({image: videoElement}); },
+      width: 640, height: 480
+    });
+    camera.start();
+}
+
+/**
+ * 核心渲染引擎
+ */
+function render() {
+    timeStamp += 0.015; 
+    const w = canvasElement.width;
+    const h = canvasElement.height;
+
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, w, h);
+
+    // 食指引擎追击
+    let diffI = targetIndex - currentIndex;
+    let stepI = diffI * smoothFactor;
+    if (stepI > MAX_SPEED) stepI = MAX_SPEED;
+    if (stepI < -MAX_SPEED) stepI = -MAX_SPEED;
+    currentIndex += stepI;
+
+    // 无名指引擎追击
+    let diffR = targetRing - currentRing;
+    let stepR = diffR * smoothFactor;
+    if (stepR > MAX_SPEED) stepR = MAX_SPEED;
+    if (stepR < -MAX_SPEED) stepR = -MAX_SPEED;
+    currentRing += stepR;
+
+    ctx.save();
+
+    // ================= 1. 渲染横向穿插丝线 =================
+    for(let i = 0; i < hThreads.length; i++) {
+        let t = hThreads[i];
+        
+        let activeProgress = t.driver === 'INDEX' ? currentIndex : currentRing;
+        
+        if (activeProgress > 0.01) {
+            let localT = Math.max(0, Math.min(1, (activeProgress - t.delay) * t.speedMult));
+            let easeT = smoothStep(localT);
+            let len = Math.floor(w * easeT);
+
+            if (len > 0) {
+                if (t.driver === 'RING') {
+                    // 无名指控制：奇数行，从左边向右生长
+                    ctx.drawImage(offscreenCanvas, 0, t.y, len, threadSize, 0, t.y, len, threadSize);
+                    
+                    if (easeT < 1.0) {
+                        let waveLen = 15 + t.speedMult * 15; 
+                        let swayY = t.y + Math.sin(timeStamp + t.noisePhase) * 8; 
+                        ctx.beginPath();
+                        ctx.moveTo(len, t.y + threadSize / 2);
+                        ctx.quadraticCurveTo(len + waveLen / 2, t.y, len + waveLen, swayY);
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 1.2; ctx.stroke();
+                    }
+                } else {
+                    // 食指控制：偶数行，从右边向左生长
+                    let startX = w - len;
+                    ctx.drawImage(offscreenCanvas, startX, t.y, len, threadSize, startX, t.y, len, threadSize);
+                    
+                    if (easeT < 1.0) {
+                        let waveLen = 15 + t.speedMult * 15; 
+                        let swayY = t.y + Math.sin(timeStamp + t.noisePhase) * 8; 
+                        ctx.beginPath();
+                        ctx.moveTo(startX, t.y + threadSize / 2);
+                        ctx.quadraticCurveTo(startX - waveLen / 2, t.y, startX - waveLen, swayY);
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 1.2; ctx.stroke();
+                    }
+                }
+            }
+        }
+    }
+
+    // ================= 2. 渲染纵向坠落丝线 (已变为奇偶列阵列) =================
+    for(let i = 0; i < vThreads.length; i++) {
+        let t = vThreads[i];
+        
+        let activeProgress = t.driver === 'INDEX' ? currentIndex : currentRing;
+        
+        if (activeProgress > 0.01) {
+            let localT = Math.max(0, Math.min(1, (activeProgress - t.delay) * t.speedMult));
+            let easeT = smoothStep(localT);
+            let lenY = Math.floor(h * easeT);
+
+            if (lenY > 0) {
+                // 不管是奇数列还是偶数列，都是统一从上往下垂落，只是受控源不同
+                ctx.drawImage(offscreenCanvas, t.x, 0, threadSize, lenY, t.x, 0, threadSize, lenY);
+
+                if (easeT < 1.0) {
+                    let waveLen = 15 + t.speedMult * 15;
+                    let swayX = t.x + Math.cos(timeStamp + t.noisePhase) * 8; 
+                    ctx.beginPath();
+                    ctx.moveTo(t.x + threadSize / 2, lenY);
+                    ctx.quadraticCurveTo(t.x, lenY + waveLen / 2, swayX, lenY + waveLen);
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.lineWidth = 1.2; ctx.stroke();
+                }
+            }
+        }
+    }
+
+    ctx.restore();
+    requestAnimationFrame(render);
+}
+</script>
+</body>
+</html>
+```

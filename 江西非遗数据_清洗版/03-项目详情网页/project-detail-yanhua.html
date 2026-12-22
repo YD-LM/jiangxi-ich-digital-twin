@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上栗花炮 · 点击绽放</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      background: #0a0806;
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+    /* 背景图片 — 固定，不透明 */
+    .bg-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      object-fit: cover;
+      opacity: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* 粒子画布 — 覆盖背景之上，透明 */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+    /* 轮播容器 */
+    .carousel-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .carousel-wrapper::before { display: none; }
+
+    .carousel {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: visible;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 92vw;
+      max-width: 1400px;
+      height: 85vh;
+      max-height: 900px;
+      border-radius: 28px;
+      transform-origin: center center;
+      will-change: transform, z-index;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.4s ease;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      user-select: none;
+      backface-visibility: hidden;
+      border: 2px solid rgba(255, 215, 140, 0.25);
+      background: transparent;   /* 去掉蒙版，完全透明 */
+      pointer-events: none;
+    }
+    .slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .slide-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .slide-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 30px 24px;
+      background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+      color: #f5e6d3;
+      font-size: 2.2vw;
+      font-weight: 600;
+      letter-spacing: 8px;
+      text-align: center;
+      z-index: 2;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    .slide-label small {
+      display: block;
+      font-size: 1.1vw;
+      font-weight: 300;
+      color: rgba(255, 215, 140, 0.8);
+      letter-spacing: 6px;
+      margin-top: 6px;
+    }
+
+    .indicators {
+      position: fixed;
+      bottom: 3.5vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      gap: 16px;
+      background: rgba(10, 8, 6, 0.3);
+      backdrop-filter: blur(6px);
+      padding: 10px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 215, 140, 0.1);
+      pointer-events: auto;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 215, 140, 0.2);
+      border: 1px solid rgba(255, 215, 140, 0.15);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .dot.active {
+      background: #d4a057;
+      border-color: #f0d5a8;
+      box-shadow: 0 0 30px rgba(212, 160, 87, 0.5);
+      transform: scale(1.25);
+    }
+
+    .btn-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 140, 0.2);
+      background: rgba(10, 8, 6, 0.3);
+      backdrop-filter: blur(8px);
+      color: #f0d5a8;
+      font-size: 34px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      user-select: none;
+      pointer-events: auto;
+    }
+    .btn-arrow:hover {
+      background: rgba(212, 160, 87, 0.25);
+      border-color: rgba(255, 215, 140, 0.5);
+      transform: translateY(-50%) scale(1.08);
+      color: #fff;
+    }
+    .btn-arrow.prev { left: 20px; }
+    .btn-arrow.next { right: 20px; }
+
+    .footer-info {
+      position: fixed;
+      bottom: 10vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      color: rgba(255, 215, 140, 0.15);
+      font-size: 14px;
+      letter-spacing: 6px;
+      font-weight: 300;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .footer-info span { color: rgba(255, 215, 140, 0.25); }
+
+    /* 文字介绍区 — 去掉蒙版，只要框框 */
+    .intro-section {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto 60px;
+      padding: 48px 44px 52px;
+      background: transparent;           /* 完全透明 */
+      backdrop-filter: none;             /* 去掉模糊 */
+      -webkit-backdrop-filter: none;
+      border-radius: 40px;
+      box-shadow: none;
+      border: 1px solid rgba(255, 215, 140, 0.15);  /* 只保留框线 */
+      color: #f0e6d8;
+      pointer-events: auto;
+    }
+    .intro-title {
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: 12px;
+      color: #f5e6d3;
+      text-align: center;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.8);
+    }
+    .intro-sub {
+      text-align: center;
+      font-size: 16px;
+      color: rgba(255, 215, 140, 0.5);
+      letter-spacing: 8px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 215, 140, 0.06);
+      padding-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .content-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .content-row {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+    }
+    .content-row.reverse { flex-direction: row-reverse; }
+    .content-text {
+      flex: 1;
+      background: transparent;           /* 透明 */
+      border-radius: 20px;
+      padding: 28px 32px;
+      border-left: 3px solid rgba(212, 160, 87, 0.25);
+      transition: border-color 0.4s ease;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+    .content-text:hover {
+      border-color: rgba(212, 160, 87, 0.6);
+    }
+    .content-text h3 {
+      font-size: 22px;
+      font-weight: 500;
+      color: #f0d5a8;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+    .content-text p {
+      font-size: 16px;
+      line-height: 2;
+      color: #e8ddd0;
+      letter-spacing: 1px;
+    }
+    .content-image {
+      flex: 0 0 300px;
+      height: 210px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 140, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      background: rgba(0,0,0,0.2);
+    }
+    .content-image:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(212, 160, 87, 0.1);
+    }
+    .content-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .content-image .img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 16px;
+      background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 100%);
+      color: rgba(255, 215, 140, 0.8);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    .intro-quote {
+      text-align: center;
+      padding: 28px 24px 18px;
+      background: transparent;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 215, 140, 0.06);
+      margin-top: 16px;
+    }
+    .intro-quote p {
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: rgba(255, 215, 140, 0.6);
+      font-style: italic;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.8);
+    }
+    .intro-quote small {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(255, 215, 140, 0.25);
+      letter-spacing: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 820px) {
+      .content-row { flex-direction: column !important; gap: 18px; }
+      .content-image { flex: 0 0 auto !important; width: 100%; height: 200px !important; margin: 0 !important; }
+      .content-text { width: 100%; padding: 20px 22px !important; }
+      .content-text h3 { font-size: 19px; }
+      .content-text p { font-size: 15px; }
+    }
+    @media (max-width: 768px) {
+      .slide { width: 96vw; height: 80vh; border-radius: 18px; }
+      .slide-label { font-size: 3.5vw; padding: 20px 16px 16px; letter-spacing: 4px; }
+      .slide-label small { font-size: 2vw; letter-spacing: 3px; }
+      .btn-arrow { width: 48px; height: 48px; font-size: 24px; }
+      .btn-arrow.prev { left: 10px; }
+      .btn-arrow.next { right: 10px; }
+      .indicators { gap: 12px; padding: 8px 14px; bottom: 2.5vh; }
+      .dot { width: 10px; height: 10px; }
+      .footer-info { font-size: 10px; bottom: 8vh; letter-spacing: 4px; }
+      .intro-section { padding: 30px 20px 34px; border-radius: 24px; }
+      .intro-title { font-size: 26px; letter-spacing: 6px; }
+      .intro-sub { font-size: 13px; letter-spacing: 5px; }
+      .intro-quote p { font-size: 18px; letter-spacing: 5px; }
+    }
+    @media (max-width: 480px) {
+      .slide { width: 98vw; height: 72vh; border-radius: 14px; }
+      .slide-label { font-size: 4.5vw; padding: 14px 12px 12px; letter-spacing: 2px; }
+      .slide-label small { font-size: 2.4vw; letter-spacing: 2px; }
+      .btn-arrow { width: 40px; height: 40px; font-size: 20px; }
+      .btn-arrow.prev { left: 6px; }
+      .btn-arrow.next { right: 6px; }
+      .indicators { gap: 8px; padding: 6px 10px; bottom: 2vh; }
+      .dot { width: 8px; height: 8px; }
+      .footer-info { font-size: 8px; bottom: 6vh; letter-spacing: 2px; }
+      .intro-title { font-size: 20px; letter-spacing: 4px; }
+      .intro-sub { font-size: 11px; letter-spacing: 3px; }
+      .intro-quote p { font-size: 15px; letter-spacing: 3px; }
+      .content-text h3 { font-size: 16px; }
+      .content-text p { font-size: 13px; }
+      .content-image { height: 160px !important; }
+    }
+  </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+  <!-- 背景图片 — 不透明 -->
+  <img class="bg-image" src="../04-图片资源/yanhua/烟花.jpg" alt="烟花背景" />
+
+  <!-- 粒子画布 -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- 全屏轮播 -->
+  <div class="carousel-wrapper">
+    <div class="carousel" id="carousel"></div>
+    <div class="indicators" id="indicators"></div>
+    <button class="btn-arrow prev" id="prevBtn">‹</button>
+    <button class="btn-arrow next" id="nextBtn">›</button>
+    <div class="footer-info"><span>✦</span> 点击任意位置 · 烟花绽放 <span>✦</span></div>
+  </div>
+
+  <!-- 文字介绍区 — 只有框框，无蒙版 -->
+  <div class="intro-section">
+    <div class="intro-title">上栗花炮</div>
+    <div class="intro-sub">—— 中国烟花爆竹之乡 · 千年传承 ——</div>
+    <div class="content-grid">
+      <div class="content-row">
+        <div class="content-text">
+          <h3>千年发源，烟火文明始祖根基</h3>
+          <p>萍乡烟花爆竹制作技艺发源于萍乡上栗县，是全国公认的烟花爆竹发祥地，传承历史长达一千四百余年。唐初上栗匠人李畋首创爆竹，利用竹节、硝石、硫磺配比制作，用于驱散瘴气、祈福驱邪，被后世尊为爆竹祖师。宋元时期工艺持续改良，从原始竹炮升级为纸筒火药炮。明清进入鼎盛阶段，康熙年间上栗已成为全国最大爆竹集散中心，传统正鞭、八扣等品类远销南洋。上栗是全国花炮技艺源头，国内多地烟花工艺均从上栗传播衍生，拥有完整、正统的千年烟火传承脉络。</p>
+        </div>
+        <div class="content-image">
+          <img src="../04-图片资源/yanhua/烟花1.jpg" alt="上栗花炮历史" />
+          <div class="img-label">千年传承 · 薪火不息</div>
+        </div>
+      </div>
+      <div class="content-row reverse">
+        <div class="content-text">
+          <h3>双项权威认证，国家级非遗技艺</h3>
+          <p>萍乡烟花爆竹制作技艺在2008年列入国家级非物质文化遗产名录，是国内烟火技艺中最正统、最完整的流派之一。2025年，依托该古法技艺产出的上栗花炮成功获批国家地理标志保护产品，是江西省"十四五"首个工艺品类地理标志。依托本地优质毛竹、土纸、矿产资源，上栗烟火工艺形成独有的地域特色，拥有不可复制的古法配比、手工技法与品质标准，是江西极具代表性的传统民俗工艺文化名片。</p>
+        </div>
+        <div class="content-image">
+          <img src="../04-图片资源/yanhua/烟花2.jpg" alt="上栗花炮非遗" />
+          <div class="img-label">非遗瑰宝 · 文化传承</div>
+        </div>
+      </div>
+      <div class="content-row">
+        <div class="content-text">
+          <h3>古法七十二道工序，纯手工匠心传承</h3>
+          <p>上栗县博物馆内完整复原展出了本地传统花炮全套制作流程，整套技艺分为12大板块、合计72道细分工序，民间概括为核心十八道古法主工序，全部依靠纯手工完成，无法被机械完全复刻。第一步是纸筒塑形：依次完成裁纸、扯筒、褙筒、洗筒捆成六角筒饼、腰筒裁切长短、自然晾晒干透，依靠本地韧性土纸做出结实炮筒；第二步是古法熬硝制药：匠人手工浸泡、过滤、熬煮提纯硝石，搭配固定比例硫磺、杉木炭碾磨成烟火药粉，配比分毫不能出错；第三步是炮体成型：给纸筒夯实粘性黄土做泥底、精准钻孔、手工搓制引线插入孔内，挤压扎紧引线脖颈防止脱落；最后经过逐筒检验、结鞭串连成挂、封装入库才算成品，全程依靠老师傅世代相传的手感把控干湿、松紧、药量，博物馆里展出的腰纸刀、引爬、硝筒等老工具，就是这套古老手艺最直观的见证。</p>
+        </div>
+        <div class="content-image">
+          <img src="../04-图片资源/yanhua/烟花3.jpg" alt="上栗花炮工艺" />
+          <div class="img-label">手工匠心 · 古法传承</div>
+        </div>
+      </div>
+      <div class="content-row reverse">
+        <div class="content-text">
+          <h3>成熟产业体系，远销海内外</h3>
+          <p>依托千年非遗技艺积淀，萍乡上栗形成全国顶尖的花炮全产业链，是全国四大花炮主产区之一。当地拥有百余家规上企业，产品涵盖传统鞭炮、艺术礼花、冷光烟花、舞台焰火、文旅造型烟花等九大品类、四千余款产品。工艺稳定、品质过硬，曾斩获西班牙国际烟花节银奖，获评江西百年经典商品。产品长期出口全球六十多个国家和地区，适配节庆庆典、城市夜景、文旅演出等场景，是江西对外文化输出的重要特色产业。</p>
+        </div>
+        <div class="content-image">
+          <img src="../04-图片资源/yanhua/烟花4.jpg" alt="上栗花炮产业" />
+          <div class="img-label">百亿产业 · 全球共享</div>
+        </div>
+      </div>
+      <div class="content-row">
+        <div class="content-text">
+          <h3>科技绿色革新，非遗活态新生</h3>
+          <p>现代萍乡烟花爆竹制作技艺在保留古法核心手艺的前提下全面升级。通过智能人机分离生产线、安全监测设备替代高危工序，大幅提升生产安全性。同时改良火药配方，研发无硫、微烟、低污染环保材料，适配城市绿色燃放标准。当地结合花炮博物馆、文化博览园、非遗研学、大型焰火晚会，将传统手艺与现代文旅融合，让千年非遗技艺从传统作坊走向大众展示、艺术创作与文化传播，实现传统技艺的可持续活态传承。</p>
+        </div>
+        <div class="content-image">
+          <img src="../04-图片资源/yanhua/烟花5.jpg" alt="上栗花炮创新" />
+          <div class="img-label">绿色创新 · 城市名片</div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-quote">
+      <p>" 一响上栗震天下，万彩烟花耀五洲 "</p>
+      <small>—— 上栗花炮 · 绽放世界 ——</small>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. 烟花绽放系统 (点击触发，无绿色)
+    // ============================================================
+    (function() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      let fireworks = [];
+
+      const COLORS = [
+        '#ff4d4d', '#ff6b6b', '#ff3333',
+        '#4d88ff', '#6b9bff', '#3388ff',
+        '#ffd700', '#f0d5a8', '#d4a057',
+        '#ffaa66', '#ff8844', '#ffb07a',
+        '#ff9966', '#ff7755', '#ffaa88'
+      ];
+
+      function burstFirework(cx, cy) {
+        const count = 140 + Math.floor(Math.random() * 80);
+        const particles = [];
+        const baseAngle = Math.random() * 2 * Math.PI;
+        for (let i = 0; i < count; i++) {
+          const angle = baseAngle + (i / count) * 2 * Math.PI + (Math.random() - 0.5) * 0.3;
+          const speed = 1.2 + Math.random() * 3.5;
+          const size = 1.2 + Math.random() * 2.8;
+          const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.3,
+            radius: size,
+            color: color,
+            life: 1.0,
+            decay: 0.006 + Math.random() * 0.014,
+            gravity: 0.035
+          });
+        }
+        fireworks.push({
+          particles: particles,
+          life: 1.0
+        });
+      }
+
+      function updateFireworks() {
+        for (let fw of fireworks) {
+          fw.life -= 0.006;
+          for (let p of fw.particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= 0.99;
+            p.vy *= 0.99;
+            p.life -= p.decay;
+            p.radius *= 0.998;
+          }
+        }
+        fireworks = fireworks.filter(fw => fw.life > 0.04 && fw.particles.some(p => p.life > 0.02));
+      }
+
+      function drawFireworks() {
+        ctx.fillStyle = 'rgba(10, 8, 6, 0.06)';
+        ctx.fillRect(0, 0, w, h);
+
+        for (let fw of fireworks) {
+          for (let p of fw.particles) {
+            if (p.life <= 0.02) continue;
+            const alpha = p.life * 0.9;
+            const rad = Math.max(p.radius, 0.2);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 20;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      function animate() {
+        updateFireworks();
+        drawFireworks();
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      document.addEventListener('click', function(e) {
+        burstFirework(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('touchstart', function(e) {
+        const touch = e.touches[0];
+        if (touch) {
+          burstFirework(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function() {
+        resize();
+        fireworks = [];
+      });
+    })();
+
+
+    // ============================================================
+    // 2. 全屏轮播
+    // ============================================================
+    (function() {
+      'use strict';
+      var slidesData = [
+        { video: '../04-图片资源/yanhua/烟花1.mp4', label: '金色瀑布', sub: '流光溢彩 · 盛世华章' },
+        { video: '../04-图片资源/yanhua/烟花2.mp4', label: '漫天华彩', sub: '万紫千红 · 璀璨星河' },
+        { video: '../04-图片资源/yanhua/烟花3.mp4', label: '火树银花', sub: '千年技艺 · 绽放世界' },
+        { video: '../04-图片资源/yanhua/烟花4.mp4', label: '锦绣上栗', sub: '花炮之乡 · 国粹传承' },
+        { video: '../04-图片资源/yanhua/烟花5.mp4', label: '福满神州', sub: '一响天下 · 万彩同辉' }
+      ];
+      var TOTAL = slidesData.length;
+      var carousel = document.getElementById('carousel');
+      var indicators = document.getElementById('indicators');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var currentIndex = 0;
+      var autoTimer = null;
+      var INTERVAL = 4500;
+      var isTransitioning = false;
+      var SPACING = window.innerWidth > 768 ? 320 : 180;
+      var SCALE_STEP = 0.12;
+      var BASE_Z = 5;
+
+      function createSlides() {
+        carousel.innerHTML = '';
+        slidesData.forEach(function(item, index) {
+          var slide = document.createElement('div');
+          slide.className = 'slide';
+          slide.dataset.index = index;
+          slide.innerHTML = `
+            <div class="slide-inner">
+              <video muted loop playsinline>
+                <source src="${item.video}" type="video/mp4">
+              </video>
+              <div class="slide-label">
+                ${item.label}
+                <small>${item.sub}</small>
+              </div>
+            </div>
+          `;
+          carousel.appendChild(slide);
+        });
+      }
+
+      function createIndicators() {
+        indicators.innerHTML = '';
+        for (var i = 0; i < TOTAL; i++) {
+          var dot = document.createElement('div');
+          dot.className = 'dot' + (i === currentIndex ? ' active' : '');
+          dot.dataset.index = i;
+          dot.addEventListener('click', function() {
+            var idx = parseInt(this.dataset.index);
+            if (idx !== currentIndex && !isTransitioning) goTo(idx);
+          });
+          indicators.appendChild(dot);
+        }
+      }
+
+      function updateIndicators() {
+        var dots = indicators.querySelectorAll('.dot');
+        dots.forEach(function(dot, i) {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+      }
+
+      function getOffset(i, current) {
+        var offset = (i - current + TOTAL) % TOTAL;
+        if (offset > Math.floor(TOTAL / 2)) offset -= TOTAL;
+        return offset;
+      }
+
+      function updateCarousel(animate) {
+        animate = (animate !== undefined) ? animate : true;
+        var slides = carousel.querySelectorAll('.slide');
+        SPACING = window.innerWidth > 768 ? 320 : 180;
+        slides.forEach(function(slide, i) {
+          var offset = getOffset(i, currentIndex);
+          var absOffset = Math.abs(offset);
+          var scale = 1 - absOffset * SCALE_STEP;
+          var tx = offset * SPACING;
+          var zIndex = (offset === 0) ? BASE_Z + 2 : (offset < 0 ? BASE_Z + 1 - absOffset : BASE_Z - absOffset);
+          zIndex = Math.max(1, zIndex);
+          var opacity = 1 - absOffset * 0.06;
+          slide.style.transform = 'translate(-50%, -50%) translateX(' + tx + 'px) scale(' + scale + ')';
+          slide.style.zIndex = zIndex;
+          slide.style.opacity = opacity;
+          slide.style.boxShadow = '0 ' + (8 + absOffset * 6) + 'px ' + (30 + absOffset * 15) + 'px rgba(0,0,0,' + (0.5 + absOffset * 0.1) + ')';
+          if (!animate) {
+            slide.style.transition = 'none';
+          } else {
+            slide.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.5s ease, box-shadow 0.5s ease';
+          }
+          var video = slide.querySelector('video');
+          if (video) {
+            if (i === currentIndex) video.play().catch(function() {});
+            else video.pause();
+          }
+        });
+        updateIndicators();
+      }
+
+      function goTo(index, animate) {
+        animate = (animate !== undefined) ? animate : true;
+        if (isTransitioning || index === currentIndex) return;
+        isTransitioning = true;
+        currentIndex = ((index % TOTAL) + TOTAL) % TOTAL;
+        updateCarousel(animate);
+        setTimeout(function() { isTransitioning = false; }, 650);
+      }
+
+      function next() { if (!isTransitioning) goTo((currentIndex + 1) % TOTAL); }
+      function prev() { if (!isTransitioning) goTo((currentIndex - 1 + TOTAL) % TOTAL); }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(function() { next(); }, INTERVAL);
+      }
+      function stopAutoPlay() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+      function resetAutoPlay() { stopAutoPlay(); startAutoPlay(); }
+
+      function init() {
+        createSlides();
+        createIndicators();
+        updateCarousel(false);
+        setTimeout(function() {
+          var slides = carousel.querySelectorAll('.slide');
+          slides.forEach(function(s) {
+            s.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.5s ease, box-shadow 0.5s ease';
+          });
+          var activeVideo = document.querySelector('.slide[data-index="' + currentIndex + '"] video');
+          if (activeVideo) activeVideo.play().catch(function() {});
+        }, 100);
+
+        prevBtn.addEventListener('click', function() { prev(); resetAutoPlay(); });
+        nextBtn.addEventListener('click', function() { next(); resetAutoPlay(); });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowLeft') { prev(); resetAutoPlay(); }
+          else if (e.key === 'ArrowRight') { next(); resetAutoPlay(); }
+        });
+
+        var wrapper = document.querySelector('.carousel-wrapper');
+        wrapper.addEventListener('mouseenter', stopAutoPlay);
+        wrapper.addEventListener('mouseleave', startAutoPlay);
+
+        var touchStartX = 0;
+        carousel.addEventListener('touchstart', function(e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        carousel.addEventListener('touchend', function(e) {
+          var diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 40) {
+            if (diff > 0) next();
+            else prev();
+            resetAutoPlay();
+          }
+        }, { passive: true });
+
+        startAutoPlay();
+
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            updateCarousel(true);
+          }, 200);
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

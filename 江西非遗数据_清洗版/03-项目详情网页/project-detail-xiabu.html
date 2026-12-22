@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夏布绣 - 江西文脉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FBFAF7;
+      --ink: #1A1A1A;
+      --grey: #5C5C5C;
+      --cinnabar: #C0392B;
+      --warm: #8B6F47;
+      --line: #D0CCBE;
+      --shadow: rgba(26, 20, 14, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---------------- Masthead ---------------- */
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(208, 204, 190, 0.4);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .nav {
+      font-size: 14px;
+      color: var(--grey);
+      letter-spacing: 0.12em;
+    }
+
+    /* ---------------- Hero ---------------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 40px 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(139, 111, 71, 0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-bg-char {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(220px, 28vw, 420px);
+      font-weight: 700;
+      color: var(--warm);
+      opacity: 0.06;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .vertical-text {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 18px;
+      letter-spacing: 0.5em;
+      color: var(--warm);
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    .seal {
+      position: absolute;
+      right: 48px;
+      top: 140px;
+      width: 48px;
+      height: 48px;
+      background: var(--cinnabar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.25);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.4vw, 26px);
+      color: var(--grey);
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 2px;
+      background: var(--cinnabar);
+      margin: 0 auto 24px;
+    }
+
+    .hero-poetic {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: var(--warm);
+      letter-spacing: 0.15em;
+      font-weight: 300;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--grey);
+      letter-spacing: 0.2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.7;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: "↓";
+      font-size: 16px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ---------------- Section common ---------------- */
+    .section {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cinnabar);
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 600;
+      margin-bottom: 48px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------------- Carousel ---------------- */
+    .carousel-section {
+      background: linear-gradient(180deg, var(--paper) 0%, rgba(245, 242, 236, 0.6) 100%);
+      padding: 100px 0 120px;
+    }
+
+    .carousel-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 0 40px;
+    }
+
+    .carousel-title {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .carousel-hint {
+      font-size: 15px;
+      color: var(--grey);
+      letter-spacing: 0.1em;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 520px;
+      margin: 0 auto;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-ring {
+      position: relative;
+      width: 320px;
+      height: 400px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .carousel-item {
+      position: absolute;
+      width: 320px;
+      height: 420px;
+      left: 0;
+      top: 0;
+      transform: rotateY(calc(var(--i) * 72deg)) translateZ(380px);
+      transform-style: preserve-3d;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(208, 204, 190, 0.5);
+    }
+
+    .carousel-caption {
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .carousel-caption strong {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .carousel-caption span {
+      font-size: 12px;
+      color: var(--grey);
+      letter-spacing: 0.05em;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 24px;
+      z-index: 10;
+    }
+
+    .carousel-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #fff;
+    }
+
+    .carousel-ring:hover {
+      animation-play-state: paused;
+    }
+
+    /* ---------------- Intro ---------------- */
+    .intro {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .intro-image {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .intro-image::after {
+      content: "织布机结构";
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(251, 250, 247, 0.9);
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--warm);
+      letter-spacing: 0.1em;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .intro-body {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .intro-text {
+      font-size: 17px;
+      color: var(--grey);
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .intro-quote {
+      margin-top: 24px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+
+    .intro-quote::before {
+      content: "“";
+      position: absolute;
+      left: -8px;
+      top: -4px;
+      font-size: 48px;
+      color: var(--cinnabar);
+      opacity: 0.25;
+      line-height: 1;
+    }
+
+    .intro-quote p {
+      font-size: 18px;
+      color: var(--warm);
+      font-style: italic;
+      line-height: 1.9;
+      margin-bottom: 12px;
+    }
+
+    .intro-quote cite {
+      font-size: 14px;
+      color: var(--grey);
+      font-style: normal;
+    }
+
+    .intro-features {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      border-left: 2px solid var(--cinnabar);
+      padding: 28px;
+      background: rgba(245, 242, 236, 0.5);
+      border-radius: 0 12px 12px 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: var(--grey);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .intro-features {
+        grid-template-columns: 1fr;
+        margin-top: 60px;
+      }
+    }
+
+    /* ---------------- Process ---------------- */
+    .process-intro {
+      max-width: 760px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .process-intro p {
+      font-size: 17px;
+      color: var(--grey);
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 36px;
+      padding: 36px 0;
+      border-bottom: 1px dashed rgba(208, 204, 190, 0.7);
+      align-items: start;
+    }
+
+    .process-step:last-child {
+      border-bottom: none;
+    }
+
+    .process-num {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cinnabar);
+      color: var(--cinnabar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+      font-family: "Noto Serif SC", serif;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .process-num::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -37px;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 36px;
+      background: rgba(208, 204, 190, 0.7);
+    }
+
+    .process-step:last-child .process-num::after {
+      display: none;
+    }
+
+    .process-body h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .process-body h3 span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--warm);
+      letter-spacing: 0.1em;
+      margin-left: 12px;
+    }
+
+    .process-body p {
+      font-size: 16px;
+      color: var(--grey);
+      line-height: 1.95;
+      text-align: justify;
+    }
+
+    .process-body p + p {
+      margin-top: 10px;
+    }
+
+    .process-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 14px;
+      background: rgba(192, 57, 43, 0.08);
+      color: var(--cinnabar);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .process-step {
+        grid-template-columns: 64px 1fr;
+        gap: 20px;
+        padding: 28px 0;
+      }
+      .process-num {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+      }
+      .process-num::after {
+        bottom: -29px;
+        height: 28px;
+      }
+    }
+
+    /* ---------------- Atmosphere ---------------- */
+    .atmosphere {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .atmosphere::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(245, 242, 236, 0.6) 0%, var(--paper) 100%);
+      z-index: -1;
+    }
+
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .atmosphere-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .atmosphere-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .atmosphere-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .atmosphere-card figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px;
+      background: linear-gradient(transparent, rgba(26, 26, 26, 0.72));
+      color: #fff;
+    }
+
+    .atmosphere-card figcaption strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .atmosphere-card figcaption span {
+      font-size: 13px;
+      opacity: 0.85;
+      letter-spacing: 0.05em;
+    }
+
+    .atmosphere-quote {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px 0;
+    }
+
+    .atmosphere-quote p {
+      font-size: clamp(20px, 2.8vw, 28px);
+      color: var(--warm);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .atmosphere-quote .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--line);
+      margin: 0 auto;
+    }
+
+    /* ---------------- Footer ---------------- */
+    .footer {
+      text-align: center;
+      padding: 80px 40px 60px;
+      border-top: 1px solid rgba(208, 204, 190, 0.5);
+    }
+
+    .footer-quote {
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--cinnabar);
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--grey);
+      letter-spacing: 0.1em;
+    }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 900px) {
+      .masthead {
+        padding: 16px 24px;
+      }
+      .vertical-text {
+        display: none;
+      }
+      .seal {
+        right: 24px;
+        top: 100px;
+      }
+      .hero {
+        padding: 120px 24px 80px;
+      }
+      .section {
+        padding: 80px 24px;
+      }
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .atmosphere-grid {
+        grid-template-columns: 1fr;
+      }
+      .carousel-stage {
+        height: 420px;
+        perspective: 900px;
+      }
+      .carousel-ring {
+        width: 220px;
+        height: 300px;
+      }
+      .carousel-item {
+        width: 220px;
+        height: 300px;
+        transform: rotateY(calc(var(--i) * 72deg)) translateZ(260px);
+      }
+      .carousel-item img {
+        height: 240px;
+      }
+      .carousel-caption {
+        height: 60px;
+      }
+      .carousel-caption strong {
+        font-size: 14px;
+      }
+      .carousel-caption span {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-ring {
+        transition: none;
+      }
+      .scroll-hint {
+        animation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="logo">夏布绣</div>
+    
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg-char">绣</div>
+    <div class="vertical-text">夏布绣</div>
+    <div class="seal">绣</div>
+    <div class="hero-content">
+      <h1 class="hero-title">夏布绣</h1>
+      <p class="hero-subtitle">新余非物质文化遗产</p>
+      <div class="hero-line"></div>
+      <p class="hero-poetic">一针一线，绣尽千年夏布韵</p>
+    </div>
+    <div class="scroll-hint">向下浏览</div>
+  </section>
+
+  <!-- 3D Carousel -->
+  <section class="carousel-section" id="gallery">
+    <div class="carousel-header">
+      <p class="section-label">展品巡礼</p>
+      <h2 class="carousel-title">五幅绣作 · 一轮光阴</h2>
+      <p class="carousel-hint">悬停暂停，点击左右切换</p>
+    </div>
+
+    <div class="carousel-stage">
+      <div class="carousel-ring" id="carouselRing">
+        <div class="carousel-item" style="--i:0">
+          <img src="../04-图片资源/xiabu/山水图.jpg" alt="山水图">
+          <div class="carousel-caption">
+            <strong>山水图</strong>
+            <span>夏布绣代表作</span>
+          </div>
+        </div>
+        <div class="carousel-item" style="--i:1">
+          <img src="../04-图片资源/xiabu/梅竹雀.jpg" alt="梅竹雀">
+          <div class="carousel-caption">
+            <strong>梅竹雀</strong>
+            <span>花鸟小品</span>
+          </div>
+        </div>
+        <div class="carousel-item" style="--i:2">
+          <img src="../04-图片资源/xiabu/莲鱼扇.jpg" alt="莲鱼扇">
+          <div class="carousel-caption">
+            <strong>莲鱼扇</strong>
+            <span>吉庆有余</span>
+          </div>
+        </div>
+        <div class="carousel-item" style="--i:3">
+          <img src="../04-图片资源/xiabu/仕女图.jpg" alt="仕女图">
+          <div class="carousel-caption">
+            <strong>仕女图</strong>
+            <span>人物绣像</span>
+          </div>
+        </div>
+        <div class="carousel-item" style="--i:4">
+          <img src="../04-图片资源/xiabu/柳下舟.jpg" alt="柳下舟">
+          <div class="carousel-caption">
+            <strong>柳下舟</strong>
+            <span>江南水乡</span>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn" aria-label="上一张">‹</button>
+        <button class="carousel-btn" id="nextBtn" aria-label="下一张">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section" id="intro">
+    <div class="intro">
+      <div class="intro-image">
+        <img src="../04-图片资源/xiabu/织布机结构.jpg" alt="夏布绣织布机结构">
+      </div>
+      <div class="intro-body">
+        <p class="section-label">非遗介绍</p>
+        <h2 class="section-title">新余夏布绣</h2>
+        <p class="intro-text">
+          夏布绣，是以江西新余传统夏布为底，以丝线作笔、以针为墨的民间刺绣技艺。它以麻布天然的肌理为纸，以山水花鸟、人物故事为画，在一经一纬之间绣出江南的风骨与温度。
+        </p>
+        <p class="intro-text">
+          夏布绣的历史，与新余地区悠久的苎麻纺织传统密不可分。所谓“夏布”，即苎麻布，因其透气凉爽、纤维坚韧，自古便是江南人家春夏衣着的上选。明代以来，新余一带便有“家家纺夏布、户户绣花草”的民间风尚。绣娘以自织夏布为底，将对四季风物、戏曲故事与生活情致的观察化作针脚，在经纬之间绣出了一方水土的审美与记忆。
+        </p>
+        <p class="intro-text">
+          夏布绣最大的特点在于“以粗为雅”。夏布表面纤维明显、孔隙较大，不像绸缎那样平滑匀整，绣线在其上会产生一种自然的毛涩感与层次。绣娘需顺应夏布的纹理运针，以平针、套针、滚针、打籽针等技法，表现山水的远近、花鸟的灵动、人物的衣褶。正因绣底之“粗”，反而让绣面之“细”更显精致，形成质朴而高远的艺术风格。
+        </p>
+        <p class="intro-text">
+          2010 年，新余夏布绣被列入江西省非物质文化遗产名录。如今，当地通过建立传习所、开设非遗课程、推动“夏布绣+文创”等方式，让这门古老技艺走出展厅、融入日常。从屏风、团扇到茶席、书衣，夏布绣正以新的载体延续着江南手艺的温度，也吸引着越来越多的年轻人回到针线之间。
+        </p>
+        <div class="intro-quote">
+          <p>麻布为纸，丝线为墨，绣的是山河岁月，守的是手艺人心。</p>
+          <cite>—— 新余夏布绣传承人</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-features">
+      <div class="feature-card">
+        <h3>夏布为底</h3>
+        <p>以苎麻夏布为绣底，纤维粗犷、纹理分明，使绣面自带一种质朴的厚重感。</p>
+      </div>
+      <div class="feature-card">
+        <h3>丝线为墨</h3>
+        <p>以五彩丝线勾勒山水花鸟，线的光泽与麻的哑光相互映衬，浓淡相宜。</p>
+      </div>
+      <div class="feature-card">
+        <h3>针法多变</h3>
+        <p>平针、套针、滚针、打籽针等针法交替，表现远近层次与物象神韵。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="craft">
+    <p class="section-label">工艺 · 工序</p>
+    <h2 class="section-title">一幅夏布绣的诞生</h2>
+
+    <div class="process-intro">
+      <p>
+        夏布绣之美，不在一蹴而就，而在千针万线的耐心。从一株苎麻到一件绣品，需历经绩麻、织布、上稿、施针、成器数道工序，每一道都揉进了手艺人的眼力与手温。下面，沿一条时间线，看一幅夏布绣如何在一经一纬间慢慢长成。
+      </p>
+    </div>
+
+    <div class="process-list">
+      <div class="process-step">
+        <div class="process-num">壹</div>
+        <div class="process-body">
+          <h3>绩麻成线 <span>PROCESS · 原料</span></h3>
+          <p>
+            夏布的根，是江南水乡遍生的苎麻。每年芒种前后收麻，经浸麻、剥皮、刮青、晾晒，取其洁白柔韧的纤维。最见功夫的是“绩麻”——将一根根不足盈尺的麻丝，以口水捻接、首尾相续，接力成可上机的长线。这活儿极考验耐心，一寸好线，往往是绣娘在灯下半宿的功夫。
+          </p>
+          <p>
+            新余一带至今保留着“夏布之乡”的称呼，老辈人视麻线粗细均匀为持家本事，线越匀，布越挺，日后落针才越稳。
+          </p>
+          <span class="process-tag">关键词 · 苎麻 · 绩线</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="process-num">贰</div>
+        <div class="process-body">
+          <h3>织布为夏布 <span>PROCESS · 织造</span></h3>
+          <p>
+            麻线整经上轴，投入腰机或木机织造。梭子往来之间，经纬交织成布。夏布讲究“轻如蝉翼、平如水镜”，越细的夏布越难织，一寸之间往往要投梭数十次。织成的夏布透气挺括、色呈本白微黄，自带草木气息，是夏布绣独一无二的绣底。
+          </p>
+          <p>
+            与一般刺绣爱用平展绸缎不同，夏布绣偏偏选了这粗中有细的麻布——布的孔隙与纹理，日后都会成为画面的一部分。
+          </p>
+          <span class="process-tag">关键词 · 经纱 · 投梭</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="process-num">叁</div>
+        <div class="process-body">
+          <h3>上稿描图 <span>PROCESS · 起稿</span></h3>
+          <p>
+            绣前先构图。绣娘以淡墨或粉笔在夏布上勾描粉本，定下山水远近、花鸟姿态与人物衣纹的走向。因为夏布不似宣纸吸墨，起稿多用“漏稿”——将画样刺孔扑粉，或直接以细线手绘，留待针线覆盖。
+          </p>
+          <p>
+            起稿不只是描形，更是谋篇：哪处用平针铺色，哪处用打籽提神，全在这一笔淡墨里埋下伏笔。
+          </p>
+          <span class="process-tag">关键词 · 粉本 · 漏稿</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="process-num">肆</div>
+        <div class="process-body">
+          <h3>施针绣制 <span>PROCESS · 绣制</span></h3>
+          <p>
+            真正的重头戏在针上。绣娘依稿运针，平针铺底、套针晕色、滚针勾边、打籽点蕊，针法随物象而变：山水以长短针表现皴擦，花鸟以套针层层过渡，人物的衣褶与开脸最考功力。夏布孔隙大，每一针都要算准落点，线与线之间留有呼吸，让麻的肌理从绣面透出。
+          </p>
+          <p>
+            一幅稍大的作品，往往要绣上数月。手腕酸了便搁针揉一揉，次日接着来——慢，是这门手艺的常态，也是它的底气。
+          </p>
+          <span class="process-tag">关键词 · 平针 · 套针 · 打籽针</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="process-num">伍</div>
+        <div class="process-body">
+          <h3>装裱成器 <span>PROCESS · 成器</span></h3>
+          <p>
+            落绷、整烫、去浮线，绣品从绷架上卸下，才算真正“活”了过来。它可以装入硬木框成挂屏，可以绷作团扇、茶席、书衣，也可以嵌入屏风与手卷。装裱不只为了保护，更为了让绣品回到生活——夏布绣从来不想只躺在展柜里。
+          </p>
+          <p>
+            如今，越来越多的年轻设计师把夏布绣带进包袋、灯罩与服饰，让千年的针脚，继续在日用处生根。
+          </p>
+          <span class="process-tag">关键词 · 落绷 · 装框 · 文创</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atmosphere -->
+  <section class="atmosphere" id="place">
+    <div class="section atmosphere-grid">
+      <div class="section-label" style="grid-column: 1 / -1;">空间与传承</div>
+      <figure class="atmosphere-card">
+        <img src="../04-图片资源/xiabu/夏布莊.jpg" alt="夏布莊门面">
+        <figcaption>
+          <strong>夏布莊</strong>
+          <span>门楣一卷，麻色千年</span>
+        </figcaption>
+      </figure>
+      <figure class="atmosphere-card">
+        <img src="../04-图片资源/xiabu/展厅空间.jpg" alt="展厅空间">
+        <figcaption>
+          <strong>展厅一隅</strong>
+          <span>光影之间，绣品与日常相逢</span>
+        </figcaption>
+      </figure>
+      <div class="atmosphere-quote">
+        <p>以布为卷，以针为笔，<br>在快时代里，绣一段慢时光。</p>
+        <div class="divider"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-quote">传承不守旧，创新不离根</p>
+    <p class="footer-copy">© 新余夏布绣非遗展示</p>
+  </footer>
+
+  <script>
+    (function() {
+      const ring = document.getElementById('carouselRing');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const items = ring.querySelectorAll('.carousel-item');
+      const count = items.length;
+      const step = 360 / count;
+
+      let angle = 0;
+      let isPaused = false;
+      let autoTimer = null;
+      let resumeTimer = null;
+
+      function updateTransform() {
+        ring.style.transform = `rotateY(${angle}deg)`;
+      }
+
+      function autoRotate() {
+        if (!isPaused) {
+          angle -= 0.12;
+          updateTransform();
+        }
+        requestAnimationFrame(autoRotate);
+      }
+
+      function pause() {
+        isPaused = true;
+        clearTimeout(resumeTimer);
+      }
+
+      function resume() {
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          isPaused = false;
+        }, 1200);
+      }
+
+      // Hover pause
+      ring.addEventListener('mouseenter', pause);
+      ring.addEventListener('mouseleave', resume);
+
+      // Manual controls
+      prevBtn.addEventListener('click', () => {
+        angle += step;
+        pause();
+        updateTransform();
+        resume();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        angle -= step;
+        pause();
+        updateTransform();
+        resume();
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      ring.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      ring.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) {
+            angle -= step;
+          } else {
+            angle += step;
+          }
+          pause();
+          updateTransform();
+          resume();
+        }
+      }, { passive: true });
+
+      // Start
+      requestAnimationFrame(autoRotate);
+    })();
+  </script>
+  <div id="site-footer"></div>
+  <script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

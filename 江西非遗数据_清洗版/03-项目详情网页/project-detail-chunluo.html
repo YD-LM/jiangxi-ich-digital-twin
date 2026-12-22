@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>萍乡春锣 · 国家级非物质文化遗产</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #FBF3E4;
+            --paper-2: #F6E9D2;
+            --card: #FFFDF8;
+            --red: #D7282F;
+            --red-deep: #7E1410;
+            --red-dark: #9E1B16;
+            --gold: #E7B04A;
+            --gold-light: #F6D88C;
+            --gold-dark: #B9831F;
+            --ink: #2A1E16;
+            --warm: #6E5A48;
+            --cream: #F3E2C4;
+            --night: #1E140F;
+            --maxw: 1240px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Noto Sans SC", system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: "Noto Serif SC", serif;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ===== Header ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(251, 243, 228, .92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(231, 176, 74, .6);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            font-family: "Noto Serif SC";
+            font-weight: 700;
+            font-size: 22px;
+        }
+        .brand-name {
+            font-family: "Noto Serif SC";
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--ink);
+        }
+        .brand-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red-deep);
+            background: var(--gold);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink);
+            transition: color .2s;
+        }
+        .nav-links a:hover {
+            color: var(--red);
+        }
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red);
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 22px;
+            border-radius: 24px;
+            cursor: pointer;
+            border: none;
+            transition: transform .15s, box-shadow .2s;
+        }
+        .cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(215, 40, 47, .35);
+        }
+        .cta svg {
+            display: block;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: linear-gradient(135deg, #9E1B16 0%, #D7282F 100%);
+            color: #fff;
+            padding: 84px 0;
+            display: flex;
+            align-items: center;
+            min-height: 640px;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+        .hero-text {
+            flex: 1;
+            max-width: 640px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(246, 216, 140, .9);
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 900;
+            line-height: 1.16;
+            margin: 22px 0 22px;
+            color: #fff;
+            white-space: pre-line;
+        }
+        .hero-sub {
+            font-size: 19px;
+            color: var(--cream);
+            line-height: 1.7;
+            max-width: 560px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin: 30px 0 22px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--red-deep);
+            font-weight: 700;
+            font-size: 17px;
+            padding: 14px 26px;
+            border-radius: 28px;
+            cursor: pointer;
+            border: none;
+            transition: transform .15s, box-shadow .2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(231, 176, 74, .5);
+        }
+        .btn-ghost {
+            display: flex;
+            align-items: center;
+            padding: 14px 26px;
+            border-radius: 28px;
+            border: 1.5px solid rgba(255, 255, 255, .85);
+            color: #fff;
+            font-weight: 500;
+            font-size: 17px;
+            cursor: pointer;
+            background: transparent;
+            transition: background .2s;
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+        .hero-stat {
+            color: var(--gold-light);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .hero-visual {
+            flex: 0 0 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CSS gong (hero) */
+        .gong {
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 32%, #F8E0A6 0%, #E7B04A 55%, #B9831F 100%);
+            border: 8px solid var(--gold-dark);
+            box-shadow: 0 24px 50px rgba(60, 10, 8, .5), inset 0 0 40px rgba(176, 131, 31, .4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .gong-surface {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 34%, #FBEFD6 0%, #E7B04A 50%, #C9972A 100%);
+            border: 3px solid var(--gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gong-boss {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, #FFF5E2 0%, #E7B04A 60%, #8A5E16 100%);
+            box-shadow: inset 0 3px 8px rgba(60, 24, 8, .45);
+        }
+
+        /* ===== Section base ===== */
+        section {
+            scroll-margin-top: 80px;
+        }
+        .sec {
+            padding: 96px 0;
+        }
+        .sec-head {
+            margin-bottom: 48px;
+        }
+        .sec-eye {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        .sec-title {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-top: 14px;
+            line-height: 1.25;
+        }
+        .sec-sub {
+            font-size: 18px;
+            color: var(--warm);
+            margin-top: 14px;
+            max-width: 780px;
+        }
+
+        /* Origin */
+        .origin-body {
+            display: flex;
+            gap: 56px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .origin-text {
+            flex: 1;
+            min-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .origin-text p {
+            font-size: 17px;
+            color: #3A2C20;
+            line-height: 1.8;
+        }
+        .points {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .points div {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--red-deep);
+        }
+        .origin-card {
+            width: 480px;
+            max-width: 100%;
+            border-radius: 24px;
+            padding: 36px 40px;
+            background: linear-gradient(135deg, #7E1410, #9E1B16);
+            border: 2px solid var(--gold);
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .origin-card h3 {
+            color: var(--gold-light);
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+        .tl {
+            font-size: 16px;
+            color: var(--cream);
+            line-height: 1.6;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(246, 216, 140, .3);
+        }
+        .tl:last-child {
+            border-bottom: none;
+        }
+
+        /* Features */
+        .sec.alt {
+            background: var(--paper-2);
+        }
+        .feature-grid {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(231, 176, 74, .6);
+            box-shadow: 0 10px 24px rgba(80, 45, 18, .12);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: transform .18s, box-shadow .2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px rgba(80, 45, 18, .18);
+        }
+        .card .ico {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #FBE7C8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .card p {
+            font-size: 15px;
+            color: var(--warm);
+            line-height: 1.6;
+        }
+
+        /* Rhythm */
+        .rhythm-body {
+            display: flex;
+            gap: 56px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .beat-row {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .beat {
+            width: 110px;
+            height: 110px;
+            border-radius: 24px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Noto Serif SC";
+            font-weight: 900;
+            font-size: 42px;
+            color: var(--red-deep);
+        }
+        .beat.accent {
+            background: var(--red);
+            color: #fff;
+        }
+        .rhythm-cap {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--red-deep);
+            max-width: 360px;
+            line-height: 1.7;
+        }
+        .rhythm-text {
+            flex: 1;
+            min-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .rhythm-text p {
+            font-size: 17px;
+            color: #3A2C20;
+            line-height: 1.8;
+        }
+        .rhythm-quote {
+            font-family: "Noto Serif SC";
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--red);
+            line-height: 1.6;
+        }
+
+        /* Inheritors */
+        .inheritors {
+            background: linear-gradient(135deg, #6E100F, #8C1A12);
+            color: #fff;
+        }
+        .inheritors .sec-eye {
+            color: var(--gold-light);
+        }
+        .inheritors .sec-title {
+            color: #fff;
+        }
+        .inheritors .sec-sub {
+            color: var(--cream);
+        }
+        .in-body {
+            display: flex;
+            flex-direction: column;  /* 改为纵向排列，不再有左右卡片 */
+            gap: 30px;
+        }
+        .in-text {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .in-text p {
+            font-size: 17px;
+            color: #F0DFC2;
+            line-height: 1.8;
+        }
+        .in-text p strong {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+        .stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .stats .n {
+            font-family: "Noto Serif SC";
+            font-weight: 900;
+            font-size: 42px;
+            color: var(--gold-light);
+        }
+        .stats .l {
+            font-size: 14px;
+            color: var(--cream);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            display: flex;
+            gap: 28px;
+            margin-top: 54px;
+            flex-wrap: wrap;
+        }
+        .gallery figure {
+            flex: 1 1 340px;
+            min-width: 320px;
+            margin: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, .06);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .gallery figure:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, .25);
+        }
+        .gallery img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            border: 2px solid rgba(246, 216, 140, .4);
+            border-radius: 18px 18px 0 0;
+            background: #3A2C20;
+        }
+        .gallery figcaption {
+            padding: 18px 16px 16px;
+            margin-top: 0;
+            font-size: 15px;
+            color: var(--cream);
+            background: rgba(0, 0, 0, .2);
+            border-radius: 0 0 18px 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* Interactive gong */
+        .gong-sec {
+            background: radial-gradient(circle at 50% 45%, #C0271C 0%, #9E1B16 60%, #7E1410 100%);
+            color: #fff;
+            text-align: center;
+            padding: 110px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 44px;
+        }
+        .gong-sec .sec-eye {
+            color: var(--gold-light);
+        }
+        .gong-sec h2 {
+            font-size: 46px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .gong-sec .lead {
+            font-size: 18px;
+            color: var(--cream);
+            max-width: 560px;
+        }
+        .gong-stage {
+            position: relative;
+            width: 560px;
+            height: 560px;
+            max-width: 90vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(246, 216, 140, .5);
+            width: 400px;
+            height: 400px;
+            pointer-events: none;
+        }
+        .gong-big {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: radial-gradient(circle at 38% 32%, #F8E0A6 0%, #E7B04A 55%, #B9831F 100%);
+            border: 8px solid var(--gold-dark);
+            box-shadow: 0 26px 54px rgba(50, 8, 6, .55), inset 0 0 40px rgba(176, 131, 31, .4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .06s;
+        }
+        .gong-big:active {
+            transform: scale(.985);
+        }
+        .gong-big.hit {
+            animation: shake .4s ease;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            20% {
+                transform: translate(-4px, 2px) rotate(-.6deg);
+            }
+            40% {
+                transform: translate(4px, -2px) rotate(.6deg);
+            }
+            60% {
+                transform: translate(-3px, 1px) rotate(-.4deg);
+            }
+            80% {
+                transform: translate(3px, -1px) rotate(.4deg);
+            }
+        }
+        .gong-surface-b {
+            width: 308px;
+            height: 308px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 34%, #FBEFD6 0%, #E7B04A 50%, #C9972A 100%);
+            border: 3px solid var(--gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gong-boss-b {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, #FFF5E2 0%, #E7B04A 60%, #8A5E16 100%);
+            box-shadow: inset 0 3px 8px rgba(60, 24, 8, .45);
+        }
+        .ripple.go {
+            animation: ripple .9s ease-out forwards;
+        }
+        @keyframes ripple {
+            0% {
+                transform: scale(.7);
+                opacity: .9;
+                border-width: 3px;
+            }
+            100% {
+                transform: scale(1.7);
+                opacity: 0;
+                border-width: 1px;
+            }
+        }
+        .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--red-deep);
+            font-weight: 700;
+            font-size: 17px;
+            padding: 12px 24px;
+            border-radius: 26px;
+        }
+        .gong-sec .note {
+            font-size: 15px;
+            color: #E9D2AE;
+            opacity: .9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--night);
+            color: #C9B79C;
+            padding: 64px 0 40px;
+        }
+        .foot-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .foot-brand {
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .foot-brand .row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .foot-brand .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 18px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            font-family: "Noto Serif SC";
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .foot-brand .nm {
+            font-family: "Noto Serif SC";
+            font-weight: 700;
+            font-size: 22px;
+            color: #fff;
+        }
+        .foot-brand p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .foot-nav {
+            display: flex;
+            gap: 64px;
+            flex-wrap: wrap;
+        }
+        .foot-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .foot-col h4 {
+            color: var(--gold-light);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .foot-col a,
+        .foot-col span {
+            font-size: 14px;
+            color: #C9B79C;
+            cursor: pointer;
+            transition: color .2s;
+        }
+        .foot-col a:hover {
+            color: #fff;
+        }
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(231, 176, 74, .3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .foot-bottom span {
+            font-size: 13px;
+            color: #9C8B76;
+        }
+
+        @media (max-width: 900px) {
+            .wrap {
+                padding: 0 24px;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 44px;
+            }
+            .hero-visual {
+                flex: none;
+            }
+            .gong {
+                width: 300px;
+                height: 300px;
+            }
+            .gong-surface {
+                width: 230px;
+                height: 230px;
+            }
+            .gong-boss {
+                width: 78px;
+                height: 78px;
+            }
+            .sec-title {
+                font-size: 30px;
+            }
+            .gong-sec h2 {
+                font-size: 34px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .gong-stage,
+            .gong-big {
+                width: 320px;
+                height: 320px;
+            }
+            .gong-surface-b {
+                width: 240px;
+                height: 240px;
+            }
+            .gong-boss-b {
+                width: 80px;
+                height: 80px;
+            }
+            .ripple {
+                width: 320px;
+                height: 320px;
+            }
+            .gallery figure {
+                flex: 1 1 280px;
+                min-width: 260px;
+            }
+            .gallery img {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery figure {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+            .gallery img {
+                height: 220px;
+            }
+            .gallery figcaption {
+                padding: 14px 12px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="wrap nav">
+            <div class="brand">
+                <div class="brand-mark">锣</div>
+                <div class="brand-name">萍乡春锣</div>
+                <div class="brand-tag">非遗</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#origin">起源</a>
+                <a href="#features">艺术特色</a>
+                <a href="#rhythm">表演节奏</a>
+                <a href="#inheritors">传承人</a>
+                <a href="#gong">互动锣面</a>
+            </nav>
+            <button class="cta" onclick="document.getElementById('gong').scrollIntoView()">
+                <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M0 0L14 8L0 16V0Z" fill="#7E1410"/></svg>
+                听一段春锣
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <span class="eyebrow">国家级非物质文化遗产 · 2008</span>
+                <h1>敲起春锣
+                把春天唱给你听</h1>
+                <p class="hero-sub">三百余年赣西说唱，一人一锣一鼓。敲的是农时节气，唱的是人间欢喜——这是萍乡人世代相传的乡音。</p>
+                <div class="hero-ctas">
+                    <button class="btn-primary" onclick="document.getElementById('gong').scrollIntoView()">
+                        <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M0 0L14 8L0 16V0Z" fill="#7E1410"/></svg>
+                        听一段春锣
+                    </button>
+                    <a class="btn-ghost" href="#origin">了解非遗故事</a>
+                </div>
+                <div class="hero-stat">300+ 年历史　·　2008 入选国家级非遗　·　赣西说唱艺术</div>
+            </div>
+            <div class="hero-visual">
+                <div class="gong">
+                    <div class="gong-surface"><div class="gong-boss"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origin -->
+    <section class="sec" id="origin">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-eye">壹 · 起源与历史</div>
+                <h2 class="sec-title">从报春的锣声里，长出一段乡音</h2>
+                <p class="sec-sub">明末清初，赣西的报春人背起锣鼓挨户报时；三百多年里，锣声从田间地头，唱进了国家级非遗的名录。</p>
+            </div>
+            <div class="origin-body">
+                <div class="origin-text">
+                    <p>萍乡春锣，流传于江西萍乡及周边地区的民间说唱艺术，源于明末清初的"报春"习俗。旧时每逢寒冬过去，报春人敲锣打鼓、挨家串户，提醒农人及时备耕。</p>
+                    <p>为图吉利、也让话更生动，报春人渐渐把吉语编成节奏明快、半吟半唱的调子。锣声里既有农事节气，也有贺岁报喜、扬善贬恶，最终演变为独具特色的曲艺形式。</p>
+                    <div class="points">
+                        <div>—　一人演唱，身系小鼓、手执铜锣</div>
+                        <div>—　萍乡方言演唱，七字句为主、两句一韵</div>
+                        <div>—　见人赞人、见物赞物、见事贺事</div>
+                    </div>
+                </div>
+                <div class="origin-card">
+                    <h3>三百年大事记</h3>
+                    <div class="tl">明末清初 — 报春人敲锣报时、挨户传唱</div>
+                    <div class="tl">1950s — 被搬上文艺舞台，唱腔艺术化</div>
+                    <div class="tl">2008 — 入选第二批国家级非遗名录</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sec alt" id="features">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-eye">贰 · 艺术特色</div>
+                <h2 class="sec-title">锣、鼓、唱，三样家什唱尽人间</h2>
+                <p class="sec-sub">春锣的讲究，全在手上这几件器物与一口乡音里。</p>
+            </div>
+            <div class="feature-grid">
+                <div class="card">
+                    <div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#D7282F" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#D7282F"/></svg></div>
+                    <h3>铜锣：一记清亮，定住节拍</h3>
+                    <p>腰间小铜锣直径约十五至二十公分，左手鼓签、右手锣槌，过门与间奏全靠它点睛。</p>
+                </div>
+                <div class="card">
+                    <div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="10" stroke="#D7282F" stroke-width="3"/><path d="M16 6V26" stroke="#D7282F" stroke-width="3"/></svg></div>
+                    <h3>小鼓：咚咚锵锵，鼓点催人</h3>
+                    <p>身系小鼓于腹前，与铜锣一唱一和，明快节奏把喜庆直接敲进人心。</p>
+                </div>
+                <div class="card">
+                    <div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 12h4l8-6v20l-8-6H6z" fill="#D7282F"/><path d="M22 12c2 2 2 6 0 8" stroke="#D7282F" stroke-width="3" stroke-linecap="round"/><path d="M25 9c4 3 4 11 0 14" stroke="#D7282F" stroke-width="3" stroke-linecap="round"/></svg></div>
+                    <h3>唱腔：萍乡方言，诙谐生动</h3>
+                    <p>以萍乡方言演唱，曲调明快、语言诙谐，见人赞人、见物赞物，字正腔圆。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rhythm -->
+    <section class="sec" id="rhythm">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-eye">叁 · 表演节奏</div>
+                <h2 class="sec-title">咚咚咚呛，是刻进骨子里的节拍</h2>
+                <p class="sec-sub">一句锣鼓过门，就把过年的欢喜敲得人心里发痒。</p>
+            </div>
+            <div class="rhythm-body">
+                <div class="beat-row">
+                    <div class="beat">咚</div>
+                    <div class="beat">咚</div>
+                    <div class="beat">咚</div>
+                    <div class="beat accent">呛</div>
+                </div>
+                <div class="rhythm-cap">典型过门：<br>咚咚咚呛 ｜ 咚咚咚呛 ｜ 咚呛咚呛 ｜ 咚咚咚呛</div>
+            </div>
+            <div class="rhythm-text" style="margin-top:48px;">
+                <p>演唱之前或间歇之中，艺人敲出明快的锣鼓节奏，作为曲首过门与段落间奏——这也是春锣最易上口、最让人难忘的记忆点。</p>
+                <div class="rhythm-quote">"打起鼓喂，敲起锣，报春的人爱唱春歌……"</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inheritors -->
+    <section class="sec inheritors" id="inheritors">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-eye">肆 · 传承与保护</div>
+                <h2 class="sec-title">一人守一艺，锣声传新声</h2>
+                <p class="sec-sub">从乡野的文艺活动，到进校园、进课堂的非遗必修课。</p>
+            </div>
+            <div class="in-body">
+                <!-- 纯文字介绍，无卡片、无图片、无边框 -->
+                <div class="in-text">
+                    <p><strong>国家级代表性传承人雍开全</strong>，被乡亲唤作“春锣大王”。他在唱腔里融入采茶戏的“反情调”“川调”，加入二胡、琵琶伴奏，把一人“念”的春锣，唱成多人“唱”的丰富表演，自成一派“雍氏春锣”。</p>
+                    <p>如今春锣走进校园与课堂，湘东区办起培训班、排演新曲目，越来越多的少年拿起锣鼓——从田间地头的报春调，到校园里的传承课，古老曲艺正敲出年轻的声音。</p>
+                    <div class="stats">
+                        <div><div class="n">300+</div><div class="l">年历史</div></div>
+                        <div><div class="n">100+</div><div class="l">经典曲目</div></div>
+                        <div><div class="n">2008</div><div class="l">入选国家级非遗</div></div>
+                    </div>
+                </div>
+            </div>
+            <!-- 画廊（展示演出、进校园、制作等场景，与传承人照片无关） -->
+            <div class="gallery">
+                <figure>
+                    <img src="../04-图片资源/chunluo/1.jpg" alt="演出现场 · 锣鼓喧天贺新春" />
+                    <figcaption>演出现场 · 锣鼓喧天贺新春</figcaption>
+                </figure>
+                <figure>
+                    <img src="../04-图片资源/chunluo/2.jpg" alt="非遗进校园 · 少年学敲春锣" />
+                    <figcaption>非遗进校园 · 少年学敲春锣</figcaption>
+                </figure>
+                <figure>
+                    <img src="../04-图片资源/chunluo/3.jpg" alt="锣鼓制作 · 一锤一火的手艺" />
+                    <figcaption>锣鼓制作 · 一锤一火的手艺</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Gong -->
+    <section class="gong-sec" id="gong">
+        <div class="sec-head" style="text-align:center;margin-bottom:0;">
+            <div class="sec-eye">伍 · 亲自敲一敲</div>
+            <h2>点击锣面，听一声春锣</h2>
+            <p class="lead">把指针点向锣心，让三百年的乡音在你指尖响起。</p>
+        </div>
+        <div class="gong-stage">
+            <div class="ripple" id="ripple"></div>
+            <div class="gong-big" id="gongBig" role="button" aria-label="点击敲响春锣" tabindex="0">
+                <div class="gong-surface-b"><div class="gong-boss-b"></div></div>
+            </div>
+        </div>
+        <div class="hint">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#7E1410" stroke-width="2"/><path d="M10 3v3M10 14v3M3 10h3M14 10h3" stroke="#7E1410" stroke-width="2" stroke-linecap="round"/></svg>
+            点击锣面 · 听春锣
+        </div>
+        <div class="note">网页交互原型中可真实发声，并伴随锣面震动涟漪反馈。</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <div class="row"><div class="logo">锣</div><div class="nm">萍乡春锣</div></div>
+                    <p>敲起春锣，把春天唱给你听。一人一锣一鼓，唱的是人间欢喜。</p>
+                </div>
+                <div class="foot-nav">
+                    <div class="foot-col">
+                        <h4>关于</h4>
+                        <a href="#origin">起源与历史</a>
+                        <a href="#features">艺术特色</a>
+                        <a href="#inheritors">传承人</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>参与</h4>
+                        <a href="#gong">听一段春锣</a>
+                        <a href="#gong">敲响互动锣面</a>
+                        <a href="#inheritors">非遗进校园</a>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>2026 萍乡春锣 · 国家级非物质文化遗产（文化展示页）</span>
+                <span>赣西说唱艺术 ｜ 江西 · 萍乡</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            var gong = document.getElementById('gongBig');
+            var ripple = document.getElementById('ripple');
+            var audioCtx = null;
+
+            function ensureCtx() {
+                if (!audioCtx) {
+                    var AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+
+            function playGong() {
+                var ctx = ensureCtx();
+                var now = ctx.currentTime;
+                var master = ctx.createGain();
+                master.gain.setValueAtTime(0.0001, now);
+                master.gain.exponentialRampToValueAtTime(0.9, now + 0.012);
+                master.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+                master.connect(ctx.destination);
+
+                var lp = ctx.createBiquadFilter();
+                lp.type = 'lowpass';
+                lp.frequency.setValueAtTime(5200, now);
+                lp.frequency.exponentialRampToValueAtTime(900, now + 2.0);
+                lp.connect(master);
+
+                var partials = [174, 262, 398, 540, 763, 1085];
+                partials.forEach(function(f, i) {
+                    var osc = ctx.createOscillator();
+                    osc.type = (i % 2 === 0) ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f * (1 + (Math.random() - 0.5) * 0.01), now);
+                    var g = ctx.createGain();
+                    var amp = 0.55 / (i + 1);
+                    g.gain.setValueAtTime(amp, now);
+                    g.gain.exponentialRampToValueAtTime(0.0006, now + 2.2 - i * 0.18);
+                    osc.connect(g);
+                    g.connect(lp);
+                    osc.start(now);
+                    osc.stop(now + 2.4);
+                });
+
+                var dur = 0.25;
+                var buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+                var data = buf.getChannelData(0);
+                for (var n = 0; n < data.length; n++) {
+                    data[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / data.length, 2);
+                }
+                var noise = ctx.createBufferSource();
+                noise.buffer = buf;
+                var ng = ctx.createGain();
+                ng.gain.setValueAtTime(0.35, now);
+                ng.gain.exponentialRampToValueAtTime(0.0005, now + 0.25);
+                var bp = ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = 1800;
+                bp.Q.value = 0.7;
+                noise.connect(bp);
+                bp.connect(ng);
+                ng.connect(master);
+                noise.start(now);
+                noise.stop(now + dur);
+            }
+
+            function strike() {
+                playGong();
+                gong.classList.remove('hit');
+                void gong.offsetWidth;
+                gong.classList.add('hit');
+                ripple.classList.remove('go');
+                void ripple.offsetWidth;
+                ripple.classList.add('go');
+            }
+
+            gong.addEventListener('click', strike);
+            gong.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    strike();
+                }
+            });
+        })();
+    </script>
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

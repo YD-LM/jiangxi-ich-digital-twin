@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赣剧 - 江西文脉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", serif;
+        }
+        body {
+            padding-top: 56px;
+            background: #0c0a0a;
+            color: #e8e0d8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            cursor: default;
+        }
+
+        /* ===== 粒子背景 ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background: transparent;
+        }
+
+        /* ===== 背景装饰元素 ===== */
+        .bg-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.04;
+            font-size: 120px;
+            color: #e8c88a;
+            user-select: none;
+            animation: floatDeco 25s ease-in-out infinite alternate;
+        }
+        .bg-deco:nth-child(1) { top: 8%; left: 2%; animation-delay: 0s; font-size: 90px; }
+        .bg-deco:nth-child(2) { bottom: 15%; right: 1%; animation-delay: 6s; font-size: 130px; }
+        .bg-deco:nth-child(3) { top: 45%; right: 3%; animation-delay: 12s; font-size: 70px; }
+        .bg-deco:nth-child(4) { bottom: 35%; left: 1%; animation-delay: 18s; font-size: 100px; }
+        .bg-deco:nth-child(5) { top: 25%; left: 50%; animation-delay: 3s; font-size: 60px; opacity: 0.02; }
+
+        @keyframes floatDeco {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(25px, -35px) rotate(6deg) scale(1.06); }
+            66% { transform: translate(-20px, 25px) rotate(-4deg) scale(0.94); }
+            100% { transform: translate(15px, -15px) rotate(3deg) scale(1.03); }
+        }
+
+        /* ===== 滚动容器 ===== */
+        .scroll-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ===== 每一屏 ===== */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px 40px;
+            opacity: 0;
+            transform: translateY(60px) scale(0.96);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+                        transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            border-bottom: 1px solid rgba(232, 200, 138, 0.05);
+        }
+        .slide.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .slide::before {
+            content: "🎭";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 280px;
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: -1;
+            animation: faceGlow 20s ease-in-out infinite alternate;
+        }
+        .slide:nth-child(2)::before { content: "🎵"; font-size: 240px; }
+        .slide:nth-child(3)::before { content: "🎶"; font-size: 260px; }
+        .slide:nth-child(4)::before { content: "🎭"; font-size: 300px; }
+        .slide:nth-child(5)::before { content: "📜"; font-size: 250px; }
+        .slide:nth-child(6)::before { content: "🏮"; font-size: 280px; }
+
+        @keyframes faceGlow {
+            0% { opacity: 0.015; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            50% { opacity: 0.04; transform: translate(-50%, -50%) scale(1.12) rotate(6deg); }
+            100% { opacity: 0.02; transform: translate(-50%, -50%) scale(0.92) rotate(-4deg); }
+        }
+
+        /* ===== 标题区 ===== */
+        .slide-title {
+            text-align: center;
+            margin-bottom: 32px;
+            width: 100%;
+        }
+        .slide-title .number {
+            font-size: 14px;
+            letter-spacing: 8px;
+            color: #e8c88a;
+            opacity: 0.5;
+            font-weight: 300;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .slide-title h2 {
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #f0e0c0 0%, #e8c88a 50%, #c8a06a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .slide-title .sub {
+            font-size: 16px;
+            color: #a09080;
+            letter-spacing: 4px;
+            margin-top: 6px;
+            font-weight: 300;
+        }
+        .slide-title .line {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e8c88a, transparent);
+            margin: 14px auto 0;
+        }
+
+        /* ===== 内容卡片 ===== */
+        .content-card {
+            background: rgba(30, 26, 22, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(232, 200, 138, 0.1);
+            border-radius: 20px;
+            padding: 40px 44px;
+            width: 100%;
+            max-width: 780px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+        }
+        .content-card p {
+            font-size: 17px;
+            line-height: 2.1;
+            color: #d8d0c8;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            text-indent: 2em;
+        }
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+        .content-card .highlight {
+            color: #e8c88a;
+            font-weight: 600;
+        }
+        .content-card .quote {
+            font-size: 20px;
+            font-style: italic;
+            color: #e8c88a;
+            text-align: center;
+            padding: 16px 0 8px;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(232,200,138,0.12);
+            margin-top: 12px;
+            text-indent: 0;
+        }
+
+        /* ===== 网格卡片 ===== */
+        .grid-2 {
+            display: grid;
+            gap: 20px;
+            width: 100%;
+            max-width: 780px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-card {
+            background: rgba(30, 26, 22, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(232, 200, 138, 0.07);
+            border-radius: 16px;
+            padding: 28px 22px;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        .grid-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(232, 200, 138, 0.2);
+            background: rgba(40, 34, 28, 0.7);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        .grid-card .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .grid-card h3 {
+            color: #e8c88a;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .grid-card p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #b8b0a8;
+            text-align: left;
+            text-indent: 2em;
+        }
+        .grid-card p .highlight {
+            color: #e8c88a;
+        }
+
+        /* ===== 大引语 ===== */
+        .hero-quote {
+            font-size: 30px;
+            font-weight: 300;
+            line-height: 1.7;
+            text-align: center;
+            color: #f0e8e0;
+            letter-spacing: 4px;
+            padding: 20px 0;
+            position: relative;
+        }
+        .hero-quote .gold {
+            color: #e8c88a;
+            font-weight: 400;
+        }
+        .hero-quote::before,
+        .hero-quote::after {
+            content: "✦";
+            color: #e8c88a;
+            opacity: 0.25;
+            font-size: 22px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* ===== 图片容器 ===== */
+        .image-wrap {
+            width: 100%;
+            max-width: 780px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 16px 0 8px;
+            border: 1px solid rgba(232,200,138,0.08);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            background: #1a1612;
+        }
+        .image-wrap img {
+            width: 100%;
+            display: block;
+            object-fit: contain;
+            max-height: 420px;
+            background: #1a1612;
+        }
+        .image-caption {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            letter-spacing: 1px;
+            padding: 12px 0 4px;
+            opacity: 0.6;
+        }
+
+        /* ===== 3D百叶手风琴 - 放大版 ===== */
+        .accordion-section {
+            width: 100%;
+            max-width: 820px;
+            margin: 16px 0 10px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #0a0a12;
+            padding: 16px 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .accordion-3d {
+            display: flex;
+            height: 340px;
+            width: 100%;
+            transform-style: preserve-3d;
+            transform: rotateY(-4deg);
+            gap: 8px;
+        }
+        .panel {
+            flex: 0.4;
+            height: 100%;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(60, 120, 255, 0.12);
+        }
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+            filter: url(#wave-distort);
+            transform: translateZ(10px);
+            transition: transform 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .panel:hover {
+            flex: 5;
+            transform: translateZ(40px) rotateY(2deg);
+        }
+        .panel:hover::before {
+            transform: translateZ(35px);
+        }
+        .panel .panel-inner-img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .panel:hover .panel-inner-img {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+        .panel .panel-content {
+            position: absolute;
+            bottom: 24px;
+            left: 20px;
+            color: #fff;
+            z-index: 2;
+            transform: translateZ(50px);
+            opacity: 0;
+            transition: opacity 0.4s 0.2s;
+            text-shadow: 0 2px 16px rgba(0,0,0,0.7);
+        }
+        .panel:hover .panel-content {
+            opacity: 1;
+        }
+        .panel .panel-content h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .panel .panel-content p {
+            font-size: 13px;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+
+        /* 各面板背景图 */
+        .panel-1 .panel-inner-img { background: url('../04-图片资源/ganju/gj2.jpg') center/cover no-repeat; }
+        .panel-2 .panel-inner-img { background: url('../04-图片资源/ganju/gj6.jpg') center/cover no-repeat; }
+        .panel-3 .panel-inner-img { background: url('../04-图片资源/ganju/gj3.jpg') center/cover no-repeat; }
+        .panel-4 .panel-inner-img { background: url('../04-图片资源/ganju/gj5.jpg') center/cover no-repeat; }
+        .panel-5 .panel-inner-img { background: url('../04-图片资源/ganju/gj01.jpg') center/cover no-repeat; }
+
+        /* 面板渐变遮罩，让文字更清晰 */
+        .panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        svg {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        /* ===== 视频容器 ===== */
+        .video-container {
+            width: 100%;
+            max-width: 780px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 16px 0 8px;
+            border: 1px solid rgba(232,200,138,0.08);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            background: #1a1612;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* ===== 进度指示器 ===== */
+        .progress-bar {
+            position: fixed;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(232,200,138,0.15);
+            border: 1px solid rgba(232,200,138,0.1);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .progress-dot::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            transition: all 0.5s ease;
+        }
+        .progress-dot.active {
+            background: #e8c88a;
+            box-shadow: 0 0 24px rgba(232,200,138,0.25);
+            transform: scale(1.15);
+            border-color: #e8c88a;
+        }
+        .progress-dot.active::after {
+            border-color: rgba(232,200,138,0.2);
+            transform: translate(-50%, -50%) scale(1.4);
+        }
+        .progress-dot:hover {
+            background: rgba(232,200,138,0.4);
+            transform: scale(1.1);
+        }
+        .progress-line {
+            width: 1px;
+            height: 30px;
+            background: rgba(232,200,138,0.06);
+        }
+
+        .footer-text {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: #666;
+            font-size: 13px;
+            letter-spacing: 3px;
+            border-top: 1px solid rgba(232,200,138,0.05);
+            margin-top: 20px;
+        }
+        .footer-text span {
+            color: #e8c88a;
+            opacity: 0.4;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .slide-title h2 { font-size: 30px; letter-spacing: 4px; }
+            .content-card { padding: 28px 22px; }
+            .content-card p { font-size: 15px; text-indent: 2em; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero-quote { font-size: 20px; }
+            .progress-bar { right: 12px; gap: 8px; }
+            .progress-dot { width: 8px; height: 8px; }
+            .image-wrap img { max-height: 260px; }
+            .bg-deco { display: none; }
+            .slide::before { font-size: 120px !important; }
+            .accordion-3d { height: 240px; transform: rotateY(0deg); gap: 6px; }
+            .panel .panel-content h3 { font-size: 15px; }
+            .panel .panel-content p { font-size: 11px; }
+            .panel .panel-content { bottom: 16px; left: 14px; }
+            .panel:hover { flex: 4; }
+        }
+        @media (max-width: 480px) {
+            .slide-title h2 { font-size: 24px; letter-spacing: 3px; }
+            .content-card { padding: 20px 16px; }
+            .content-card p { font-size: 14px; }
+            .hero-quote { font-size: 17px; }
+            .scroll-container { padding: 0 12px 40px; }
+            .slide::before { font-size: 80px !important; }
+            .accordion-3d { height: 180px; gap: 4px; }
+            .panel .panel-content { display: none; }
+            .panel:hover .panel-content { display: block; }
+            .panel .panel-content h3 { font-size: 12px; }
+            .panel .panel-content p { font-size: 9px; }
+            .panel .panel-content { bottom: 10px; left: 10px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../shared.css">
+
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+
+<!-- ===== 背景装饰 ===== -->
+<div class="bg-deco">🎭</div>
+<div class="bg-deco">🎵</div>
+<div class="bg-deco">🎶</div>
+<div class="bg-deco">🏮</div>
+<div class="bg-deco">📜</div>
+
+<!-- ===== 波纹扭曲滤镜 ===== -->
+<svg>
+    <defs>
+        <filter id="wave-distort">
+            <feTurbulence type="sine" baseFrequency="0.01 0.08" numOctaves="2" result="turbulence"/>
+            <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- ===== 进度指示器 ===== -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ===== 滚动容器 ===== -->
+<div class="scroll-container" id="scrollContainer">
+
+    <!-- ===== SLIDE 0 : 封面 ===== -->
+    <section class="slide visible" data-index="0">
+        <div class="slide-title">
+            <span class="number">✦ 江 西 戏 曲 ✦</span>
+            <h2>赣 剧</h2>
+            <div class="line"></div>
+            <p class="sub">国家级非物质文化遗产 · 弋阳高腔六百年</p>
+        </div>
+        <div class="image-wrap">
+            <img src="../04-图片资源/ganju/gj1.jpg" alt="赣剧封面">
+        </div>
+        <div class="hero-quote" style="font-size:24px; padding:10px 0;">
+            <span class="gold">「</span> 一唱众和，锣鼓帮腔 <span class="gold">」</span><br>
+            赣鄱大地最炽热的声腔记忆
+        </div>
+        <div style="margin-top:16px; opacity:0.3; font-size:13px; letter-spacing:5px; color:#888;">
+            ↓ 向下滚动 · 探寻赣剧之美
+        </div>
+    </section>
+
+    <!-- ===== SLIDE 1 : 剧种起源 ===== -->
+    <section class="slide" data-index="1">
+        <div class="slide-title">
+            <span class="number">01</span>
+            <h2>剧种起源</h2>
+            <div class="line"></div>
+            <p class="sub">弋阳腔 · 明代四大声腔之一</p>
+        </div>
+        <div class="content-card">
+            <p>要说中国哪个省最有"戏"，江西是其中之一。这里是赣剧的发源地，是写下《临川四梦》的戏曲大家<span class="highlight">汤显祖</span>的故乡，还藏着一座天然的"古戏台博物馆"。赣剧是江西省代表性戏曲剧种，其源头可追溯至明代<span class="highlight">弋阳腔</span>，距今已有六百余年历史。据《南词叙录》记载，弋阳腔"出于江西，四方传之"，与昆山腔、余姚腔、海盐腔并称明代"四大声腔"。弋阳腔以<span class="highlight">"一唱众和、锣鼓帮腔"</span>为特色，不托管弦、仅以锣鼓伴奏，唱腔高亢激越、质朴豪放，在赣东北及闽北、皖南地区广泛流传。</p>
+            <p>江西乐平，这座常住人口仅70多万的县级市，290多个行政村，留存明清以来古戏台、仿古戏台超<span class="highlight">500座</span>。古戏台营造技艺，2014年列入国家级非物质文化遗产。南方多雨，当地人独创<span class="highlight">晴雨双面戏台</span>：晴台朝外临广场，可容纳千人露天观戏；雨台向内连通祠堂，雨天依旧能正常演出。当地流传俗语：<span class="highlight">"三天不看戏，肚子就胀气。十天不看戏，做事没力气。"</span></p>
+            <p>清代康熙以后，弋阳腔与青阳腔、徽调、乱弹等声腔相互融合，逐渐形成今日赣剧的多元声腔体系。赣剧主要分为<span class="highlight">饶河班</span>（流行于鄱阳、乐平、景德镇一带，以高腔见长）与<span class="highlight">广信班</span>（流行于上饶、玉山、铅山一带，兼重弹腔与昆腔）两大流派，二者在表演风格、音乐唱腔上各具特色，共同构成赣剧丰富多彩的艺术面貌。</p>
+            <div class="quote">"弋阳腔者，出于江西，四方传之。" —— 明·徐渭《南词叙录》</div>
+        </div>
+        <!-- 3D百叶手风琴 — 放大版 -->
+        <div class="accordion-section">
+            <div class="accordion-3d">
+                <div class="panel panel-1">
+                    <div class="panel-inner-img"></div>
+                    <div class="panel-content">
+                        <h3>古戏台遗韵</h3>
+                        <p>赣剧发源地 · 乐平古戏台</p>
+                    </div>
+                </div>
+                <div class="panel panel-2">
+                    <div class="panel-inner-img"></div>
+                    <div class="panel-content">
+                        <h3>弋阳腔传承</h3>
+                        <p>明代四大声腔之一</p>
+                    </div>
+                </div>
+                <div class="panel panel-3">
+                    <div class="panel-inner-img"></div>
+                    <div class="panel-content">
+                        <h3>赣剧脸谱</h3>
+                        <p>色彩浓烈 · 线条粗犷</p>
+                    </div>
+                </div>
+                <div class="panel panel-4">
+                    <div class="panel-inner-img"></div>
+                    <div class="panel-content">
+                        <h3>戏台光影</h3>
+                        <p>六百年戏曲传承</p>
+                    </div>
+                </div>
+                <div class="panel panel-5">
+                    <div class="panel-inner-img"></div>
+                    <div class="panel-content">
+                        <h3>赣剧之根</h3>
+                        <p>扎根赣鄱乡土</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="image-caption">📸 滑动浏览 · 赣剧起源与传承映像</div>
+    </section>
+
+    <!-- ===== SLIDE 2 : 声腔艺术 ===== -->
+    <section class="slide" data-index="2">
+        <div class="slide-title">
+            <span class="number">02</span>
+            <h2>声腔艺术</h2>
+            <div class="line"></div>
+            <p class="sub">高腔 · 弹腔 · 昆腔 · 三腔并美</p>
+        </div>
+        <div class="content-card">
+            <p><span class="highlight">高腔</span>是赣剧最具代表性的声腔，源于明代弋阳腔。演唱时不用管弦，仅以锣鼓击节，一人唱而众人和，唱腔高亢激越、质朴豪放，曲牌丰富，有【驻云飞】【红衲袄】【江儿水】等三百余支。代表性剧目有《还魂记》《珍珠记》《窦娥冤》等。高腔的"帮腔"形式俗称"打和声"，台上演员唱、幕后众人和，形成"前唱后和、此起彼伏"的音响效果，既是音乐伴奏，又是戏剧氛围的烘托，堪称<span class="highlight">"中国戏曲的立体声"</span>。</p>
+            <p><span class="highlight">弹腔</span>又称"乱弹"，约在清代乾隆年间从徽调、汉调中吸收而来，以皮黄腔为主，兼有吹腔、拨子等，演唱时以胡琴为主奏乐器，音色圆润婉转，板式丰富。代表性剧目有《龙凤阁》《二度梅》《薛刚反唐》等。</p>
+            <p><span class="highlight">昆腔</span>受苏昆影响但保留地方特色，唱词文雅、曲调细腻，常与高腔、弹腔穿插使用，形成"昆高弹"联缀的独特风格。代表性剧目有《牡丹亭·游园惊梦》《长生殿·小宴》等折子戏。</p>
+        </div>
+    </section>
+
+    <!-- ===== SLIDE 3 : 艺术特色 ===== -->
+    <section class="slide" data-index="3">
+        <div class="slide-title">
+            <span class="number">03</span>
+            <h2>艺术特色</h2>
+            <div class="line"></div>
+            <p class="sub">唱念做打 · 生旦净丑</p>
+        </div>
+        <div class="grid-2">
+            <div class="grid-card">
+                <span class="icon">🎭</span>
+                <h3>表演艺术</h3>
+                <p><span class="highlight">唱功</span>：赣剧唱腔以"真声唱高腔、假声唱弹腔"为特点，高腔高亢激越、弹腔委婉细腻，演员需具备极强的嗓音控制力。老一辈艺术家有"三年搭台、五年练嗓"之说。一曲唱腔，一袭华服，方寸舞台间，戏曲演员用一颦一笑叹尽世间百态，移步拂袖间演绎多彩人生。</p>
+                <p><span class="highlight">做功</span>：讲究"手、眼、身、法、步"五法并重，生旦多穿高靴、水袖翻飞，净丑脸谱色彩鲜明、动作夸张有力。赣剧水袖功尤为一绝，有"水袖三尺半，翻飞似云岚"的美誉。</p>
+                <p><span class="highlight">打功</span>：赣剧武戏保留了古老的"翻、扑、滚、打"技巧，尤以"耍牙""变脸""喷火"等特技独树一帜。《三岔口》《水漫金山》等武戏火爆热烈，深受观众喜爱。</p>
+            </div>
+            <div class="grid-card">
+                <span class="icon">🎨</span>
+                <h3>舞台美术</h3>
+                <p><span class="highlight">脸谱</span>：赣剧脸谱以色彩浓烈、线条粗犷著称，红脸忠勇（如关羽）、黑脸刚正（如包拯）、白脸奸诈（如曹操），不同角色皆有固定谱式。赣剧脸谱在吸收徽剧、京剧基础上，形成了"大额子""蝴蝶脸"等独特谱式。</p>
+                <p><span class="highlight">服饰</span>：赣剧服饰以明代衣冠为基础，吸收徽剧、京剧元素，蟒袍、靠衣、褶子等做工考究，刺绣精美。不同行当服饰规制严格，有"宁穿破、不穿错"的行规。</p>
+                <p><span class="highlight">舞台</span>：传统赣剧采用"一桌二椅"的简约布景，依靠演员的表演来展现时空转换，近年演出逐渐融入现代舞美技术，但始终坚持"以表演为中心"的戏曲本质。</p>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 780px; margin-top: 16px;">
+            <div class="image-wrap" style="margin:0;">
+                <img src="../04-图片资源/ganju/gj4.jpg" alt="赣剧舞台">
+            </div>
+            <div class="image-wrap" style="margin:0;">
+                <img src="../04-图片资源/ganju/gj7.jpg" alt="赣剧表演">
+            </div>
+        </div>
+        <div class="image-caption">📸 赣剧舞台掠影 · 水袖翩跹间演绎千古风流</div>
+    </section>
+
+    <!-- ===== SLIDE 4 : 传承保护 ===== -->
+    <section class="slide" data-index="4">
+        <div class="slide-title">
+            <span class="number">04</span>
+            <h2>传承保护</h2>
+            <div class="line"></div>
+            <p class="sub">薪火相传 · 古韵新声</p>
+        </div>
+        <div class="grid-2">
+            <div class="grid-card">
+                <span class="icon">👨‍🎤</span>
+                <h3>传承人物</h3>
+                <p><span class="highlight">涂玲慧</span>：国家级非物质文化遗产代表性传承人，工旦行。1978年进入江西省赣剧团，师从赣剧名家潘凤霞，擅演《还魂记·游园惊梦》《珍珠记》等剧目，唱腔细腻婉转，表演清新典雅，被誉为"赣剧第一旦"。</p>
+                <p><span class="highlight">陈俐</span>：国家级非物质文化遗产代表性传承人，工青衣、花旦。1985年考入江西省文艺学校赣剧班，师从赣剧名家杨桂仙，主演《窦娥冤》《荆钗记》等剧目，嗓音甜润、表演传神，被誉为"赣剧金嗓子"。</p>
+                <p><span class="highlight">李维德、熊中彬</span>：省级非物质文化遗产代表性传承人，长期致力于赣剧教学与传承工作，培养了数十名青年演员。青年赣剧演员们坚持下乡巡演，也要让赣剧被更多年轻人看见。</p>
+            </div>
+            <div class="grid-card">
+                <span class="icon">📋</span>
+                <h3>保护历程</h3>
+                <p><strong>1953年</strong>：江西省赣剧团成立，系统整理传统剧目，抢救濒危剧目《珍珠记》《还魂记》等。</p>
+                <p><strong>1980年代</strong>：编纂《赣剧音乐》《赣剧脸谱》《赣剧剧目汇编》等专著，记录老艺人口述史料。</p>
+                <p><strong>2006年</strong>：赣剧列入第一批国家级非物质文化遗产名录（编号Ⅳ-12）。</p>
+                <p><strong>2010年</strong>：江西艺术职业学院开设赣剧专业，培养青年演员，已培养赣剧人才200余名。</p>
+                <p><strong>2018年</strong>：江西省启动"赣剧振兴工程"，复排经典剧目12部，推动赣剧进校园、进社区。</p>
+                <p><strong>2023年</strong>：青春版《牡丹亭》全国巡演30余场，观众反响热烈，年轻观众占比达65%。</p>
+                <p><strong>2025年</strong>：赣剧数字博物馆上线，实现非遗数字化保护与传播，馆藏影像资料超2000小时。</p>
+                <p style="margin-top:8px;"><span class="highlight">古戏台营造技艺</span>与赣剧两项国家级非遗在此交融，每到节庆登台演出，既是代代相传的文化坚守，也是独属于赣鄱大地的文化浪漫。</p>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 780px; margin-top: 16px;">
+            <div class="image-wrap" style="margin:0;">
+                <img src="../04-图片资源/ganju/gj9.jpg" alt="赣剧传承">
+            </div>
+            <div class="image-wrap" style="margin:0;">
+                <img src="../04-图片资源/ganju/gj10.jpg" alt="赣剧传承">
+            </div>
+        </div>
+        <div class="image-caption">📸 赣剧青年演员传承排练 · 古老戏曲在新时代焕发光彩</div>
+    </section>
+
+    <!-- ===== SLIDE 5 : 经典剧目 ===== -->
+    <section class="slide" data-index="5">
+        <div class="slide-title">
+            <span class="number">05</span>
+            <h2>经典剧目</h2>
+            <div class="line"></div>
+            <p class="sub">六百载悲欢离合 · 演绎赣鄱儿女情</p>
+        </div>
+        <div class="content-card">
+            <p><span class="highlight">🌸 《还魂记》</span> —— 改编自汤显祖《牡丹亭》，是赣剧高腔的代表作。讲述杜丽娘与柳梦梅生死离合的爱情故事。赣剧《还魂记》以高腔演唱，唱腔优美动人，"游园惊梦""寻梦""冥誓"等折子戏为经典名段。1957年由潘凤霞首演，至今已演出逾千场，是赣剧艺术皇冠上的明珠。2016年汤显祖逝世400周年之际，赣剧《还魂记》赴英国莎士比亚故乡交流演出，获得国际赞誉。</p>
+            <p><span class="highlight">💧 《窦娥冤》</span> —— 赣剧弹腔名剧，改编自关汉卿元杂剧。讲述窦娥遭人陷害、含冤赴死的悲剧故事。赣剧版《窦娥冤》以弹腔演绎，唱腔悲怆动人，尤以"法场""临刑"两折最为震撼，演员以声泪俱下的表演，将窦娥的冤屈与抗争刻画得淋漓尽致。该剧1982年获江西省戏剧会演一等奖。</p>
+            <p><span class="highlight">💍 《珍珠记》</span> —— 赣剧高腔传统名剧，讲述书生高文举与妻子王金真离合悲欢的故事。该剧以"夫妻相认""珍珠塔"等情节闻名，唱腔优美、情节曲折，是赣剧高腔中最为普及的剧目之一，至今仍在赣东北地区广泛传演，有"无珠不成戏"之说。</p>
+            <p><span class="highlight">⚔️ 《龙凤阁》</span> —— 赣剧弹腔大戏，讲述明代宫廷斗争的传奇故事。该剧行当齐全、唱做并重，尤以净角的"二进宫"、旦角的"抱龙袍"等经典片段著称，是赣剧弹腔戏中场面最为宏大的剧目之一，常作为赣剧团的开锣大戏。</p>
+            <div class="quote">"一声高腔起，满座泪沾衣。"</div>
+        </div>
+    </section>
+
+    <!-- ===== SLIDE 6 : 结尾 + 视频 ===== -->
+    <section class="slide" data-index="6">
+        <div class="slide-title">
+            <span class="number">✦</span>
+            <h2>赣韵流芳</h2>
+            <div class="line"></div>
+            <p class="sub">传承六百载 · 江西有瑰宝</p>
+        </div>
+        <!-- 视频 ../04-图片资源/ganju/gj.mp4 -->
+        <div class="video-container">
+            <video id="ganjuVideo" src="../04-图片资源/ganju/gj.mp4" controls playsinline muted></video>
+        </div>
+        <div class="image-caption">🎬 中华 · 正有戏</div>
+        <div class="hero-quote" style="font-size:22px; padding:10px 0;">
+            <span class="gold">「</span> 一声弋阳腔，半部江西史 <span class="gold">」</span>
+        </div>
+        <div style="text-align:center; color:#888; font-size:14px; letter-spacing:2px; padding:0 20px; line-height:2;">
+            赣剧，不仅是舞台上的唱念做打，<br>
+            更是赣鄱大地千年文脉的炽热回响。<br>
+            历经数百年风霜，千年戏韵悠长，<br>
+            今天古戏台上依旧锣鼓铿锵。<br>
+            赣剧扎根赣鄱乡土，讲述着一方土地的古今故事，<br>
+            在守正传承与创新演绎之中，持续焕发蓬勃鲜活的非遗生命力。
+        </div>
+        <div class="footer-text">
+            <span>✦</span> 江西非遗 · 赣剧 · 传承不息 <span>✦</span>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // ============================================================
+    // 1. 粒子特效
+    // ============================================================
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+
+    function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let mouseX = W / 2, mouseY = H / 2, mouseActive = false;
+
+    window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        mouseActive = true;
+    });
+    window.addEventListener("mouseleave", () => mouseActive = false);
+    window.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+        mouseActive = true;
+    }, { passive: false });
+
+    const sparks = [];
+    const MAX_SPARK = 120;
+    const colors = ["#e8c88a", "#d4b07a", "#f0d8a0", "#c8a06a", "#ffdca8"];
+    const symbols = ["🎭", "🎵", "🎶", "🏮", "✦"];
+
+    class Spark {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            const rad = Math.random() * Math.PI * 2;
+            const spd = Math.random() * 2.5 + 0.5;
+            this.vx = Math.cos(rad) * spd;
+            this.vy = Math.sin(rad) * spd;
+            this.size = Math.random() * 0.5 + 0.2;
+            this.life = Math.floor(Math.random() * 70 + 30);
+            this.maxLife = this.life;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            this.isSymbol = Math.random() > 0.75;
+        }
+        update() {
+            this.vy -= 0.012;
+            this.vx *= 0.99;
+            this.vy *= 0.99;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.life -= 1;
+        }
+        draw() {
+            const opacity = this.life / this.maxLife;
+            if (this.isSymbol) {
+                ctx.font = `${this.size * 12 + 4}px serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.globalAlpha = opacity * 0.25;
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.symbol, this.x, this.y);
+                ctx.globalAlpha = 1;
+            } else {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 1.2, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(200, 160, 100, ${opacity * 0.12})`;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * opacity, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = opacity * 0.7;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+        dead() { return this.life <= 0 || this.y < -60; }
+    }
+
+    function emit(x, y) {
+        if (sparks.length < MAX_SPARK) sparks.push(new Spark(x, y));
+    }
+
+    function animateParticles() {
+        if (mouseActive) {
+            for (let i = 0; i < 2; i++) emit(mouseX, mouseY);
+            if (Math.random() > 0.7) emit(mouseX, mouseY);
+        }
+        ctx.fillStyle = "rgba(12, 10, 10, 0.05)";
+        ctx.fillRect(0, 0, W, H);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            sparks[i].update();
+            sparks[i].draw();
+            if (sparks[i].dead()) sparks.splice(i, 1);
+        }
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ============================================================
+    // 2. 滚动触发动画
+    // ============================================================
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot' + (i === 0 ? ' active' : '');
+        dot.dataset.index = i;
+        dot.addEventListener('click', () => {
+            slides[i].scrollIntoView({ behavior: 'smooth' });
+        });
+        progressBar.appendChild(dot);
+        if (i < slides.length - 1) {
+            const line = document.createElement('div');
+            line.className = 'progress-line';
+            progressBar.appendChild(line);
+        }
+    });
+    const dots = progressBar.querySelectorAll('.progress-dot');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                el.classList.add('visible');
+                const idx = parseInt(el.dataset.index);
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === idx);
+                });
+            }
+        });
+    }, {
+        threshold: 0.25,
+        rootMargin: '0px 0px -10% 0px'
+    });
+
+    slides.forEach(slide => observer.observe(slide));
+    slides[0].classList.add('visible');
+
+    // ============================================================
+    // 3. 视频播放控制 — 进入时播放带声音，离开时暂停
+    // ============================================================
+    const video = document.getElementById('ganjuVideo');
+
+    // 用 IntersectionObserver 监听视频所在 slide
+    const videoSlide = document.querySelector('.slide[data-index="6"]');
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // 进入视野 → 播放（带声音）
+                video.muted = false;
+                video.play().catch(() => {});
+            } else {
+                // 离开视野 → 暂停并静音
+                video.pause();
+                video.muted = true;
+            }
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    if (videoSlide) {
+        videoObserver.observe(videoSlide);
+    }
+
+    // 用户点击播放时确保声音开启
+    video.addEventListener('play', () => {
+        video.muted = false;
+    });
+
+    // ============================================================
+    // 4. 键盘导航
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            const current = document.querySelector('.slide.visible');
+            if (!current) return;
+            const next = current.nextElementSibling;
+            if (next && next.classList.contains('slide')) {
+                e.preventDefault();
+                next.scrollIntoView({ behavior: 'smooth' });
+            }
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            const current = document.querySelector('.slide.visible');
+            if (!current) return;
+            const prev = current.previousElementSibling;
+            if (prev && prev.classList.contains('slide')) {
+                e.preventDefault();
+                prev.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+</script>
+
+<div id="site-footer"></div>
+    <script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

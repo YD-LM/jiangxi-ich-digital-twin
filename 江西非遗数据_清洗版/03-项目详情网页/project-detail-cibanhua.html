@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南昌瓷板画 - 江西文脉</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        body {
+            background-color: #f8f5f0;
+            color: #222;
+            overflow-x: hidden;
+            font-family: "PingFang SC", "Microsoft YaHei", serif;
+            padding-top: 56px;
+        }
+        .banner {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('../04-图片资源/cibanhua/cibanhua.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            margin-bottom: 20px;
+            background-blend-mode: overlay;
+            position: relative;
+        }
+        .banner h1 {
+            font-size: 48px;
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .banner p {
+            font-size: 20px;
+            opacity: 0.95;
+            letter-spacing: 2px;
+        }
+        .section-wrap {
+            max-width: 1200px;
+            margin: 0 auto 130px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        .left-in { transform: translateX(-120px); }
+        .right-in { flex-direction: row-reverse; transform: translateX(120px); }
+        .section-wrap.active { opacity: 1; transform: translateX(0); }
+        .img-box {
+            width: 50%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            background: #e8ddd0;
+            min-height: 200px;
+        }
+        .img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .text-box { width: 50%; }
+        .text-box h2 {
+            font-size: 28px;
+            color: #9b2226;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+        }
+        .text-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .carousel-wrapper {
+            max-width: 1300px;
+            margin: 60px auto 40px;
+            padding: 20px 20px 40px;
+            background: #f0ebe3;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .carousel-title-wrap { text-align: center; }
+        .carousel-title {
+            display: inline-block;
+            text-align: center;
+            font-size: 24px;
+            color: #9b2226;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 8px;
+        }
+        .card-wrap {
+            overflow: hidden;
+            position: relative;
+            border-radius: 16px;
+        }
+        .card-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: scrollMove 28s linear infinite;
+        }
+        .card-wrap:hover .card-track { animation-play-state: paused; }
+        .card-item {
+            width: 240px;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+        .card-item:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+        }
+        .card-img-wrap {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #d9cdbc;
+            overflow: hidden;
+        }
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-text { padding: 14px 16px 18px; }
+        .card-text h4 {
+            font-size: 16px;
+            color: #802c2c;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .card-text p {
+            font-size: 13px;
+            color: #5a4a3a;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        @keyframes scrollMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @media (max-width: 900px) {
+            .section-wrap { flex-direction: column !important; gap: 30px; margin-bottom: 80px; }
+            .img-box, .text-box { width: 100%; }
+            .banner h1 { font-size: 34px; }
+            .card-item { width: 200px; }
+        }
+        @media (max-width: 600px) {
+            .banner h1 { font-size: 26px; }
+            .text-box h2 { font-size: 22px; }
+            .card-item { width: 160px; }
+        }
+    </style>
+
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+<div class="banner">
+    <h1>南昌瓷板画</h1>
+    <p>国家级非物质文化遗产 · 瓷上丹青 百年传承</p>
+</div>
+
+<audio id="bgMusic" loop style="display: none;">
+    <source src="../04-图片资源/cibanhua/cibanhua_audio.m4a" type="audio/mp4">
+</audio>
+
+<div class="section-wrap left-in">
+    <div class="img-box">
+        <img src="../04-图片资源/cibanhua/cibanhua1.jpg" alt="瓷板画历史">
+    </div>
+    <div class="text-box">
+        <h2>百年缘起，瓷上丹青诞生</h2>
+        <p>南昌瓷板画始创于清代光绪年间，由江西瓷业公司画师邓碧珊开创。他率先将传统国画的笔墨意趣与景德镇成熟的瓷釉烧制技艺相结合，在平整的瓷板上探索出全新的绘画语言，由此诞生了独一无二的瓷上肖像绘画艺术。</p>
+        <p>这项技艺在诞生之初便展现出卓越的耐久性。瓷板画凭借不怕受潮、不易褪色、经久保存的物理优势，迅速取代了传统的纸质画像，成为江南地区家族肖像、厅堂装饰以及重要仪典的首选艺术品类。从南昌发源，其影响力辐射至整个赣、皖、湘、鄂地区，在民间积累了深厚的文化根基。</p>
+        <p>历经晚清、民国至今，南昌瓷板画已传承超过百年，不仅见证了赣地人文风貌的变迁，更在每一代画师的笔下不断精进，形成了以肖像写实为核心、兼融山水花鸟的独特艺术体系。</p>
+    </div>
+</div>
+
+<div class="section-wrap right-in">
+    <div class="img-box">
+        <img src="../04-图片资源/cibanhua/cibanhua2.jpg" alt="非遗认证">
+    </div>
+    <div class="text-box">
+        <h2>国级非遗，确立文化地位</h2>
+        <p>2008年，南昌瓷板画正式被列入第二批国家级非物质文化遗产代表性项目名录。这一官方认证，标志着它从一项地方民间工艺，跃升为国家层面认可的重要文化遗产，成为江西本土极具辨识度的工艺美术品类。</p>
+        <p>相较于景德镇以器皿造型为核心的青花瓷、粉彩瓷，南昌瓷板画走的是另一条路径——它属于纯手工定制创作，每一幅作品都是画师在平面瓷板上的独立艺术表达。它拥有完整且清晰的传承谱系，至今仍保留着十余位正统非遗传承人，他们通过师徒制将百年技法代代相传。</p>
+        <p>作为赣文化中不可复刻的艺术符号，南昌瓷板画既承载了陶瓷工艺的物理特性，又延续了国画书卷气的审美内核，在非物质文化遗产的版图中占据着独特的坐标。</p>
+    </div>
+</div>
+
+<div class="section-wrap left-in">
+    <div class="img-box">
+        <img src="../04-图片资源/cibanhua/cibanhua3.jpg" alt="核心工艺">
+    </div>
+    <div class="text-box">
+        <h2>七道古法工序，瓷上重生</h2>
+        <p>一件合格的传统南昌瓷板画，需要历经选坯打磨、起稿勾线、釉上填色、多层罩染、阴干静置、入窑低温烘烧、出窑微调七道核心工序。</p>
+        <p>画师需要在光滑釉面控制颜料晕染，每一次烧制都会改变色彩成色，全凭匠人经验把控火候温度，画作完成后色彩锁入瓷釉内部，可历经百年依旧鲜亮完好，是绘画与陶瓷工艺完美融合的结晶。</p>
+    </div>
+</div>
+
+<div class="section-wrap right-in">
+    <div class="img-box">
+        <img src="../04-图片资源/cibanhua/cibanhua4.jpg" alt="题材特色">
+    </div>
+    <div class="text-box">
+        <h2>题材演变，古今审美融合</h2>
+        <p>早期南昌瓷板画以人物肖像为核心，多用于家族先人画像留存，讲究形神兼备。随着时代发展，题材逐步拓展至山水、花鸟、民俗典故、红色历史与赣派风光。</p>
+        <p>当代传承人不断推陈出新，将滕王阁、庐山、徽派建筑、红色革命故事等元素融入创作，让瓷板画不仅限于传统样式，更能适配现代家居装饰、文博馆藏与文旅文创等多元场景。</p>
+        <p>从写实肖像到写意山水，从古典仕女到现代构成，南昌瓷板画在坚守古法烧制的同时，积极拥抱时代审美，使这项百年技艺在当代焕发出全新的生命力与艺术张力。</p>
+    </div>
+</div>
+
+<div class="section-wrap left-in">
+    <div class="img-box">
+        <img src="../04-图片资源/cibanhua/cibanhua5.jpg" alt="传承发展">
+    </div>
+    <div class="text-box">
+        <h2>活态传承，延续赣鄱匠心</h2>
+        <p>为了应对现代工业化冲击下传统手艺可能面临的断层风险，南昌市近年来积极设立瓷板画非遗保护中心、传习所与研学基地，构建起从抢救性记录到活态传承的完整体系。通过师徒结对、校园非遗课堂、文创联名开发等多元方式，不断培育年轻一代传承人。</p>
+        <p>这项扎根南昌的独特技艺，实际上串联起了两大文化脉络：一是景德镇千年的陶瓷烧造底蕴，二是赣派书画注重笔墨意趣的文脉传统。它既是江西对外文化展示的重要名片，也是中国民间工艺美术里极为珍贵的活态文化遗产。</p>
+        <p>在当代语境下，南昌瓷板画正尝试与建筑设计、家居美学、数字媒体等领域跨界融合，让非遗技艺走出博物馆，真正融入现代人的生活场景，实现从"保护"到"再生"的良性循环。</p>
+    </div>
+</div>
+
+<div class="carousel-wrapper">
+    <div class="carousel-title-wrap">
+        <div class="carousel-title">✦ 瓷板画 · 经典作品 ✦</div>
+    </div>
+    <div class="card-wrap">
+        <div class="card-track">
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua6.jpg" alt="紫藤四联条屏"></div>
+                <div class="card-text">
+                    <h4>紫藤四联条屏</h4>
+                    <p>瓷上藤萝，慢绘四时清韵。这套四联瓷板画以传统水墨笔法勾勒垂落紫藤，虬曲枝蔓在温润瓷面蜿蜒舒展，细碎花穗层层叠叠，将国画里含蓄清雅的文人意境，定格在可以永久留存的瓷胎之上。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua7.jpg" alt="青花牡丹四联屏"></div>
+                <div class="card-text">
+                    <h4>青花牡丹四联屏</h4>
+                    <p>青料绘牡丹，瓷间盛放富贵风骨。取青花瓷独有的钴蓝料，在素白瓷板上晕染盛放牡丹，四条屏组合成一幅完整的四时花开图景，烧制后蓝白对比温润雅致，赋予陶瓷平面绘画独有的高级质感。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua8.jpg" alt="水乡鹤影双联"></div>
+                <div class="card-text">
+                    <h4>水乡鹤影双联</h4>
+                    <p>鄱湖风物，瓷上留住江南烟火。上方长幅以暖调霞光铺陈赣地水乡景致，下方小品绘荷塘白鹅，画师以渐变釉彩晕染水光天色，把江西本土水乡地貌、瑞禽意象融入瓷板创作，写实写意结合。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua9.jpg" alt="古典仕女瓷板组"></div>
+                <div class="card-text">
+                    <h4>古典仕女瓷板组</h4>
+                    <p>复刻古卷，瓷板上演千年故事。横幅临摹古典仕女出行古画，下方配套手绘古风女子，南昌瓷板画依靠精准的釉上手绘工艺，让泛黄古画挣脱纸本易朽的局限，在陶瓷载体上永久存续古典人文风韵。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua10.jpg" alt="红釉仙鹤瓷艺"></div>
+                <div class="card-text">
+                    <h4>红釉仙鹤瓷艺</h4>
+                    <p>朱红映鹤，非遗瓷艺古今共生。正红底瓷板上仙鹤展翅翱翔，搭配釉里红梅瓶、翠鸟瓷瓶，现代南昌瓷板画在坚守古法烧制的同时，大胆运用高饱和度底色与吉祥纹样，实现传统瓷艺的新生传承。</p>
+                </div>
+            </div>
+            <!-- 复制一份用于无缝滚动 -->
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua6.jpg" alt="紫藤四联条屏"></div>
+                <div class="card-text">
+                    <h4>紫藤四联条屏</h4>
+                    <p>瓷上藤萝，慢绘四时清韵。这套四联瓷板画以传统水墨笔法勾勒垂落紫藤，虬曲枝蔓在温润瓷面蜿蜒舒展，细碎花穗层层叠叠，将国画里含蓄清雅的文人意境，定格在可以永久留存的瓷胎之上。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua7.jpg" alt="青花牡丹四联屏"></div>
+                <div class="card-text">
+                    <h4>青花牡丹四联屏</h4>
+                    <p>青料绘牡丹，瓷间盛放富贵风骨。取青花瓷独有的钴蓝料，在素白瓷板上晕染盛放牡丹，四条屏组合成一幅完整的四时花开图景，烧制后蓝白对比温润雅致，赋予陶瓷平面绘画独有的高级质感。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua8.jpg" alt="水乡鹤影双联"></div>
+                <div class="card-text">
+                    <h4>水乡鹤影双联</h4>
+                    <p>鄱湖风物，瓷上留住江南烟火。上方长幅以暖调霞光铺陈赣地水乡景致，下方小品绘荷塘白鹅，画师以渐变釉彩晕染水光天色，把江西本土水乡地貌、瑞禽意象融入瓷板创作，写实写意结合。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua9.jpg" alt="古典仕女瓷板组"></div>
+                <div class="card-text">
+                    <h4>古典仕女瓷板组</h4>
+                    <p>复刻古卷，瓷板上演千年故事。横幅临摹古典仕女出行古画，下方配套手绘古风女子，南昌瓷板画依靠精准的釉上手绘工艺，让泛黄古画挣脱纸本易朽的局限，在陶瓷载体上永久存续古典人文风韵。</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <div class="card-img-wrap"><img src="../04-图片资源/cibanhua/cibanhua10.jpg" alt="红釉仙鹤瓷艺"></div>
+                <div class="card-text">
+                    <h4>红釉仙鹤瓷艺</h4>
+                    <p>朱红映鹤，非遗瓷艺古今共生。正红底瓷板上仙鹤展翅翱翔，搭配釉里红梅瓶、翠鸟瓷瓶，现代南昌瓷板画在坚守古法烧制的同时，大胆运用高饱和度底色与吉祥纹样，实现传统瓷艺的新生传承。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../shared.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    // 滚动入场动画
+    var sections = document.querySelectorAll('.section-wrap');
+    function checkScroll() {
+        sections.forEach(function(item) {
+            var itemTop = item.getBoundingClientRect().top;
+            var windowHeight = window.innerHeight;
+            if (itemTop < windowHeight * 0.85) {
+                item.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('load', checkScroll);
+
+    // 音频：预加载 + 首次点击播放
+    var audio = document.getElementById('bgMusic');
+    if (audio) {
+        audio.load();
+        document.addEventListener('click', function() {
+            if (audio.paused) audio.play().catch(function() {});
+        }, { once: true });
+    }
+})();
+</script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

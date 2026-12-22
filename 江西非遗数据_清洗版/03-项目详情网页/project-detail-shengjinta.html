@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>南昌绳金塔 · 非遗传说</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== CSS 变量 ===== */
+        :root {
+            --zhu-sha: #c23b22;
+            --teng-huang: #f3c623;
+            --dai-lan: #2b4f6e;
+            --qing-hui: #7a8c8d;
+            --xuan-zhi: #f5efe6;
+            --mo-se: #2c2c2c;
+            --jin-se: #d4af37;
+            --gold-light: #f5e56b;
+            --gold-dark: #b8942b;
+            --text-body: #3d3a32;
+            --bg-warm: #d9cdb0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', '宋体', serif;
+            background: var(--bg-warm);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(200, 180, 150, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(200, 180, 150, 0.2) 0%, transparent 60%),
+                repeating-linear-gradient(45deg, transparent 0px, transparent 30px, rgba(180, 160, 130, 0.03) 30px, rgba(180, 160, 130, 0.03) 31px);
+            color: var(--text-body);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--xuan-zhi);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(180, 160, 130, 0.25);
+            padding: 40px 50px 60px 80px;
+            position: relative;
+            background-image:
+                radial-gradient(ellipse at 30% 20%, rgba(200, 180, 150, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(200, 180, 150, 0.08) 0%, transparent 50%);
+            overflow: hidden;
+        }
+
+        .golden-rope-wrapper {
+            position: absolute;
+            left: 18px;
+            top: 20px;
+            bottom: 20px;
+            width: 44px;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .golden-rope-wrapper svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .scroll-header {
+            text-align: center;
+            padding: 20px 0 30px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .scroll-header h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 4.2rem;
+            color: #3d2b1a;
+            letter-spacing: 16px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 6px;
+        }
+        .scroll-header .sub-title {
+            font-size: 1.1rem;
+            letter-spacing: 12px;
+            color: #6a5a3a;
+            border-top: 2px solid var(--jin-se);
+            border-bottom: 2px solid var(--jin-se);
+            display: inline-block;
+            padding: 6px 30px;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+        .scroll-header .seal {
+            display: inline-block;
+            margin-top: 14px;
+            width: 56px;
+            height: 56px;
+            border: 3px solid var(--zhu-sha);
+            border-radius: 6px;
+            color: var(--zhu-sha);
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.4rem;
+            line-height: 50px;
+            text-align: center;
+            background: rgba(194, 59, 34, 0.05);
+            transform: rotate(-6deg);
+            letter-spacing: 2px;
+            box-shadow: 0 0 12px rgba(194, 59, 34, 0.1);
+        }
+
+        .chapter {
+            position: relative;
+            padding: 36px 20px 36px 50px;
+            margin: 6px 0;
+            border-left: 2px solid rgba(212, 175, 55, 0.15);
+            transition: background 0.4s, border-color 0.4s;
+            z-index: 2;
+            border-radius: 0 8px 8px 0;
+        }
+        .chapter:hover {
+            background: rgba(212, 175, 55, 0.04);
+        }
+        .chapter.active-chapter {
+            border-left-color: var(--jin-se);
+            background: rgba(212, 175, 55, 0.06);
+        }
+        .chapter .chapter-num {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.6rem;
+            color: var(--jin-se);
+            opacity: 0.5;
+            letter-spacing: 4px;
+            margin-bottom: 2px;
+        }
+        .chapter h2 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.4rem;
+            color: #3d2b1a;
+            letter-spacing: 6px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chapter h2 .gold-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, var(--gold-light), var(--gold-dark));
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+            flex-shrink: 0;
+        }
+        .chapter p {
+            font-size: 1.06rem;
+            line-height: 2.2;
+            text-indent: 2em;
+            color: var(--text-body);
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+        .chapter p:last-child {
+            margin-bottom: 0;
+        }
+        .chapter .highlight {
+            color: var(--gold-dark);
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.1);
+        }
+
+        .particle-wrap {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            margin: 16px 0 8px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(43, 79, 110, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            display: block !important;
+        }
+        .particle-wrap canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .particle-wrap .label {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            line-height: 120px;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: var(--qing-hui);
+            opacity: 0.6;
+            pointer-events: none;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .craft-section {
+            margin: 30px 0 20px 0;
+            padding: 30px 20px 20px 50px;
+            border-left: 3px solid var(--jin-se);
+            background: rgba(212, 175, 55, 0.04);
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .craft-section h3 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2rem;
+            color: #3d2b1a;
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+        }
+        .craft-section .craft-desc {
+            font-size: 0.98rem;
+            color: var(--text-body);
+            line-height: 1.9;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+            text-indent: 2em;
+        }
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 12px;
+        }
+        .craft-item {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: zoom-in;
+            text-align: center;
+        }
+        .craft-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        .craft-item .craft-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #d9cdb0;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #6a5a3a;
+        }
+        .craft-item .craft-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .craft-item .craft-label {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #6a5a3a;
+            letter-spacing: 2px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            border: 2px solid var(--jin-se);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+            object-fit: contain;
+        }
+        .modal .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: var(--jin-se);
+            cursor: pointer;
+            font-family: sans-serif;
+            transition: 0.3s;
+        }
+        .modal .close:hover {
+            transform: rotate(90deg);
+            color: #fff;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 24px 0 10px 0;
+            padding: 20px 20px 20px 50px;
+            border-left: 2px solid var(--dai-lan);
+            background: rgba(43, 79, 110, 0.04);
+            border-radius: 0 12px 12px 0;
+            z-index: 2;
+            position: relative;
+        }
+        .info-row .info-item {
+            flex: 1 1 200px;
+        }
+        .info-row .info-item h4 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.2rem;
+            color: var(--dai-lan);
+            letter-spacing: 4px;
+            margin-bottom: 6px;
+        }
+        .info-row .info-item p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+        .info-row .qr-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .info-row .qr-container .qr-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 8px;
+            border: 2px solid var(--dai-lan);
+            overflow: hidden;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .info-row .qr-container .qr-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .info-row .qr-container .qr-label {
+            font-size: 0.8rem;
+            color: var(--qing-hui);
+            letter-spacing: 2px;
+        }
+
+        /* ===== 识别图 ===== */
+        .marker-row {
+            margin: 16px 0 10px 0;
+            padding: 24px 20px 24px 50px;
+            border-left: 2px solid var(--teng-huang);
+            background: rgba(243, 198, 35, 0.06);
+            border-radius: 0 12px 12px 0;
+            z-index: 2;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .marker-row .marker-label {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.3rem;
+            color: var(--gold-dark);
+            letter-spacing: 6px;
+            text-align: center;
+        }
+        .marker-row .marker-img {
+            width: 50%;
+            max-width: 500px;
+            min-width: 200px;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            border: 3px solid var(--jin-se);
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.15);
+            flex-shrink: 0;
+        }
+        .marker-row .marker-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .marker-row .marker-desc {
+            font-size: 1rem;
+            color: var(--text-body);
+            opacity: 0.7;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* ===== 图集轮播 - 宽度100%，上下拉长 ===== */
+        .scene-box {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0f0e0a;
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.04);
+            margin-top: 30px;
+            margin-bottom: 10px;
+            aspect-ratio: 1 / 1.4;  /* 上下拉长，高比宽更长 */
+            min-height: 320px;
+        }
+        .scene-slider {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: slideCarousel4 24s infinite ease-in-out;
+        }
+        .scene-slider .slide-item {
+            width: 25%;
+            flex-shrink: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        .scene-slider .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #1a170e;
+        }
+
+        @keyframes slideCarousel4 {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-25%); }
+            45% { transform: translateX(-25%); }
+            50% { transform: translateX(-50%); }
+            70% { transform: translateX(-50%); }
+            75% { transform: translateX(-75%); }
+            95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+
+        .scroll-footer {
+            text-align: center;
+            padding: 40px 0 10px 0;
+            border-top: 1px solid rgba(180, 160, 130, 0.2);
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .scroll-footer .colophon {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.6rem;
+            color: #6a5a3a;
+            letter-spacing: 8px;
+            opacity: 0.7;
+        }
+        .scroll-footer .colophon small {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            opacity: 0.5;
+            display: block;
+            margin-top: 8px;
+            font-family: 'Noto Serif SC', serif;
+        }
+        .scroll-footer .seal-bottom {
+            display: inline-block;
+            margin-top: 14px;
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--zhu-sha);
+            border-radius: 4px;
+            color: var(--zhu-sha);
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1rem;
+            line-height: 40px;
+            text-align: center;
+            background: rgba(194, 59, 34, 0.04);
+            transform: rotate(4deg);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 16px 40px 48px; }
+            .golden-rope-wrapper { left: 8px; width: 28px; }
+            .scroll-header h1 { font-size: 2.6rem; letter-spacing: 10px; }
+            .scroll-header .sub-title { font-size: 0.85rem; letter-spacing: 6px; padding: 4px 16px; }
+            .chapter { padding: 20px 10px 20px 24px; }
+            .chapter h2 { font-size: 1.8rem; }
+            .chapter p { font-size: 0.95rem; line-height: 2; }
+            .craft-section { padding: 20px 12px 16px 24px; }
+            .craft-section h3 { font-size: 1.6rem; }
+            .craft-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .info-row { padding: 16px 12px 16px 24px; flex-direction: column; }
+            .info-row .info-item { flex: 1 1 auto; }
+            .scroll-footer .colophon { font-size: 1.2rem; }
+            .marker-row { padding: 18px 12px 18px 24px; }
+            .marker-row .marker-img { width: 70%; min-width: 140px; }
+            .scene-box {
+                aspect-ratio: 1 / 1.3;
+                min-height: 280px;
+            }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 16px 10px 30px 36px; }
+            .golden-rope-wrapper { left: 4px; width: 20px; }
+            .chapter { padding: 14px 6px 14px 16px; }
+            .chapter h2 { font-size: 1.4rem; letter-spacing: 4px; }
+            .chapter p { font-size: 0.88rem; }
+            .scroll-header h1 { font-size: 2rem; letter-spacing: 6px; }
+            .craft-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .info-row .qr-container .qr-img { width: 70px; height: 70px; }
+            .marker-row .marker-img { width: 80%; min-width: 100px; }
+            .scene-box {
+                aspect-ratio: 1 / 1.2;
+                min-height: 220px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <div class="container" id="app">
+
+        <!-- 金绳 -->
+        <div class="golden-rope-wrapper" id="ropeWrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" id="ropeSvg" viewBox="0 0 44 1000" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%"   stop-color="#d4af37"/>
+                        <stop offset="20%"  stop-color="#f5e56b"/>
+                        <stop offset="45%"  stop-color="#b8942b"/>
+                        <stop offset="70%"  stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#f5e56b"/>
+                    </linearGradient>
+                    <filter id="glowRope" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path id="ropePath" fill="none" stroke="url(#goldGrad)" stroke-width="6"
+                stroke-linecap="round" stroke-linejoin="round"
+                filter="url(#glowRope)"
+                stroke-dasharray="1200" stroke-dashoffset="1200" />
+            </svg>
+        </div>
+
+        <!-- 卷首 -->
+        <header class="scroll-header">
+            <h1>绳金塔传说</h1>
+            <div class="sub-title">—— 铁绳锁蛟 · 镇火千年 ——</div>
+            <div class="seal">豫章</div>
+        </header>
+
+        <!-- 第一章 · 建塔前 -->
+        <section class="chapter" data-chapter="0" data-state="flood">
+            <div class="chapter-num">· 第一章 ·</div>
+            <h2><span class="gold-dot"></span>建塔前 · 蛟龙为祸</h2>
+            <p>唐天祐年间，豫章郡（今南昌）南临赣江，北枕西山，本是鱼米之乡、富庶之地。然自那年春汛起，赣江之中忽有异象——每逢月晦之夜，江心便涌起滔天巨浪，浪高三丈，如巨蟒翻滚，伴随阵阵腥风，闻者无不战栗。更可怕的是，每至汛期，城中便莫名起火，先是城东粮仓自燃，继而城西民宅接二连三地腾起烈焰，火光映红了半边天。百姓呼号奔走，妇孺啼哭不止，三日之内，数十户人家化为灰烬。</p>
+            <p>城中老者聚集于城隍庙前，焚香叩问天地。一位须发皆白的老者颤声叹道："老夫年逾八旬，从未见如此妖异之事。上月夜半，我曾于江边见一庞然大物，身长十余丈，鳞甲森然如铁，双目赤红如血，口吐黑烟，熏得江水沸腾。此非蛟龙而何？古书有云：蛟龙出世，必兴风作浪，口喷毒火，焚城毁郭。此乃天降大祸，吾辈恐难逃此劫！" 众人闻言，面面相觑，面如死灰。</p>
+            <p>城中百姓纷纷设坛祭拜，祈求上天垂怜。然祭祀三日，非但未见好转，反而更为凶险——那夜三更，江中蛟龙猛然昂首，发出一声震天咆哮，霎时间地动山摇，赣江之水倒灌入城，淹没了南城大半街巷。百姓扶老携幼，仓皇逃往高处，哭声、喊声、犬吠声混杂一处，惨不忍闻。刺史府中，刺史王大人彻夜难眠，对幕僚长叹道："吾受皇恩，牧守一方，今水火灾祸交加，民不聊生，吾之过也！然蛟龙为祟，人力难敌，为之奈何？" 幕僚面面相觑，竟无一人能对。</p>
+            <p>恰在此时，城外来了一位云游僧人，法号<span class="highlight">惟一</span>。他身披百衲袈裟，手持九环锡杖，脚踏芒鞋，风尘仆仆，但双目炯炯有神，气度不凡。他入城后，见街巷萧条、百姓惶惶，便径直走向刺史府，合掌道："贫僧自五台山而来，途经此地，见城中妖气冲天，赣江之水翻涌不宁，知有孽蛟作乱。此蛟乃上古龙族遗种，因触犯天条被贬人间，蛰伏于赣江之底已有千年。今日它道行圆满，欲出水为祸，若不尽快镇压，豫章一郡将沦为泽国火海！"</p>
+            <p>王刺史闻言，如逢甘霖，忙问："高僧可有降龙之法？" 惟一禅师缓缓道："佛法无边，自有降龙伏虎之能。然需在城南高地建七层宝塔一座，以镇龙脉，锁其咽喉，方可永绝后患。建塔之时，还需贫僧亲自设坛作法，以金绳缚龙，以舍利镇塔，以三剑护城，三者缺一不可。" 刺史听罢，当即拜谢，命全城工匠、民夫齐聚城南，昼夜不息，开山取石，伐木烧砖。一场惊天动地的镇龙之举，就此拉开序幕。</p>
+            <div class="particle-wrap">
+                <canvas id="canvasFlood"></canvas>
+                <div class="label">✦ 水患 · 蛟龙翻江 ✦</div>
+            </div>
+        </section>
+
+        <!-- 第二章 · 镇火中 -->
+        <section class="chapter" data-chapter="1" data-state="fire">
+            <div class="chapter-num">· 第二章 ·</div>
+            <h2><span class="gold-dot"></span>镇火中 · 金绳锁蛟</h2>
+            <p>建塔工程如火如荼地进行着。惟一禅师每日登坛诵经，以佛法加持工地，使工匠们免受蛟龙邪气侵扰。至第七日，工匠掘地至三丈深处，忽然铁锹撞上硬物，发出"当"的一声金铁交鸣之音。众人合力挖掘，竟挖出一方石匣，匣上刻满蝌蚪文，无人能识。禅师赶来，以袈裟拂去尘土，合掌道："此乃天意也！" 打开石匣，但见金光迸射，照得四周亮如白昼——</p>
+            <p>匣中藏有三把古剑：第一把剑身赤红如血，镌刻篆文<span class="highlight">「斩蛟」</span>，剑锋寒气逼人；第二把剑身金黄如日，镌刻<span class="highlight">「镇火」</span>，剑身隐隐有火焰纹路；第三把剑身墨绿如潭，镌刻<span class="highlight">「定风」</span>，剑身周围似有微风旋绕。三剑之下，铺着一卷金绳，色如琉璃，灿若流金，柔韧异常，触手温热，仿佛有生命般微微颤动。金绳之旁，整齐排列着三百粒舍利子，晶莹剔透，宝光流转，如星辰落入凡尘，每一粒都散发出柔和的光芒。</p>
+            <p>惟一禅师双手捧起金绳，泪下沾襟，仰天叹道："善哉！善哉！此乃如来昔日降魔之宝——金绳者，以智慧为经，慈悲为纬，缚一切邪魔外道；舍利者，佛陀真身所化，镇一切魑魅魍魉；三剑者，斩妖、镇火、定风，护持四方清净。今日得此三宝，豫章之难可解矣！" 言罢，禅师命工匠将金绳以朱砂、雄黄、丹砂调和之液浸染七日七夜，使其通体赤金，光彩夺目，然后悬挂于塔基正中，作为镇塔之宝。</p>
+            <p>建塔至第四十九日，七层宝塔终告封顶。禅师选定吉日，登坛作法。他身披金线袈裟，手持金绳一端，口中诵《大悲咒》《楞严咒》《金刚经》，声如洪钟，震彻云霄。金绳无风自动，倏然化作一道金色长虹，自塔顶直贯入赣江深处，所过之处，江水翻涌，浪花飞溅。刹那间，江底传来一声惊天动地的怒吼，蛟龙被金绳缠住，奋力挣扎，掀起百丈狂澜，江水倒流，天昏地暗，飞沙走石，连城墙都在颤抖。</p>
+            <p>惟一禅师凌空踏浪，手持「斩蛟」古剑，与蛟龙激战于洪涛之上。那蛟龙张开血盆大口，喷出三昧真火，烈焰滔滔，直扑禅师而来。禅师挥动「镇火」剑，剑身迸发出万道金光，将毒火尽数挡回。蛟龙见火攻无效，猛然甩动巨尾，掀起滔天水墙，欲将禅师卷入江底。禅师脚踏「定风」剑，剑身生出无形风墙，将水墙稳稳定住，纹丝不动。战至三百回合，禅师瞅准时机，将手中金绳猛然一抖——那金绳如同活物般骤然收紧，一圈一圈深深勒入蛟龙鳞甲之中，蛟龙吃痛，翻滚咆哮，声震百里，江水尽赤。</p>
+            <p>终于，蛟龙力竭，昂首悲鸣一声，被金绳牢牢锁于江底一块万钧巨石之上，再也动弹不得。禅师将「镇火」剑插入江心石缝，以镇火邪；将「定风」剑悬于塔顶铜铃之下，以定风波；将「斩蛟」剑供奉于塔内，以警后世。自此，蛟龙永镇江底，南昌城再无水患火灾之虞。</p>
+            <div class="particle-wrap">
+                <canvas id="canvasFire"></canvas>
+                <div class="label">✦ 镇火 · 金绳锁蛟 ✦</div>
+            </div>
+        </section>
+
+        <!-- 第三章 · 锁蛟后 -->
+        <section class="chapter" data-chapter="2" data-state="peace">
+            <div class="chapter-num">· 第三章 ·</div>
+            <h2><span class="gold-dot"></span>锁蛟后 · 太平盛世</h2>
+            <p>蛟龙既锁，豫章城重归安宁。绳金塔巍然屹立于城南高地，塔身七层八面，高耸入云，每层皆有飞檐翘角，如鸟翼舒展，檐角悬铜铃九枚，共计六十三铃。每当清风徐来，铜铃叮当作响，声传十里，清脆悦耳，宛如天籁。百姓皆言："此乃蛟龙被锁后，于江底低吟，忏悔前过，化作铃声以警世人。" 每逢月明之夜，登塔远眺，但见赣江如练，西山如黛，万家灯火如繁星点点，一派太平气象。</p>
+            <p>塔顶供奉舍利三百粒，每至入夜，舍利便发出柔和光芒，照亮塔内旋梯。塔内设有旋梯一百零八级，盘旋而上，暗合天罡地煞之数。登临塔顶，可北望滕王阁，南眺赣江流，西观西山烟雨，东览抚河帆影，豫章胜景尽收眼底。历代文人墨客慕名而来，留下无数诗篇。唐代大诗人杜牧游历至此，登塔赋诗云："一塔镇洪州，千年护赣流。金绳锁蛟处，舍利照春秋。" 明代大儒王阳明亦曾登塔，慨然叹道："此塔非独镇风水，更镇人心。人心定，则风水顺矣。"</p>
+            <p>塔成之后，南昌城风调雨顺，五谷丰登，商贾云集，百业兴旺。每年农历八月十五，塔下举行盛大庙会，舞龙灯、采茶戏、南昌道情、瓷板画等民间艺术轮番上演，烟火气与古塔相映成辉。庙会中最具特色的当属"塔灯祈福"——百姓以彩纸扎成各式花灯，绕塔三周，然后将花灯放入赣江之中，任其随波逐流，以祈求五谷丰登、家宅安宁、子孙绵延。这个习俗传承千年，至今不衰。</p>
+            <p>塔旁有一口古井，井水清冽甘甜，常年不竭，传说乃蛟龙被锁时流下的泪水所化，饮之可祛病消灾。古井之畔，有一株千年古樟，枝繁叶茂，荫蔽数亩，树干粗壮需十人合抱，相传为建塔时所植，以镇守塔基。古樟之下，立有一块青石碑，碑文漫漶，隐约可见"绳金塔记"四字，记述着建塔始末与铁绳锁蛟之事。每逢初一十五，仍有老者来此绕塔祈福，焚香礼拜，延续着千年不绝的香火与信仰。</p>
+            <div class="particle-wrap">
+                <canvas id="canvasPeace"></canvas>
+                <div class="label">✦ 太平 · 香火永续 ✦</div>
+            </div>
+        </section>
+
+        <!-- 第四章 · 现代复兴 -->
+        <section class="chapter" data-chapter="3" data-state="revival">
+            <div class="chapter-num">· 第四章 ·</div>
+            <h2><span class="gold-dot"></span>现代复兴 · 非遗传承</h2>
+            <p>千载光阴流转，绳金塔历经风雨战火，屡毁屡建。宋代曾遭雷击，塔顶焚毁，后由官府募资重修；明代因战乱受损，又经当地乡绅捐资修缮；清代乾隆年间，塔身倾斜，幸得工匠以榫卯技艺扶正加固。每一次修缮，都凝聚着南昌人民对这座古塔的深情与守护。时至今日，绳金塔依然巍然矗立于南昌城南，青砖黛瓦，飞檐翘角，风骨不减当年。</p>
+            <p>如今，绳金塔不仅是南昌的文化地标，更是国家级非物质文化遗产「南昌塔文化」的核心载体。塔中珍藏的金绳、古剑、舍利，虽历经千年风雨，仍为世人所珍视与传颂。绳金塔所承载的，不只是一段降妖伏魔的传说，更是一种与自然抗争、守护家园的勇气与智慧，一种代代相传、生生不息的文化精神。</p>
+            <p>绳金塔，不只是一座塔。它是南昌人的乡愁，是赣文化的缩影，是流传于民间口耳相传的活态史诗。每逢庙会，舞龙灯的汉子依然在塔下翻腾跳跃，唱采茶戏的艺人依然在塔前引吭高歌，做瓷板画的师傅依然在塔旁挥毫泼墨。古塔之下，千年文脉如赣江之水，滔滔不绝；金绳之光，如长夜明灯，照亮后人前行的道路。塔影悠悠，铃声袅袅，千年非遗，在此生生不息。</p>
+            <div class="particle-wrap">
+                <canvas id="canvasRevival"></canvas>
+                <div class="label">✦ 复兴 · 文脉永昌 ✦</div>
+            </div>
+        </section>
+
+        <!-- ===== 非遗技艺 ===== -->
+        <div class="craft-section">
+            <h3>🏮 非遗技艺 · 匠心传承</h3>
+            <p class="craft-desc">
+                绳金塔千年不倒，离不开历代匠人的精工细作。塔身青砖采用<span class="highlight">江西高岭土</span>烧制，质地坚密，耐风化；塔檐木作选用<span class="highlight">赣州深山杉木</span>，经桐油浸煮，防虫防腐；塔顶铜铃为<span class="highlight">九江铜匠</span>手工锻造，音色清越；塔内彩绘以<span class="highlight">景德镇矿物颜料</span>绘制，历经百年不褪色。这些传统工艺，如今已被列入江西省非物质文化遗产保护名录，代代相传，生生不息。
+            </p>
+            <div class="craft-grid">
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/1.jpg" alt="砖雕祥云" /></div>
+                    <div class="craft-label">砖雕 · 祥云纹</div>
+                </div>
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/2.jpg" alt="木作斗拱" /></div>
+                    <div class="craft-label">木作 · 斗拱结构</div>
+                </div>
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/3.jpg" alt="彩绘旋子" /></div>
+                    <div class="craft-label">彩绘 · 旋子图案</div>
+                </div>
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/4.jpg" alt="铜铸塔刹" /></div>
+                    <div class="craft-label">铜铸 · 塔刹风铃</div>
+                </div>
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/5.jpg" alt="石雕柱础" /></div>
+                    <div class="craft-label">石雕 · 柱础纹饰</div>
+                </div>
+                <div class="craft-item" onclick="openModal(this.querySelector('img').src)">
+                    <div class="craft-img"><img src="../04-图片资源/shengjinta/6.jpg" alt="木雕雀替" /></div>
+                    <div class="craft-label">木雕 · 雀替装饰</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== AR 二维码 ===== -->
+        <div class="info-row">
+            <div class="info-item">
+                <h4>📱 AR 实景体验</h4>
+                <p>扫描二维码，在手机端查看绳金塔叠加在现实摄像头中的效果，感受古塔与现代科技的融合。</p>
+                <div class="qr-container">
+                    <div class="qr-img"><img src="../04-图片资源/shengjinta/二维码.jpg" alt="AR扫描二维码" /></div>
+                    <span class="qr-label">← 扫码体验 AR 实景</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <h4>🏗️ 国产材料 · 匠心筑塔</h4>
+                <p>
+                    绳金塔修缮中大量采用国产优质材料：<span class="highlight">江西青砖</span>、<span class="highlight">赣州杉木</span>、
+                    <span class="highlight">景德镇陶瓷</span>、<span class="highlight">九江铜材</span>。
+                    传统工艺与现代技术结合，让千年古塔焕发新生。
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 识别图 ===== -->
+        <div class="marker-row">
+            <span class="marker-label">🎯 识别图</span>
+            <div class="marker-img"><img src="../04-图片资源/shengjinta/7.jpg" alt="AR识别图" /></div>
+            <span class="marker-desc">AR 扫描识别图 · 用于触发绳金塔数字内容</span>
+        </div>
+
+        <!-- ===== 图集轮播（宽度100%，上下拉长） ===== -->
+        <div class="scene-box">
+            <div class="scene-slider">
+                <div class="slide-item"><img src="../04-图片资源/shengjinta/8.jpg" alt="绳金塔 · 春景" /></div>
+                <div class="slide-item"><img src="../04-图片资源/shengjinta/9.jpg" alt="绳金塔 · 夏荷" /></div>
+                <div class="slide-item"><img src="../04-图片资源/shengjinta/10.jpg" alt="绳金塔 · 秋韵" /></div>
+                <div class="slide-item"><img src="../04-图片资源/shengjinta/11.jpg" alt="绳金塔 · 冬雪" /></div>
+            </div>
+        </div>
+
+        <!-- 卷尾 -->
+        <footer class="scroll-footer">
+            <div class="colophon">
+                绳金塔 · 金绳锁蛟 · 万世永昌
+                <small>时维公元二零二六年 · 岁次丙午 · 仲夏之月录</small>
+            </div>
+            <div class="seal-bottom">镇宝</div>
+        </footer>
+
+    </div>
+
+    <!-- 模态框 -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img id="modalImg" src="" alt="放大细节" />
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const ropePath = document.getElementById('ropePath');
+            const chapters = document.querySelectorAll('.chapter');
+            const container = document.querySelector('.container');
+            const ropeSvg = document.getElementById('ropeSvg');
+
+            function buildRopePath() {
+                const svgH = Math.max(container.scrollHeight, 1200);
+                ropeSvg.setAttribute('viewBox', `0 0 44 ${svgH}`);
+                const points = [];
+                chapters.forEach((ch, idx) => {
+                    const top = ch.offsetTop + ch.offsetHeight / 2;
+                    const xOff = (idx % 2 === 0) ? 8 : 28;
+                    points.push({ x: xOff, y: top });
+                });
+                let d = '';
+                if (points.length > 0) {
+                    d = `M ${points[0].x},${points[0].y}`;
+                    for (let i = 1; i < points.length; i++) {
+                        const prev = points[i - 1];
+                        const curr = points[i];
+                        const midY = (prev.y + curr.y) / 2;
+                        d += ` Q ${prev.x},${midY} ${curr.x},${curr.y}`;
+                    }
+                }
+                ropePath.setAttribute('d', d);
+                const totalLength = ropePath.getTotalLength ? ropePath.getTotalLength() : 1200;
+                ropePath.style.strokeDasharray = totalLength;
+                ropePath.style.strokeDashoffset = totalLength;
+                ropePath.dataset.totalLength = totalLength;
+                return totalLength;
+            }
+
+            let ropeTotalLength = 1200;
+
+            function updateRope() {
+                const scrollY = window.scrollY;
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                let progress = maxScroll > 0 ? scrollY / maxScroll : 0;
+                progress = Math.min(1, Math.max(0, progress));
+                const offset = ropeTotalLength * (1 - progress);
+                ropePath.style.strokeDashoffset = offset;
+                const glow = 0.3 + progress * 0.6;
+                ropePath.style.filter = `drop-shadow(0 0 ${8 + progress * 20}px rgba(212,175,55,${glow * 0.5}))`;
+            }
+
+            let currentChapterIdx = -1;
+
+            function updateChapters() {
+                const windowH = window.innerHeight;
+                const windowCenter = windowH / 2;
+                let bestIdx = 0;
+                let bestDist = Infinity;
+                chapters.forEach((ch, idx) => {
+                    const rect = ch.getBoundingClientRect();
+                    const center = rect.top + rect.height / 2;
+                    const dist = Math.abs(center - windowCenter);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestIdx = idx;
+                    }
+                });
+                if (bestIdx !== currentChapterIdx) {
+                    currentChapterIdx = bestIdx;
+                    chapters.forEach(c => c.classList.remove('active-chapter'));
+                    chapters[bestIdx].classList.add('active-chapter');
+                }
+            }
+
+            // ===== 粒子系统（所有粒子一直运行） =====
+            const particleConfigs = {
+                flood: { count: 80, color1: '#2b4f6e', color2: '#7a8c8d', speedY: 0.8, size: 3 },
+                fire: { count: 100, color1: '#c23b22', color2: '#f3c623', speedY: -1.2, size: 4 },
+                peace: { count: 70, color1: '#d4af37', color2: '#f5e56b', speedY: -0.6, size: 3 },
+                revival: { count: 90, color1: '#f5e56b', color2: '#d4af37', speedY: -0.4, size: 2 }
+            };
+
+            const particleInstances = {};
+
+            function initParticle(id, config) {
+                const canvas = document.getElementById(id);
+                if (!canvas) return null;
+                const wrap = canvas.parentElement;
+                const rect = wrap.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                const ctx = canvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+
+                const particles = [];
+                const count = config.count || 80;
+                const w = rect.width;
+                const h = rect.height;
+
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        size: Math.random() * config.size + 1.5,
+                        speedX: (Math.random() - 0.5) * 0.4,
+                        speedY: (Math.random() - 0.5) * config.speedY * 0.8 + config.speedY * 0.3,
+                        opacity: Math.random() * 0.6 + 0.2,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                let animId = null;
+                let active = true;
+
+                function draw() {
+                    if (!active) return;
+                    const w2 = rect.width;
+                    const h2 = rect.height;
+                    ctx.clearRect(0, 0, w2, h2);
+
+                    particles.forEach(p => {
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+                        p.phase += 0.02;
+                        if (p.y < -10) { p.y = h2 + 10;
+                            p.x = Math.random() * w2; }
+                        if (p.y > h2 + 10) { p.y = -10;
+                            p.x = Math.random() * w2; }
+                        if (p.x < -10) p.x = w2 + 10;
+                        if (p.x > w2 + 10) p.x = -10;
+
+                        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2);
+                        const alpha = p.opacity * (0.6 + 0.4 * Math.sin(p.phase));
+                        gradient.addColorStop(0, config.color1);
+                        gradient.addColorStop(0.5, config.color2);
+                        gradient.addColorStop(1, 'transparent');
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * (0.8 + 0.4 * Math.sin(p.phase * 0.5)), 0, Math.PI * 2);
+                        ctx.fillStyle = gradient;
+                        ctx.globalAlpha = alpha;
+                        ctx.shadowColor = config.color1;
+                        ctx.shadowBlur = 12;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    });
+                    ctx.globalAlpha = 1;
+                    animId = requestAnimationFrame(draw);
+                }
+                draw();
+                return {
+                    canvas,
+                    ctx,
+                    particles,
+                    draw,
+                    stop: () => { active = false; if (animId) cancelAnimationFrame(animId); },
+                    resize: () => {
+                        const r = canvas.parentElement.getBoundingClientRect();
+                        canvas.width = r.width * dpr;
+                        canvas.height = r.height * dpr;
+                        canvas.style.width = r.width + 'px';
+                        canvas.style.height = r.height + 'px';
+                        ctx.scale(dpr, dpr);
+                    }
+                };
+            }
+
+            function initAllParticles() {
+                const configs = {
+                    canvasFlood: particleConfigs.flood,
+                    canvasFire: particleConfigs.fire,
+                    canvasPeace: particleConfigs.peace,
+                    canvasRevival: particleConfigs.revival
+                };
+                Object.keys(configs).forEach(key => {
+                    const inst = initParticle(key, configs[key]);
+                    if (inst) particleInstances[key] = inst;
+                });
+            }
+
+            // ===== 模态框 =====
+            window.openModal = function(src) {
+                const modal = document.getElementById('imageModal');
+                const img = document.getElementById('modalImg');
+                if (modal && img) {
+                    img.src = src;
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+            window.closeModal = function() {
+                const modal = document.getElementById('imageModal');
+                if (modal) {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+            };
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+            // ===== 初始化 =====
+            function init() {
+                ropeTotalLength = buildRopePath() || 1200;
+                initAllParticles();
+                updateRope();
+                updateChapters();
+
+                let ticking = false;
+                const onScroll = () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(() => {
+                            updateRope();
+                            updateChapters();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+                window.addEventListener('scroll', onScroll);
+                window.addEventListener('resize', () => {
+                    ropeTotalLength = buildRopePath() || 1200;
+                    updateRope();
+                    Object.keys(particleInstances).forEach(key => {
+                        const inst = particleInstances[key];
+                        if (inst && inst.resize) inst.resize();
+                    });
+                });
+                setTimeout(() => { updateRope();
+                    updateChapters(); }, 300);
+                console.log('✨ 绳金塔 · 图集轮播宽度100%，上下拉长（1:1.4）');
+            }
+
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+            else init();
+        })();
+    </script>
+
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

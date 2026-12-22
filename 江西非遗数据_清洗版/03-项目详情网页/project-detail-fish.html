@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>婺源鱼灯 - 江西文脉</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* 页面主体 */
+body { background: #0b0f1a; font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif; color: #eef5ff; line-height: 1.7; overflow-x: hidden; cursor: default; }
+.app { max-width: 100%; margin: 0 auto; background: #0b0f1a; padding-top: 56px; }
+.video-block { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #0a0e16; display: flex; align-items: center; justify-content: center; }
+.video-block video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; background: #000; }
+.text-section { padding: 4rem 2.5rem; max-width: 1100px; margin: 0 auto; background: transparent; position: relative; z-index: 2; }
+.text-section .title { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 300; letter-spacing: 8px; color: #c8dfff; text-align: center; margin-bottom: 2.5rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255, 215, 100, 0.08); position: relative; }
+.text-section .title i { color: #f5b342; margin: 0 14px; font-size: 0.8em; }
+.text-section .title::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 80px; height: 1px; background: linear-gradient(90deg, transparent, #f5b342, transparent); }
+.text-section p { font-size: 1.08rem; max-width: 900px; margin: 0 auto 1.6rem auto; color: #b8cef0; text-align: justify; letter-spacing: 0.5px; line-height: 2.1; padding: 0 0.5rem; }
+.text-section p i { color: #f5b342; margin-right: 12px; width: 1.8rem; text-align: center; font-size: 0.95rem; }
+.text-section .highlight { color: #f5c542; font-weight: 500; text-shadow: 0 0 30px rgba(245, 197, 66, 0.08); }
+.text-section .divider-line { width: 60px; height: 1px; background: linear-gradient(90deg, #f5b342, transparent); margin: 2rem auto; opacity: 0.3; }
+.grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2rem; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.grid-2col .col { padding: 0 0.5rem; }
+.grid-2col .col h4 { font-size: 1.3rem; font-weight: 400; color: #e8d5a0; margin-bottom: 1rem; letter-spacing: 3px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255, 215, 100, 0.06); padding-bottom: 0.6rem; }
+.grid-2col .col h4 i { color: #f5b342; font-size: 1.1rem; }
+.grid-2col .col p { font-size: 1rem; color: #b0c8ea; text-align: justify; margin: 0 0 1.2rem 0; line-height: 2; padding: 0; }
+.grid-2col .col .badge-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8rem; }
+.badge { display: inline-block; background: rgba(245, 179, 66, 0.07); border: 1px solid rgba(245, 179, 66, 0.12); padding: 0.15rem 1rem; border-radius: 40px; font-size: 0.78rem; color: #ccd9f0; letter-spacing: 1px; transition: all 0.3s ease; }
+.badge i { margin-right: 6px; color: #f5b342; font-size: 0.7rem; }
+.badge:hover { background: rgba(245, 179, 66, 0.15); border-color: rgba(245, 179, 66, 0.3); color: #f0f7ff; }
+.full-width-text { grid-column: 1 / -1; }
+
+/* 瀑布墙 */
+.waterfall-wall { margin: 4rem 1.5rem 0 1.5rem; padding: 2rem 0 1rem 0; border-top: 1px solid rgba(255, 215, 0, 0.06); }
+.waterfall-wall .section-title { font-size: 2rem; font-weight: 300; text-align: center; margin-bottom: 2.5rem; color: #c8dfff; letter-spacing: 8px; }
+.waterfall-wall .section-title i { color: #f5b342; margin: 0 14px; }
+.masonry { display: flex; flex-direction: row; gap: 18px; align-items: stretch; justify-content: center; }
+.masonry-col { display: flex; flex-direction: column; gap: 18px; flex: 1; min-width: 0; }
+.masonry-item { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); transition: transform 0.3s ease, box-shadow 0.4s ease; background: #141f2b; border: 1px solid rgba(255, 200, 100, 0.05); width: 100%; }
+.masonry-item img { display: block; width: 100%; height: auto; object-fit: cover; transition: 0.4s ease; filter: brightness(0.85) contrast(1.05); }
+.masonry-item:hover { transform: scale(1.02); box-shadow: 0 20px 50px rgba(0, 20, 50, 0.8); border-color: rgba(245, 179, 66, 0.2); }
+.masonry-item:hover img { filter: brightness(1.0) contrast(1.1); }
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .grid-2col { grid-template-columns: 1fr; gap: 1.8rem; }
+    .text-section { padding: 2.5rem 1.5rem; }
+    .masonry { flex-direction: column; align-items: center; }
+    .masonry-col { width: 100%; max-width: 400px; }
+}
+@media (max-width: 640px) {
+    .text-section { padding: 1.8rem 1rem; }
+    .text-section p { font-size: 0.95rem; padding: 0; }
+    .waterfall-wall .section-title { font-size: 1.4rem; letter-spacing: 4px; }
+    .grid-2col .col h4 { font-size: 1.1rem; }
+    .masonry { gap: 12px; }
+    .masonry-col { gap: 12px; }
+}
+</style>
+
+</head>
+<body data-nav="projects">
+
+<div id="site-navbar"></div>
+
+<div class="app">
+
+    <div class="video-block">
+        <video autoplay muted loop playsinline>
+            <source src="../04-图片资源/fish_lantern/1.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。
+        </video>
+    </div>
+
+    <!-- ====== 文字区一：鱼灯起源与申遗 ====== -->
+    <div class="text-section" id="textSection1">
+        <div class="title"><i class="fas fa-fish"></i> 鱼灯 · 千年不熄 <i class="fas fa-fish"></i></div>
+
+        <p>
+            <i class="fas fa-history"></i> 婺源鱼灯，古称"太平灯"，肇始于南宋绍兴年间（约公元1131年），距今已逾八百九十载。它诞生于徽州山环水抱的农耕土壤之中，是古徽州先民对天地自然的敬畏与对丰饶生活的期盼所凝结而成的光之图腾。最初，鱼灯是渔民在星江、乐安河上夜航时的引航灯火，后逐渐演变为正月里驱邪纳吉、祈愿风调雨顺的盛大民俗。每一盏鱼灯，都以当地三年以上的老竹篾为骨架，以泾县手工棉纸为肌理，由匠人纯手工扎制、裱糊、彩绘，历经三十六道工序方成。鱼身绘以赤鳞金甲，鱼腹内置松脂烛台，入夜点燃后，鱼灯通体透亮，鱼鳞在火光中若隐若现，仿佛真鱼在水中游弋。
+        </p>
+        <p>
+            <i class="fas fa-scroll"></i> <span class="highlight">世界非遗申遗之路</span> · 2019年，婺源鱼灯作为"徽州民俗"的重要组成部分，被列入国家级非物质文化遗产扩展项目名录。2023年，经国家文旅部遴选，婺源鱼灯与全国其余12项优秀传统文化项目一同，被正式提交至联合国教科文组织，进入人类非物质文化遗产预备名录。2024年至2026年间，联合国教科文组织专家组先后三次赴婺源进行实地考察，对弦高古城鱼灯制作技艺的活态传承、社区参与度、文化原真性进行了全面评估。2026年7月，在摩洛哥拉巴特召开的第20届保护非物质文化遗产政府间委员会会议上，婺源鱼灯以全票通过，正式被列入《人类非物质文化遗产代表作名录》。至此，这项由民间匠人薪火相传八百余年的古老技艺，终于从徽州的青石板巷走向了世界舞台的中心，成为全人类共同珍视的文化瑰宝。
+        </p>
+        <p>
+            <i class="fas fa-archway"></i> 在漫长的申遗过程中，<span class="highlight">弦高古城</span>始终是鱼灯文化最核心的活态传承社区。古城内至今完整保留着明清时期的鱼灯制作工坊七座，传承谱系可追溯至清代道光年间（公元1821年）。以胡氏、程氏、汪氏三大家族为代表的鱼灯匠人群体，至今已传承二十三代，其中最年长的传承人胡旺生老人已八十九岁高龄，从七岁起便跟随祖父学习扎灯技艺，七十年间亲手扎制鱼灯逾万盏。古城内每年正月十三至十八的鱼灯节，是全城最盛大的仪式——千灯巡游的队伍穿行于五里长街，马头墙下、青石板巷中，烛火摇曳的光影与徽派建筑的白墙黛瓦交相辉映，构成一幅流动的"徽州上河图"。
+        </p>
+
+        <div class="divider-line"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 0.5rem;">
+            <span class="badge"><i class="fas fa-fish"></i> 竹篾扎骨</span>
+            <span class="badge"><i class="fas fa-paint-brush"></i> 手工彩绘</span>
+            <span class="badge"><i class="fas fa-fire"></i> 松脂烛火</span>
+            <span class="badge"><i class="fas fa-globe-asia"></i> 世界非遗</span>
+            <span class="badge"><i class="fas fa-calendar-alt"></i> 八百余年</span>
+        </div>
+    </div>
+
+    <!-- ====== 第二段视频 ====== -->
+    <div class="video-block" style="height: 90vh; min-height: 480px; margin-top: 1rem;">
+        <video autoplay muted loop playsinline>
+            <source src="../04-图片资源/fish_lantern/2.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。
+        </video>
+    </div>
+
+    <!-- ====== 文字区二：弦高古城 · 活态传承 ====== -->
+    <div class="text-section" id="textSection2">
+        <div class="title"><i class="fas fa-city"></i> 弦高古城 · 活态传承 <i class="fas fa-city"></i></div>
+
+        <div class="grid-2col">
+            <div class="col">
+                <h4><i class="fas fa-landmark"></i> 千年水驿</h4>
+                <p>弦高古城，位于婺源县中部、星江河畔，始建于唐开元二十八年（公元740年），是徽饶古道上的重要水陆驿站。古城因"弦高"二字得名，取《礼记》"弦歌高诵"之意，自古以来便是文人墨客、商贾行旅的汇聚之地。古城格局完整，至今仍保留着唐代的坊巷肌理、宋代的排水系统、明清的百余栋徽派古宅与七座石拱桥。鱼灯文化深深扎根于古城的日常生活之中——街巷里的每一户人家，几乎都有一套祖传的扎灯工具，每逢鱼灯节，全城男女老少皆参与扎灯、糊灯、点灯、巡游，鱼灯文化早已融入这座古城的血脉之中，成为其不可分割的有机组成部分。2008年，弦高古城被列入国家历史文化名村名录。</p>
+                <div class="badge-group">
+                    <span class="badge"><i class="fas fa-clock"></i> 唐代建城</span>
+                    <span class="badge"><i class="fas fa-water"></i> 徽饶古道</span>
+                    <span class="badge"><i class="fas fa-building"></i> 明清古宅百余栋</span>
+                </div>
+            </div>
+            <div class="col">
+                <h4><i class="fas fa-hands"></i> 传承谱系</h4>
+                <p>鱼灯制作技艺在弦高古城以家族口传身授的方式传承，现存三大主要传承家族——胡氏、程氏、汪氏，均已传承二十代以上。目前古城内活跃的传承人共三十八位，其中最年长者胡旺生（八十九岁）与最年幼者胡晓阳（十四岁）之间，跨越了七十五年的时光，形成了完整的代际梯队。从选竹、劈篾、扎骨、裱糊、彩绘、点睛到最后的装烛、试灯，每一道工序都严格遵循着宋代《梦粱录》中记载的古法。每年鱼灯节前，古城内会进行为期二十天的集中制作，匠人们日夜赶工，在昏暗的油灯下用指尖的触感去丈量每一根竹篾的弧度，用狼毫笔细密地勾勒每一片鱼鳞的纹路。这种近乎虔诚的制作态度，正是鱼灯文化得以延续八百余年的精神密码。</p>
+                <div class="badge-group">
+                    <span class="badge"><i class="fas fa-users"></i> 二十三代传承</span>
+                    <span class="badge"><i class="fas fa-calendar-alt"></i> 正月十三至十八</span>
+                    <span class="badge"><i class="fas fa-star"></i> 三十八位传承人</span>
+                </div>
+            </div>
+            <div class="col full-width-text">
+                <h4><i class="fas fa-rocket"></i> 数字记忆 · 未来之路</h4>
+                <p>2026年成功入选世界非遗名录之后，弦高古城正式启动了"鱼灯文化数字记忆"工程。该项目由联合国教科文组织亚太地区非遗中心提供技术支持，计划在三年内完成对古城内七座古工坊、三百余件鱼灯实物、二百余份匠人口述史的三维数字化采集与归档工作。同时，项目团队正运用虚拟现实（VR）与增强现实（AR）技术，开发"数字鱼灯"沉浸式体验系统，未来用户即便远在千里之外，也可以通过穿戴设备身临其境地参与鱼灯制作、漫游鱼灯巡游的盛大场景。除此之外，古城还在规划建设"鱼灯文化数字博物馆"，运用全息投影技术复原清代鱼灯节的全貌。千年鱼灯，正在数字时代的光影中焕发新的生命，它不再仅仅是青石板巷中摇曳的烛火，更成为连接传统与未来、东方与世界的文化桥梁，向全人类诉说着徽州大地上那段关于光与火、匠与心的永恒故事。</p>
+                <div class="badge-group">
+                    <span class="badge"><i class="fas fa-vr-cardboard"></i> 虚拟现实</span>
+                    <span class="badge"><i class="fas fa-hologram"></i> 全息投影</span>
+                    <span class="badge"><i class="fas fa-cloud"></i> 数字存档</span>
+                    <span class="badge"><i class="fas fa-university"></i> 数字博物馆</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.8rem; color: #8aacd0; font-size: 1rem; letter-spacing: 3px; border-top: 1px solid rgba(255, 215, 100, 0.06); padding-top: 2rem;">
+            <i class="fas fa-quote-left" style="color: #f5b342; margin-right: 12px;"></i> 一盏鱼灯，半部徽州史。八百载薪火相传，光耀古今。
+        </div>
+    </div>
+
+    <!-- ====== 瀑布墙 ====== -->
+    <div class="waterfall-wall">
+        <div class="section-title"><i class="fas fa-images"></i> 鱼灯 · 光影瀑布 <i class="fas fa-images"></i></div>
+        <div class="masonry">
+            <div class="masonry-col">
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯1.jpg" alt="鱼灯巡游" loading="lazy"></div>
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯2.jpg" alt="千灯夜游" loading="lazy"></div>
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯3.jpg" alt="鱼灯细节" loading="lazy"></div>
+            </div>
+            <div class="masonry-col">
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯4.jpg" alt="扎制工坊" loading="lazy"></div>
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯5.jpg" alt="童叟同乐" loading="lazy"></div>
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯6.jpg" alt="河灯倒影" loading="lazy"></div>
+            </div>
+            <div class="masonry-col">
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯7.jpg" alt="古工坊内" loading="lazy"></div>
+                <div class="masonry-item"><img src="../04-图片资源/fish_lantern/鱼灯8.jpg" alt="月下鱼灯" loading="lazy"></div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <audio id="bgMusic" loop preload="auto" style="display:none;">
+        <source src="../04-图片资源/fish_lantern/旧梦观.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../shared.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    // ========== 背景音乐（页面加载时预缓冲，交互后立即播放） ==========
+    var bgAudio = document.getElementById('bgMusic');
+    if (bgAudio) {
+        bgAudio.volume = 0.7;
+        var audioStarted = false;
+        // 页面加载时立即开始缓冲音频
+        bgAudio.preload = 'auto';
+        bgAudio.load();
+        // 浏览器自动播放策略会拒绝，但能触发预缓冲
+        bgAudio.play().catch(function() {});
+        function tryPlayAudio() {
+            if (audioStarted) return;
+            bgAudio.currentTime = 0;
+            bgAudio.play().then(function() { audioStarted = true; }).catch(function() {});
+        }
+        document.addEventListener('click', tryPlayAudio, { once: false });
+        document.addEventListener('touchstart', tryPlayAudio, { once: false });
+    }
+
+    // ========== 鼠标跟随变亮 ==========
+    var selectors=['.text-section p','.text-section .title','.text-section .col h4','.text-section .col p','.text-section .full-width-text p','.text-section .badge','.text-section .highlight','.grid-2col .col p','.grid-2col .col h4','.waterfall-wall .section-title','.waterfall-wall .section-title i'];
+    var allElements=document.querySelectorAll(selectors.join(','));
+    var originalColors=new Map();
+    allElements.forEach(function(el){var computed=getComputedStyle(el);originalColors.set(el,computed.color);});
+    document.addEventListener('mousemove',function(e){var mouseX=e.clientX;var mouseY=e.clientY;allElements.forEach(function(el){var rect=el.getBoundingClientRect();var cx=rect.left+rect.width/2;var cy=rect.top+rect.height/2;var dist=Math.sqrt((mouseX-cx)**2+(mouseY-cy)**2);var maxDist=Math.max(window.innerWidth,window.innerHeight)*0.4;var normalized=Math.max(0,Math.min(1,1-dist/maxDist));var brightness=0.2+normalized*1.6;var original=originalColors.get(el);if(original){var temp=document.createElement('div');temp.style.color=original;document.body.appendChild(temp);var computedTemp=getComputedStyle(temp);var rgb=computedTemp.color;document.body.removeChild(temp);var match=rgb.match(/\d+/g);if(match){var r=Math.min(255,Math.round(parseInt(match[0])*brightness));var g=Math.min(255,Math.round(parseInt(match[1])*brightness));var b=Math.min(255,Math.round(parseInt(match[2])*brightness));el.style.color='rgb('+r+', '+g+', '+b+')';if(brightness>0.85){el.style.textShadow='0 0 40px rgba(245, 197, 66, '+((brightness-0.85)*0.7)+')';}else{el.style.textShadow='none';}}}});});
+    document.addEventListener('mouseleave',function(){allElements.forEach(function(el){var original=originalColors.get(el);if(original){el.style.color=original;el.style.textShadow='none';}});});
+})();
+</script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

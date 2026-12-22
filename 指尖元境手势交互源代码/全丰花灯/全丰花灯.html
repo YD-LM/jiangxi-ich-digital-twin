@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>全丰花灯 · 手势推拉</title>
+<style>
+  :root{
+    --bg:#070b0f; --ink:#f4efe6; --push:#f3c6d6; --pull:#7fd1c1; --line:rgba(244,239,230,.14); --dim:rgba(244,239,230,.32); --err:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg)}
+  body{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif; color:var(--ink); height:100%;
+    display:flex; flex-direction:column; align-items:center;
+    background:
+      radial-gradient(1200px 700px at 50% 6%,rgba(127,209,193,.10),transparent 60%),
+      radial-gradient(900px 600px at 50% 102%,rgba(243,198,214,.07),transparent 55%),
+      var(--bg);
+  }
+  .title{ margin-top:3.2vh; font-size:clamp(22px,3.4vw,40px); font-weight:600; letter-spacing:.3em; text-indent:.3em;
+    background:linear-gradient(90deg,var(--ink),var(--pull),var(--push),var(--ink));
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 30px rgba(127,209,193,.18); }
+  .subtitle{ margin-top:.8vh; font-size:clamp(12px,1.5vw,16px); letter-spacing:.16em; color:var(--dim); text-align:center; line-height:1.7 }
+  .stage{ flex:1; width:100%; position:relative; display:flex; align-items:center; justify-content:center; padding:3vh 4vw; }
+  .mainvid{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    max-width:100%; max-height:100%; width:auto; height:auto; border-radius:14px; background:#000;
+    opacity:0; transition:opacity .35s, transform .08s linear; transform-origin:center center; pointer-events:none;
+    box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6);
+  }
+  .mainvid.show{ opacity:1 }
+  .annos{ position:fixed; bottom:5vh; left:0; right:0; display:flex; justify-content:space-between; padding:0 6vw; pointer-events:none; }
+  .anno{ font-size:clamp(13px,1.5vw,19px); letter-spacing:.14em; padding:10px 22px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); transition:.35s; backdrop-filter:blur(4px); text-align:center; }
+  .anno.push.active{ color:var(--push); border-color:rgba(243,198,214,.6); box-shadow:0 0 30px rgba(243,198,214,.35); text-shadow:0 0 18px rgba(243,198,214,.5) }
+  .anno.pull.active{ color:var(--pull); border-color:rgba(127,209,193,.6); box-shadow:0 0 30px rgba(127,209,193,.35); text-shadow:0 0 18px rgba(127,209,193,.5) }
+  .startcue{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:rgba(7,11,15,.35); backdrop-filter:blur(2px); z-index:5; flex-direction:column; gap:18px; }
+  .ring{ width:90px; height:90px; border-radius:50%; border:1px solid rgba(127,209,193,.35); position:relative }
+  .ring::after{ content:""; position:absolute; inset:-1px; border-radius:50%; border:1px solid var(--pull); animation:pulse 2s ease-out infinite }
+  .ring::before{ content:""; position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:var(--pull); box-shadow:0 0 20px var(--pull) }
+  .startcue .tip{ font-size:14px; letter-spacing:.2em; color:var(--dim); text-align:center; padding:0 10px; line-height:1.8 }
+  @keyframes pulse{ 0%{transform:scale(.9);opacity:.7} 100%{transform:scale(1.9);opacity:0} }
+  .started .startcue{ display:none }
+  #cam{ position:fixed; left:-99999px; top:0; width:640px; height:480px; opacity:0; pointer-events:none; }
+  .pip{ position:fixed; right:20px; bottom:calc(5vh + 4px); width:280px; z-index:8; border-radius:14px; overflow:hidden;
+    border:1px solid rgba(127,209,193,.35); box-shadow:0 12px 40px rgba(0,0,0,.5); background:#000; cursor:pointer; }
+  .pip canvas{ display:block; width:100%; height:auto; background:#0a0f14 }
+  .pip .pipbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 11px; background:rgba(7,11,15,.9); font-size:12px; letter-spacing:.03em; }
+  .pip .st{ color:var(--dim); word-break:break-all }
+  .pip .st.ok{ color:var(--pull) }
+  .pip .st.err{ color:var(--err) }
+  .pip .right{ display:flex; align-items:center; gap:8px }
+  .pip .depth{ width:70px; height:8px; border-radius:999px; background:rgba(244,239,230,.12); overflow:hidden; position:relative }
+  .pip .depth i{ position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; transition:left .12s; }
+  .pip .gesture{ font-weight:600; white-space:nowrap }
+  .pip .gesture.push{ color:var(--push) }
+  .pip .gesture.pull{ color:var(--pull) }
+  .framenote{ position:fixed; top:0; left:0; right:0; z-index:20; display:none; background:rgba(243,198,214,.14);
+    border-bottom:1px solid rgba(243,198,214,.4); color:var(--ink); font-size:13px; text-align:center; padding:9px 14px; }
+  .framenote a{ color:var(--push); text-decoration:underline }
+  .diag{ position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:30; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:96vw; }
+  .diag .chip{ font-size:11px; letter-spacing:.04em; padding:5px 10px; border-radius:999px; border:1px solid var(--line); color:var(--dim); background:rgba(7,11,15,.7) }
+  .diag .chip.ok{ color:var(--pull); border-color:rgba(127,209,193,.5) }
+  .diag .chip.bad{ color:var(--err); border-color:rgba(248,113,113,.5) }
+  .diag .chip.wait{ color:#e8c878; border-color:rgba(232,200,120,.5) }
+  .errbox{ position:fixed; left:10px; right:10px; bottom:calc(5vh + 64px); z-index:40; display:none;
+    background:rgba(40,12,12,.95); border:1px solid rgba(248,113,113,.6); color:#ffd9d9; font-size:13px;
+    line-height:1.5; padding:12px 14px; border-radius:10px; white-space:pre-wrap; }
+  @media (max-width:640px){ .pip{ width:180px; right:12px; bottom:calc(5vh + 60px) } }
+</style>
+</head>
+<body>
+  <div class="title">全丰花灯</div>
+  <div class="subtitle">五指张开 · 向前推播放并推进画面 · 向后退播放并缩小画面</div>
+
+  <div class="diag" id="diag">
+    <span class="chip wait" id="dMod">模块 加载中…</span>
+    <span class="chip wait" id="dWasm">WASM 等待</span>
+    <span class="chip wait" id="dModel">模型 等待</span>
+    <span class="chip wait" id="dCam">摄像头 等待</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <video id="videoPush" class="mainvid show" src="assets/video1.mp4" playsinline preload="auto"></video>
+    <video id="videoPull" class="mainvid" src="assets/video2.mp4" playsinline preload="auto"></video>
+    <div class="startcue" id="startcue">
+      <div class="ring"></div>
+      <div class="tip">点击屏幕开启摄像头（请允许摄像头权限）<br/>张开五指：向前推 → 画面推进 ｜ 向后退 → 画面缩小</div>
+    </div>
+  </div>
+
+  <div class="annos">
+    <div class="anno push" id="annoPush">手向前 · 画面推进</div>
+    <div class="anno pull" id="annoPull">手向后 · 画面缩小</div>
+  </div>
+
+  <div class="framenote" id="framenote">当前在预览框内，摄像头可能被禁用。请 <a id="openNew" href="#" target="_blank">在新标签页打开</a> 后再点开启。</div>
+
+  <div class="pip" id="pip">
+    <canvas id="pipCanvas" width="320" height="240"></canvas>
+    <div class="pipbar">
+      <span class="st" id="pipStatus">点击画面开启摄像头</span>
+      <span class="right">
+        <span class="depth"><i id="pipDepth"></i></span>
+        <span class="gesture" id="pipGesture">—</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="errbox" id="errbox"></div>
+
+  <video id="cam" playsinline muted></video>
+
+<script>
+  window.__moduleLoaded = false;
+  function showErr(m){
+    var b = document.getElementById('errbox');
+    if(b){ b.style.display = 'block'; b.textContent = '⚠ 错误：' + m; }
+    console.error('[全丰花灯]', m);
+  }
+  function setChip(id, text, cls){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.textContent = text;
+    el.className = 'chip ' + (cls||'wait');
+  }
+  window.addEventListener('error', function(e){
+    var msg = e.message || (e.error && e.error.message) || '脚本错误';
+    if(e.filename) msg += '  @ ' + e.filename + ':' + (e.lineno||'?');
+    showErr(msg);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e.reason; showErr('Promise 未处理: ' + ((r && (r.message||r)) || r));
+  });
+  setTimeout(function(){
+    if(!window.__moduleLoaded){
+      showErr('主程序模块未能加载（4 秒超时）。最常见原因：① 用 file:// 双击打开（摄像头与模块都会被禁），请改为在浏览器地址栏打开 http://127.0.0.1:8000/ ；② 网络不通，无法加载 MediaPipe CDN（需要联网）。');
+    }
+  }, 4000);
+  if(window.self !== window.top){
+    var fn = document.getElementById('framenote');
+    if(fn) fn.style.display = 'block';
+    var ol = document.getElementById('openNew');
+    if(ol) ol.href = window.location.href;
+  }
+</script>
+
+<script type="module">
+import { HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs";
+window.__moduleLoaded = true;
+setChip('dMod', '模块 ✓', 'ok');
+
+const WASM_URL  = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm";
+const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+const stage     = document.getElementById('stage');
+const videoPush = document.getElementById('videoPush');
+const videoPull = document.getElementById('videoPull');
+const annoPush  = document.getElementById('annoPush');
+const annoPull  = document.getElementById('annoPull');
+const pipCanvas = document.getElementById('pipCanvas');
+const pipCtx    = pipCanvas.getContext('2d');
+const pipStatus = document.getElementById('pipStatus');
+const pipGesture= document.getElementById('pipGesture');
+const pipDepth  = document.getElementById('pipDepth');
+const camEl     = document.getElementById('cam');
+
+let handLandmarker = null, stream = null, currentDir = 'idle', lastTs = 0, modelReady = false;
+let activeVideo = videoPush;
+
+// 深度估计：用「手掌表观尺寸」= 腕(0) 到 中指掌关节(9) 的距离。
+// 只随手离镜头远近变化，不受“是否张开手指”影响，因此张指不会被误判成前推。
+let baseline = 0;      // 缓慢漂移的基准尺寸
+let curFast = 0;       // 快速平滑后的当前尺寸
+let noHandSince = 0;   // 最后一次检测到手的时间
+let wasOpen = false;   // 上一帧是否五指张开
+
+const PUSH_RATIO = 1.18; // 当前尺寸 > 基准 * 1.18 → 向前推（画面推进）
+const PULL_RATIO = 0.85; // 当前尺寸 < 基准 * 0.85 → 向后拉（画面缩小）
+
+function setStatus(txt, cls){ pipStatus.textContent = txt; pipStatus.className = 'st' + (cls?(' '+cls):''); }
+
+async function initModel(){
+  if(modelReady) return;
+  setStatus('加载识别模型…');
+  setChip('dWasm', 'WASM 加载中…', 'wait');
+  const fileset = await FilesetResolver.forVisionTasks(WASM_URL);
+  setChip('dWasm', 'WASM ✓', 'ok');
+  const common = { runningMode:"VIDEO", numHands:1,
+    minHandDetectionConfidence:0.5, minHandPresenceConfidence:0.5, minTrackingConfidence:0.5 };
+  try{
+    handLandmarker = await HandLandmarker.createFromOptions(fileset,
+      { baseOptions:{ modelAssetPath:MODEL_URL, delegate:"GPU" }, ...common });
+  }catch(e){
+    console.warn('GPU delegate failed, fallback CPU:', e);
+    handLandmarker = await HandLandmarker.createFromOptions(fileset,
+      { baseOptions:{ modelAssetPath:MODEL_URL, delegate:"CPU" }, ...common });
+  }
+  modelReady = true;
+  setChip('dModel', '模型 ✓', 'ok');
+}
+
+async function startCamera(){
+  if(stream) return;
+  setStatus('请求摄像头权限…');
+  try{ stream = await navigator.mediaDevices.getUserMedia({ video:{ width:640, height:480, facingMode:'user' }, audio:false }); }
+  catch(err){
+    let msg = '摄像头开启失败：' + err.name;
+    if(err.name === 'NotAllowedError') msg = '摄像头权限被拒绝，请在地址栏允许摄像头后刷新';
+    else if(err.name === 'NotFoundError') msg = '未找到摄像头设备';
+    else if(err.name === 'NotReadableError') msg = '摄像头被其他程序占用，请关闭其他用摄像头的软件';
+    setChip('dCam', '摄像头 ✗', 'bad'); setStatus(msg, 'err'); console.error(err); return;
+  }
+  camEl.srcObject = stream;
+  try{ await camEl.play(); }catch(e){ console.warn('cam play:', e); }
+  stage.classList.add('started');
+  setChip('dCam', '摄像头 ✓', 'ok');
+  try{ await initModel(); }catch(e){ setChip('dModel','模型 ✗','bad'); setStatus('模型加载失败：' + (e.message||e), 'err'); console.error(e); return; }
+  setStatus('识别中', 'ok');
+  detectLoop();
+}
+
+const HAND_CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+// 手掌表观尺寸：腕(0) → 中指掌关节(9)
+function palmMetric(lm){ const a=lm[0], b=lm[9]; return Math.hypot(a.x-b.x, a.y-b.y); }
+
+// 五指是否张开：每根手指“指尖到腕的距离”明显大于其“掌关节到腕的距离” → 该指伸直
+function fingerState(lm){
+  const d = (i,j)=>Math.hypot(lm[i].x-lm[j].x, lm[i].y-lm[j].y);
+  const tips  = [4, 8, 12, 16, 20];
+  const mcps  = [2, 5,  9, 13, 17];
+  const open = tips.map((t,i)=> d(t,0) > d(mcps[i],0) * 1.08);
+  const count = open.filter(Boolean).length;
+  return { open, count, allOpen: count === 5 };
+}
+
+// 由深度比值计算画面缩放：手越近(ratio>1)越大（画面推进），越远(ratio<1)越小（画面缩小）
+function zoomScale(ratio){
+  const s = 1 + (ratio - 1) * 1.6;
+  return Math.max(0.65, Math.min(1.9, s));
+}
+
+function detectLoop(){
+  if(!handLandmarker || camEl.readyState < 2){ requestAnimationFrame(detectLoop); return; }
+  let ts = performance.now(); if(ts <= lastTs) ts = lastTs + 1; lastTs = ts;
+  let hands = [];
+  try{ const res = handLandmarker.detectForVideo(camEl, ts); hands = res.landmarks || []; }
+  catch(e){ console.warn('detect error:', e); }
+  decideDepth(hands);
+  requestAnimationFrame(detectLoop);
+}
+
+function decideDepth(hands){
+  const now = performance.now();
+  if(hands.length === 0){
+    wasOpen = false;
+    if(noHandSince === 0) noHandSince = now;
+    if(now - noHandSince > 1200 && currentDir !== 'idle') applyDirection('idle');
+    setStatus('识别中 · 未见手', 'ok');
+    drawPip([], 1, null);
+    return;
+  }
+  noHandSince = 0;
+
+  // 取最靠前（手掌表观最大）的那只手
+  let lm = hands[0];
+  for(const h of hands){ if(palmMetric(h) > palmMetric(lm)) lm = h; }
+
+  const metric = palmMetric(lm);
+  const fs = fingerState(lm);
+
+  // 未张开五指：不触发，回到待机
+  if(!fs.allOpen){
+    wasOpen = false;
+    if(currentDir !== 'idle') applyDirection('idle');
+    setStatus('请张开五指（已伸 ' + fs.count + '/5）', 'ok');
+    drawPip(hands, 1, fs);
+    return;
+  }
+
+  // 刚张开五指：以当前距离为基准起步，避免从“合拢”到“张开”时的跳变误判
+  if(!wasOpen){ baseline = metric; curFast = metric; }
+  wasOpen = true;
+
+  baseline = baseline * 0.985 + metric * 0.015;  // 慢速基准，跟随远近缓慢漂移
+  curFast  = curFast  * 0.6   + metric * 0.4;    // 快速平滑
+  const ratio = curFast / (baseline || 1e-6);
+
+  const norm = Math.max(0, Math.min(1, 0.5 + (ratio - 1) * 1.6));
+  pipDepth.style.left = (norm * 100) + '%';
+
+  // 实时缩放（手向前 → 画面推进放大；手向后 → 画面缩小）
+  activeVideo.style.transform = 'translate(-50%,-50%) scale(' + zoomScale(ratio).toFixed(3) + ')';
+
+  let dir;
+  if(ratio > PUSH_RATIO) dir = 'push';
+  else if(ratio < PULL_RATIO) dir = 'pull';
+  else dir = (currentDir === 'idle') ? 'push' : currentDir;
+
+  applyDirection(dir);
+  drawPip(hands, ratio, fs);
+  setStatus('五指张开 · 手距 ' + ratio.toFixed(2) + (dir==='push'?'（前推·画面推进）':dir==='pull'?'（后拉·画面缩小）':''), 'ok');
+}
+
+function applyDirection(dir){
+  if(dir === currentDir) return;
+  currentDir = dir;
+  annoPush.classList.toggle('active',  dir === 'push');
+  annoPull.classList.toggle('active',  dir === 'pull');
+  pipGesture.className = 'gesture' + (dir==='push'?' push':dir==='pull'?' pull':'');
+  pipGesture.textContent = dir==='push'?'▶ 前推 · 画面推进':dir==='pull'?'◀ 后拉 · 画面缩小':'⏸';
+
+  if(dir === 'push'){
+    activeVideo = videoPush; showVideo(videoPush); playFromStartIfEnded(videoPush); videoPull.pause();
+  } else if(dir === 'pull'){
+    activeVideo = videoPull; showVideo(videoPull); playFromStartIfEnded(videoPull); videoPush.pause();
+  } else {
+    videoPush.pause(); videoPull.pause();
+    activeVideo.style.transform = 'translate(-50%,-50%) scale(1)';
+  }
+}
+function showVideo(v){ videoPush.classList.toggle('show', v===videoPush); videoPull.classList.toggle('show', v===videoPull); }
+function playFromStartIfEnded(v){ if(v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) v.currentTime = 0; v.play().catch(()=>{}); }
+
+function drawPip(hands, ratio, fs){
+  const W = pipCanvas.width, H = pipCanvas.height;
+  pipCtx.save(); pipCtx.clearRect(0,0,W,H); pipCtx.translate(W,0); pipCtx.scale(-1,1);
+  if(camEl.readyState >= 2) pipCtx.drawImage(camEl,0,0,W,H);
+  pipCtx.restore();
+  const px = p => (1 - p.x) * W, py = p => p.y * H;
+  hands.forEach((lm)=>{
+    let col = '#cfd6dd';
+    if(fs && fs.allOpen) col = ratio > PUSH_RATIO ? '#f3c6d6' : ratio < PULL_RATIO ? '#7fd1c1' : '#cfd6dd';
+    pipCtx.strokeStyle = col; pipCtx.lineWidth = 2;
+    for(const [a,b] of HAND_CONN){ pipCtx.beginPath(); pipCtx.moveTo(px(lm[a]),py(lm[a])); pipCtx.lineTo(px(lm[b]),py(lm[b])); pipCtx.stroke(); }
+    pipCtx.fillStyle = col;
+    for(const p of lm){ pipCtx.beginPath(); pipCtx.arc(px(p),py(p),2.6,0,Math.PI*2); pipCtx.fill(); }
+  });
+}
+
+stage.addEventListener('click', startCamera);
+document.getElementById('pip').addEventListener('click', startCamera);
+document.addEventListener('click', startCamera);
+
+initModel().catch(e=>{ setChip('dModel','模型 ✗','bad'); setStatus('模型预加载失败：' + (e.message||e), 'err'); console.error(e); });
+</script>
+</body>
+</html>

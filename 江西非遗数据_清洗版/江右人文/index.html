@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江右人文 · 山河印记 · 非遗匠心</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: #1c150e;
+    font-family: 'Georgia', 'Noto Serif SC', serif;
+    overflow: hidden;
+  }
+
+  /* 全屏图片舞台 */
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2a2016 0%, #150f09 100%);
+  }
+
+  .bookshelf-container {
+    position: relative;
+    line-height: 0;
+    animation: fadeIn 1.2s ease;
+  }
+
+  .bookshelf-img {
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+
+  .header {
+    position: fixed;
+    top: max(76px, 9vh);
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+    animation: fadeInDown 1.2s ease;
+  }
+  .header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: #f3e6cc;
+    letter-spacing: 12px;
+    text-indent: 12px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7), 0 0 30px rgba(180,140,80,0.4);
+  }
+  .header p {
+    margin-top: 12px;
+    color: #d8c39c;
+    font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+    letter-spacing: 6px;
+    text-indent: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+
+  .hotspot {
+    position: absolute;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+    z-index: 10;
+  }
+  .hotspot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(255,215,120,0);
+    transition: background 0.35s ease;
+    pointer-events: none;
+  }
+  .hotspot:hover::before {
+    background: rgba(255,215,120,0.22);
+    box-shadow: inset 0 0 20px rgba(200,160,80,0.15), 0 0 18px rgba(200,160,80,0.25);
+  }
+  .hotspot:hover { transform: scale(1.03); z-index: 11; }
+
+  .hotspot .label {
+    position: absolute;
+    bottom: -34px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    white-space: nowrap;
+    background: rgba(60,45,28,0.9);
+    color: #f3e6cc;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+  .hotspot:hover .label { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(220,180,100,0.4); }
+    70% { box-shadow: 0 0 0 16px rgba(220,180,100,0); }
+    100% { box-shadow: 0 0 0 0 rgba(220,180,100,0); }
+  }
+  .hotspot.pulse { animation: pulse-ring 2.6s infinite; }
+  .hotspot.pulse.d2 { animation-delay: 0.9s; }
+  .hotspot.pulse.d3 { animation-delay: 1.8s; }
+  .hotspot.pulse.d4 { animation-delay: 2.4s; }
+  .hotspot.pulse.d5 { animation-delay: 2.1s; }
+  .hotspot.pulse.d6 { animation-delay: 2.7s; }
+
+  .zone-1 { top: 0%;   left: 0.5%; width: 22%; height: 24%; }
+  .zone-2 { top: 0%;   left: 26%;  width: 32%; height: 20%; }
+  /* 卷三：底部散落书堆（正方形，偏中右） */
+  .zone-3 { top: 74%;  left: 46%; width: 22%; height: 22%; }
+  /* 卷四：左侧书脊 */
+  .zone-4 { top: 25%;  left: -1%; width: 12%; height: 40%; }
+  /* 卷五(黄庭坚) + 卷六(宋应星) 中部区：上下范围切割（更方的块，再下移一点点） */
+  .zone-5a { top: 42%; left: 16%; width: 40%; height: 16%; }
+  .zone-5b { top: 58%; left: 16%; width: 40%; height: 16%; }
+
+  /* ====== 视频弹窗：与书架图片同尺寸（全屏 contain） ====== */
+  .video-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0d0a06;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  .video-overlay.active { opacity: 1; visibility: visible; }
+
+  .video-modal {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+
+  /* 视频退出：缩小成「小书」，与人物页放大无缝衔接 */
+  .video-modal.shrink {
+    animation: videoShrink .8s cubic-bezier(.55,.085,.3,.95) forwards;
+  }
+  @keyframes videoShrink {
+    0%   { transform: scale(1);   border-radius: 0; }
+    60%  { transform: scale(.22); border-radius: 10px; }
+    100% { transform: scale(.05); border-radius: 16px; }
+  }
+
+  .video-modal video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    display: block;
+  }
+
+  #player::-webkit-media-controls { display: none !important; }
+  #player::-webkit-media-controls-enclosure { display: none !important; }
+  #player::-webkit-media-controls-panel { display: none !important; }
+  #player::-webkit-media-controls-start-playback-button { display: none !important; }
+
+  .close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: rgba(255,255,255,0.16);
+    color: #f3e6cc;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    line-height: 1;
+    z-index: 1001;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg) scale(1.1); }
+
+  .video-title {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f3e6cc;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    z-index: 1001;
+  }
+
+  .skip-hint {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(243,230,204,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    z-index: 1001;
+    pointer-events: none;
+  }
+
+  .footer-hint {
+    position: fixed;
+    bottom: 3vh;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #cbb388;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    z-index: 20;
+    pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    animation: fadeIn 1.2s ease 0.6s both;
+  }
+  .footer-hint span { display: inline-block; animation: gentleBounce 2s ease-in-out infinite; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes gentleBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+</style>
+<link rel="stylesheet" href="../shared-nav.css" />
+</head>
+<body data-nav="jiangyou">
+  <div id="site-navbar"></div>
+
+<div class="header">
+  <h1>江右人文</h1>
+  <p>山河印记 · 非遗匠心</p>
+</div>
+
+<div class="stage">
+  <div class="bookshelf-container">
+    <img src="bookshelf.jpg" alt="书架" class="bookshelf-img">
+
+    <!-- 热区1：左上竖排书籍 → 陶渊明 -->
+    <div class="hotspot zone-1 pulse" data-video="video2.mp4" data-title="卷一 · 陶渊明与江西" data-next="taoyuanming.html">
+      <span class="label">卷一 · 陶渊明</span>
+    </div>
+
+    <!-- 热区2：与卷五交换位置 → 汤显祖（卷二） -->
+    <div class="hotspot zone-2 pulse d2" data-video="video5.mp4" data-title="卷二 · 汤显祖与江西" data-next="tangxianzu.html">
+      <span class="label">卷二 · 汤显祖</span>
+    </div>
+
+    <!-- 热区3：底部散落书堆 → 徐霞客（识别范围已缩小） -->
+    <div class="hotspot zone-3 pulse d3" data-video="video3.mp4" data-title="卷三 · 徐霞客与江西" data-next="xuxiake.html">
+      <span class="label">卷三 · 徐霞客</span>
+    </div>
+
+    <!-- 热区4：左侧书脊 → 欧阳修 -->
+    <div class="hotspot zone-4 pulse d4" data-video="video4.mp4" data-title="卷四 · 欧阳修与江西" data-next="ouyangxiu.html">
+      <span class="label">卷四 · 欧阳修</span>
+    </div>
+
+    <!-- 卷五(黄庭坚)+卷六(宋应星) 中部区：上下范围切割 -->
+    <!-- 卷五 · 黄庭坚（上半，播放 video1） -->
+    <div class="hotspot zone-5a pulse d5" data-video="video1.mp4" data-title="卷五 · 黄庭坚与江西" data-next="huangtingjian.html">
+      <span class="label">卷五 · 黄庭坚</span>
+    </div>
+    <!-- 卷六 · 宋应星（下半，播放 video6） -->
+    <div class="hotspot zone-5b pulse d6" data-video="video6.mp4" data-title="卷六 · 宋应星与江西" data-next="songyingxing.html">
+      <span class="label">卷六 · 宋应星</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer-hint">
+  <span>👆 轻触书架不同区域，开启山河印记与非遗匠心的影像旅程</span>
+</div>
+
+<!-- 视频弹窗（与图片同尺寸，全屏 contain，不放大） -->
+<div class="video-overlay" id="videoOverlay">
+  <div class="video-modal" id="videoModal">
+    <button class="close-btn" id="closeBtn" title="关闭">&times;</button>
+    <div class="video-title" id="videoTitle"></div>
+    <video autoplay playsinline id="player" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+    <div class="skip-hint" id="skipHint">播放结束后视频将缩放融入图文页 · 点击右上角可退出</div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('videoOverlay');
+  const videoModal = document.getElementById('videoModal');
+  const player = document.getElementById('player');
+  const closeBtn = document.getElementById('closeBtn');
+  const titleEl = document.getElementById('videoTitle');
+  const hotspots = document.querySelectorAll('.hotspot');
+
+  let nextPage = '';
+  let navigating = false;
+
+  hotspots.forEach(zone => {
+    zone.addEventListener('click', () => {
+      const src = zone.dataset.video;
+      const title = zone.dataset.title || '';
+      nextPage = zone.dataset.next || '';
+      navigating = false;
+      player.src = src;
+      titleEl.textContent = title;
+      overlay.classList.add('active');
+      // 进入视频：无任何特效，直接播放
+      setTimeout(() => { player.play().catch(() => {}); }, 350);
+    });
+  });
+
+  function closeVideo() {
+    overlay.classList.remove('active');
+    videoModal.classList.remove('shrink');
+    player.pause();
+    player.currentTime = 0;
+    setTimeout(() => { if (!overlay.classList.contains('active')) player.src = ''; }, 500);
+  }
+
+  // 视频播完 → 视频缩小成「小书」，无缝衔接人物页放大展开
+  player.addEventListener('ended', () => {
+    if (navigating || !nextPage) { closeVideo(); return; }
+    navigating = true;
+    videoModal.classList.add('shrink');
+    setTimeout(() => { window.location.href = nextPage; }, 800);
+  });
+
+  closeBtn.addEventListener('click', closeVideo);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) closeVideo();
+  });
+</script>
+
+<script src="../shared-nav.js"></script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

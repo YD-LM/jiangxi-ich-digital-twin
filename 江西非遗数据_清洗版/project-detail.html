@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗项目详情 - 江西文脉</title>
+  <link rel="stylesheet" href="shared-nav.css">
+  <style>
+    :root {
+      --ink: #172d2b;
+      --muted: #617674;
+      --accent: #9f2222;
+      --paper: #f5f7f5;
+      --line: rgba(23, 45, 43, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .detail-status {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 96px 24px 40px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .detail-status[hidden] { display: none; }
+    .detail-page[hidden] { display: none; }
+    .detail-hero {
+      position: relative;
+      height: clamp(420px, 62vh, 720px);
+      min-height: 420px;
+      overflow: hidden;
+      background: #102321;
+    }
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .detail-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 20, 19, 0.82) 0%, rgba(7, 20, 19, 0.45) 42%, rgba(7, 20, 19, 0.08) 72%), linear-gradient(0deg, rgba(7, 20, 19, 0.5), transparent 45%);
+    }
+    .hero-content {
+      position: absolute;
+      left: max(7vw, 32px);
+      bottom: 13%;
+      z-index: 1;
+      max-width: 680px;
+      color: #fff;
+    }
+    .hero-kicker {
+      margin: 0 0 14px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+      letter-spacing: 4px;
+    }
+    .hero-content h1 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+      font-size: clamp(40px, 6vw, 78px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: 4px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+    }
+    .meta-list span { white-space: nowrap; }
+    .detail-content {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 64px 0 88px;
+    }
+    .content-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .content-heading::before {
+      content: "";
+      width: 4px;
+      height: 34px;
+      background: var(--accent);
+    }
+    .content-heading h2 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+    .project-description {
+      margin: 0;
+      color: #304543;
+      font-size: 17px;
+      line-height: 2;
+      text-align: justify;
+      white-space: pre-line;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 42px;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 3px;
+    }
+    @media (max-width: 768px) {
+      .detail-hero { height: 66vh; min-height: 500px; }
+      .hero-content { left: 24px; right: 24px; bottom: 12%; }
+      .hero-content h1 { font-size: 42px; letter-spacing: 2px; }
+      .detail-content { width: min(100% - 36px, 1080px); padding: 46px 0 64px; }
+      .project-description { font-size: 16px; line-height: 1.9; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+  <main>
+    <div class="detail-status" id="detailStatus">正在加载项目资料...</div>
+    <article class="detail-page" id="detailPage" hidden>
+      <section class="detail-hero">
+        <img id="projectImage" alt="">
+        <div class="hero-content">
+          <p class="hero-kicker">江西省非物质文化遗产</p>
+          <h1 id="projectName"></h1>
+          <div class="meta-list" id="projectMeta"></div>
+        </div>
+      </section>
+      <section class="detail-content">
+        <div class="content-heading"><h2>项目简介</h2></div>
+        <p class="project-description" id="projectDescription"></p>
+        <a class="back-link" href="projects.html">返回非遗名录</a>
+      </section>
+    </article>
+  </main>
+  <script src="shared-nav.js"></script>
+  <script>
+    (function () {
+      var statusElement = document.getElementById('detailStatus');
+      var pageElement = document.getElementById('detailPage');
+      var projectId = new URLSearchParams(window.location.search).get('id');
+
+      function cleanImageName(name) {
+        return name.replace(/[、\/\\:\*?"<>|\s]/g, '');
+      }
+
+      function addMeta(label, value) {
+        if (!value) return;
+        var item = document.createElement('span');
+        item.textContent = label + '：' + value;
+        document.getElementById('projectMeta').appendChild(item);
+      }
+
+      function renderProject(project) {
+        var name = project['名称'] || '未命名项目';
+        document.title = name + ' - 江西文脉';
+        document.getElementById('projectName').textContent = name;
+        document.getElementById('projectDescription').textContent = project['简介'] || '暂无项目简介。';
+
+        addMeta('级别', project['级别']);
+        addMeta('类别', project['类别']);
+        addMeta('城市', project['城市']);
+        addMeta('批次', project['批次']);
+        addMeta('申报单位', project['申报单位']);
+
+        var image = document.getElementById('projectImage');
+        image.src = '04-图片资源/img/' + encodeURIComponent(cleanImageName(name)) + '.jpg';
+        image.alt = name;
+        image.onerror = function () {
+          this.style.display = 'none';
+        };
+
+        statusElement.hidden = true;
+        pageElement.hidden = false;
+      }
+
+      if (!projectId) {
+        statusElement.textContent = '缺少项目 ID，无法加载详情。';
+        return;
+      }
+
+      var requestController = new AbortController();
+      var requestTimeoutId = window.setTimeout(function () {
+        requestController.abort();
+      }, 10000);
+
+      fetch('01-非遗项目/江西省全部非遗项目.json', {
+        signal: requestController.signal
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('项目数据加载失败');
+          return response.json();
+        })
+        .then(function (projects) {
+          var project = projects.find(function (item) {
+            return String(item.id) === projectId;
+          });
+          if (!project) throw new Error('未找到对应的非遗项目');
+          renderProject(project);
+        })
+        .catch(function (error) {
+          var message = error.name === 'AbortError'
+            ? '项目数据加载超时，请刷新页面重试'
+            : error.message;
+          statusElement.textContent = message + '。';
+        })
+        .finally(function () {
+          window.clearTimeout(requestTimeoutId);
+        });
+    })();
+  </script>
+</body>
+</html>

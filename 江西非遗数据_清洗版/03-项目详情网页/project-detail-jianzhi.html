@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>瑞昌剪纸 · 非遗红纸剪裁</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    background: #f7efe1;
+    color: #3a1414;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ===== 顶部全屏视频 ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #d2342f 0%, #b81f24 45%, #8c1318 100%);
+  }
+  .hero::after {
+    /* 红白纹理兜底：即使没有视频也能呈现剪纸质感 */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 14px, transparent 14px 28px),
+      radial-gradient(circle at 50% 38%, rgba(255,255,255,0.10), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    pointer-events: none;          /* 不拦截滑动 */
+  }
+  /* 彻底隐藏原生控件 / 进度条 */
+  .hero-video::-webkit-media-controls,
+  .hero-video::-webkit-media-controls-panel,
+  .hero-video::-webkit-media-controls-play-button,
+  .hero-video::-webkit-media-controls-timeline,
+  .hero-video::-webkit-media-controls-current-time-display,
+  .hero-video::-webkit-media-controls-time-remaining-display,
+  .hero-video::-webkit-media-controls-mute-button,
+  .hero-video::-webkit-media-controls-fullscreen-button,
+  .hero-video::-webkit-media-controls-volume-slider { display: none !important; }
+  .hero-video::-moz-media-controls, .hero-video::-moz-media-controls-progress { display: none !important; }
+  .hero-veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(90,8,10,0.18) 0%, transparent 30%, transparent 62%, rgba(90,8,10,0.42) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+    z-index: 2;
+  }
+  .hero-kicker {
+    letter-spacing: 8px;
+    font-size: 13px;
+    opacity: 0.92;
+    margin: 0 0 18px;
+    padding-left: 8px;
+  }
+  .hero-title {
+    font-size: clamp(48px, 13vw, 116px);
+    letter-spacing: 14px;
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    padding-left: 14px;
+  }
+  .hero-sub {
+    margin: 22px 0 0;
+    font-size: clamp(14px, 3.6vw, 20px);
+    letter-spacing: 6px;
+    opacity: 0.92;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 4px; opacity: 0.9;
+  }
+  .scroll-hint i {
+    width: 1px; height: 30px;
+    background: linear-gradient(#fff, transparent);
+    animation: drop 1.6s infinite;
+  }
+  @keyframes drop { 0% { transform: translateY(-8px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+
+  /* ===== 非遗介绍（图文混排） ===== */
+  .intro {
+    background: #f7efe1;
+    padding: 84px 20px 64px;
+  }
+  .intro-inner { max-width: 880px; margin: 0 auto; }
+  .sec-title {
+    text-align: center;
+    color: #b81f24;
+    font-size: 30px;
+    letter-spacing: 8px;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .sec-rule {
+    width: 64px; height: 3px;
+    background: #b81f24;
+    margin: 0 auto 40px;
+    border-radius: 2px;
+  }
+  .article p {
+    font-size: 16px;
+    line-height: 2.05;
+    color: #5a2a2a;
+    letter-spacing: 0.4px;
+    margin: 0 0 26px;
+    text-align: justify;
+  }
+  .article p b { color: #b81f24; font-weight: 700; }
+  .article h3 {
+    color: #7a1414;
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin: 42px 0 16px;
+    font-weight: 700;
+    padding-left: 14px;
+    border-left: 4px solid #b81f24;
+  }
+  .article h3:first-of-type { margin-top: 0; }
+  .float-img {
+    background: #fff;
+    padding: 12px 12px 10px;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(140,20,20,0.16);
+    margin: 6px 0 20px;
+  }
+  .float-img svg, .float-img img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .float-img figcaption {
+    text-align: center;
+    color: #8a3b3b;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+  }
+  .float-img.right { float: right; width: 300px; margin-left: 30px; }
+  .float-img.left  { float: left;  width: 220px; margin-right: 30px; }
+  .float-img.right.tilt { transform: rotate(1.5deg); }
+  .float-img.left.tilt  { transform: rotate(-1.5deg); }
+  .article::after { content: ""; display: block; clear: both; }
+  @media (max-width: 640px) {
+    .float-img.right, .float-img.left {
+      float: none; width: 82%; max-width: 320px;
+      margin: 18px auto 24px;
+      transform: none;
+    }
+    .article p { font-size: 15px; line-height: 1.95; }
+  }
+
+  /* ===== 交互剪纸工坊 ===== */
+  .studio {
+    background:
+      repeating-linear-gradient(0deg, rgba(184,31,36,0.035) 0 2px, transparent 2px 22px),
+      #f7efe1;
+    padding: 78px 16px 64px;
+    border-top: 1px solid rgba(184,31,36,0.18);
+  }
+  .app { width: 100%; max-width: 820px; margin: 0 auto; }
+  .topbar { text-align: center; margin-bottom: 24px; }
+  .topbar h1 {
+    font-size: 26px;
+    letter-spacing: 6px;
+    margin: 0 0 8px;
+    font-weight: 700;
+    color: #7a1414;
+  }
+  .topbar .sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(120,40,40,0.55);
+    margin-bottom: 18px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(150, 30, 30, 0.35);
+    background: linear-gradient(180deg, #c1272d, #9c1a1e);
+    color: #fff5e0;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(140, 20, 20, 0.28);
+    transition: transform .08s ease, filter .15s ease;
+  }
+  .toolbar button:hover { filter: brightness(1.09); }
+  .toolbar button:active { transform: translateY(1px); }
+  .toolbar button.ghost {
+    background: #fff;
+    color: #9c1a1e;
+    border-color: rgba(150, 30, 30, 0.4);
+    box-shadow: 0 4px 12px rgba(140, 20, 20, 0.1);
+  }
+  .stage { display: flex; justify-content: center; margin-top: 6px; }
+  .paper-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    height: 520px;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 9px, transparent 9px 18px),
+      linear-gradient(135deg, #efe3cf, #e0cfa9);
+    border-radius: 8px;
+    box-shadow: 0 20px 46px rgba(120, 20, 20, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    overflow: hidden;
+    touch-action: none;
+  }
+  #paper { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .hint {
+    text-align: center;
+    margin: 18px auto 0;
+    max-width: 640px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(90, 40, 40, 0.7);
+    letter-spacing: 1px;
+  }
+  .hint b { color: rgba(156, 26, 30, 0.95); font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <!-- ===================== 顶部全屏视频 ===================== -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="../04-图片资源/jianzhi/剪纸.MP4" type="video/mp4">
+    </video>
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">国家级非物质文化遗产</p>
+      <h1 class="hero-title">瑞昌剪纸</h1>
+      <p class="hero-sub">一方红纸 · 千年刀痕</p>
+    </div>
+    <div class="scroll-hint"><span>下滑探索</span><i></i></div>
+  </section>
+
+  <!-- ===================== 非遗介绍（图文混排） ===================== -->
+  <section class="intro">
+    <div class="intro-inner">
+      <h2 class="sec-title">红纸里的非遗</h2>
+      <div class="sec-rule"></div>
+
+      <article class="article">
+        <p>瑞昌剪纸，是流传于江西瑞昌一带的民间剪纸艺术，2008 年入选<b>第二批国家级非物质文化遗产名录</b>。它扎根于长江中游的农耕与渔家生活，是老百姓逢年过节、婚嫁寿诞时点缀门窗、器物与衣饰的“红事语言”——一方红纸、一把剪刀，便剪出了世代相传的祈福心愿。</p>
+
+        <h3>源流与馆藏</h3>
+        <figure class="float-img right tilt">
+          <img src="../04-图片资源/jianzhi/剪纸1.jpg" alt="瑞昌剪纸博物馆" loading="lazy">
+          <figcaption>瑞昌剪纸博物馆</figcaption>
+        </figure>
+        <p>瑞昌剪纸的历史可追溯至魏晋，盛于明清。旧时乡间“无户不剪纸，无女不拿剪”，姑娘出嫁前要备齐“嫁妆花”，窗棂、帐檐、枕头顶、鞋面上皆少不了剪纸纹样。如今，<b>瑞昌剪纸博物馆</b>系统收藏历代剪纸精品逾千件——从清代素色窗花到当代巨幅团花，完整勾勒出这门手艺从灶台炕头走向艺术殿堂的历程，是研究与欣赏瑞昌剪纸最权威的窗口。</p>
+
+        <h3>图必有意，意必吉祥</h3>
+        <figure class="float-img left tilt">
+          <img src="../04-图片资源/jianzhi/剪纸2.jpg" alt="传统团花剪纸" loading="lazy">
+          <figcaption>传统团花剪纸</figcaption>
+        </figure>
+        <p>“图必有意，意必吉祥。”瑞昌剪纸的题材多取自花鸟鱼虫、戏曲人物与民间传说：牡丹喻富贵，莲花与鱼谐音“连年有余”，蝙蝠捧寿寄望长寿，五毒驱邪护佑孩童。艺人以一方红纸取舍虚实，让朴素的祈愿跃然纸上，也把日子的盼头剪进了窗格的光影里。</p>
+
+        <h3>圆中有方，满而不乱</h3>
+        <figure class="float-img right tilt">
+          <img src="../04-图片资源/jianzhi/剪纸3.jpg" alt="福字窗花剪纸" loading="lazy">
+          <figcaption>福字窗花剪纸</figcaption>
+        </figure>
+        <p>在技法上，瑞昌剪纸讲究“<b>圆中有方、满而不乱</b>”。它兼用阴剪（剪去块面、以线造型）与阳剪（留住块面、剪空线条）两种刀法，线条细密如发、构图饱满对称。馆中珍存的「福字团花」「鱼戏莲」等代表作便是这一风格的范本——外圈锯齿攒聚，内里花瓣层层错落，中心点睛，繁而不杂。</p>
+
+        <p>今天，这门千年老手艺也能在你的指尖复活：<b>下滑页面，亲手在红纸上剪出属于你的图案。</b></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 交互剪纸工坊 ===================== -->
+  <section class="studio">
+    <div class="app">
+      <div class="topbar">
+        <h1>动手剪纸 · 红纸剪裁</h1>
+        <div class="sub">原生 H5 · 鼠标轨迹剪纸工坊</div>
+        <div class="toolbar">
+          <button id="btnPreset">预设图案</button>
+          <button id="btnSwitch">切换图案</button>
+          <button id="btnUndo" class="ghost">退回一步</button>
+          <button id="btnClear" class="ghost">清空纸面</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="paper-wrap" id="wrap">
+          <canvas id="paper"></canvas>
+        </div>
+      </div>
+
+      <div class="hint">
+        <b>按住左键拖动</b>画一个圈：松开时若轨迹<b>闭合</b>（回到起点附近或自行交叉），整块区域即被剪掉，且<b>不留下任何透明刀痕</b>；未闭合则只是预览、不裁切。<br>
+        <b>预设图案</b>盖上/再次点击关闭窗花（开关），<b>切换图案</b>自动替换上一款；<b>退回一步</b>撤销，<b>清空纸面</b>红纸复原。
+      </div>
+    </div>
+  </section>
+
+<script>
+(function () {
+  "use strict";
+
+  var wrap = document.getElementById("wrap");
+  var canvas = document.getElementById("paper");
+  var ctx = canvas.getContext("2d");
+
+  var W = 0, H = 0, dpr = 1;
+
+  // ---- 状态 ----
+  // cut: {type:'cut', mode:'hole'|'stroke'|'region', points:[{x,y}...], r}
+  // pattern: {type:'pattern', variant, cx, cy, scale}
+  var operations = [];
+  var current = null;       // 进行中的裁切（拖拽路径）
+  var moved = false;
+  var patternIndex = 0;
+  var CUT_R = 4;            // 裁剪粗细（半径）——细线
+
+  // ---- 画布尺寸 ----
+  function resize() {
+    var rect = wrap.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  window.addEventListener("resize", resize);
+
+  // ---- 工具 ----
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPaper() {
+    var m = 14;
+    roundRect(m, m, W - 2 * m, H - 2 * m, 5);
+    var g = ctx.createLinearGradient(0, m, 0, H - m);
+    g.addColorStop(0, "#d62828");
+    g.addColorStop(1, "#a81212");
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    ctx.save();
+    roundRect(m, m, W - 2 * m, H - 2 * m, 5);
+    ctx.clip();
+    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,0.22)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+    roundRect(m, m, W - 2 * m, H - 2 * m, 5);
+    ctx.stroke();
+  }
+
+  // ---- 绘制基元 ----
+  function strokeCircle(cx, cy, r, lw) {
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  function petalRing(cx, cy, rBase, count, petalW, len) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (var i = 0; i < count; i++) {
+      ctx.save();
+      ctx.rotate(i * 2 * Math.PI / count);
+      ctx.beginPath();
+      ctx.moveTo(0, -rBase);
+      ctx.quadraticCurveTo(petalW, -rBase - len * 0.5, 0, -rBase - len);
+      ctx.quadraticCurveTo(-petalW, -rBase - len * 0.5, 0, -rBase);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function lineRing(cx, cy, rIn, rOut, count) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.lineWidth = Math.max(1, 1);
+    for (var i = 0; i < count; i++) {
+      ctx.save();
+      ctx.rotate(i * 2 * Math.PI / count);
+      ctx.beginPath();
+      ctx.moveTo(0, -rIn);
+      ctx.lineTo(0, -rOut);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function teethRing(cx, cy, rIn, rOut, count) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    var step = 2 * Math.PI / count;
+    var w = Math.tan(step / 2) * rOut * 0.62;
+    for (var i = 0; i < count; i++) {
+      ctx.save();
+      ctx.rotate(i * step);
+      ctx.beginPath();
+      ctx.moveTo(0, -rIn);
+      ctx.lineTo(w, -rOut);
+      ctx.lineTo(-w, -rOut);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function smallFlower(cx, cy, r) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (var i = 0; i < 6; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(r * 0.5, -r * 0.5, 0, -r);
+      ctx.quadraticCurveTo(-r * 0.5, -r * 0.5, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  // 小鱼（默认朝上，rot 控制朝向）
+  function fishMotif(cx, cy, r, rot) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot || 0);
+    // 身体
+    ctx.beginPath();
+    ctx.ellipse(0, -r * 0.05, r * 0.26, r * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 尾鳍
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.3);
+    ctx.quadraticCurveTo(r * 0.22, r * 0.5, 0, r * 0.64);
+    ctx.quadraticCurveTo(-r * 0.22, r * 0.5, 0, r * 0.3);
+    ctx.closePath();
+    ctx.fill();
+    // 背鳍
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.42);
+    ctx.quadraticCurveTo(r * 0.15, -r * 0.3, 0, -r * 0.16);
+    ctx.closePath();
+    ctx.fill();
+    // 眼（镂空红点）
+    ctx.save();
+    ctx.fillStyle = "#d62828";
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.26, r * 0.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // ---- 图案生成器（黑色绘制，繁复团花）----
+  function drawWindowFlower(cx, cy, R) {
+    var lw = Math.max(2, R * 0.03);
+    strokeCircle(cx, cy, R, lw);
+    strokeCircle(cx, cy, R * 0.9, Math.max(1.5, R * 0.02));
+    teethRing(cx, cy, R * 0.78, R * 0.9, 44);
+    petalRing(cx, cy, R * 0.84, 24, R * 0.035, R * 0.09);
+    petalRing(cx, cy, R * 0.78, 16, R * 0.06, R * 0.16);
+    petalRing(cx, cy, R * 0.58, 12, R * 0.09, R * 0.22);
+    lineRing(cx, cy, R * 0.4, R * 0.58, 24);
+    petalRing(cx, cy, R * 0.4, 8, R * 0.08, R * 0.2);
+    strokeCircle(cx, cy, R * 0.32, Math.max(1.5, R * 0.02));
+    teethRing(cx, cy, R * 0.24, R * 0.32, 24);
+    lineRing(cx, cy, R * 0.12, R * 0.24, 16);
+    smallFlower(cx, cy, R * 0.12);
+  }
+
+  function drawPeony(cx, cy, R) {
+    var lw = Math.max(2, R * 0.025);
+    strokeCircle(cx, cy, R * 0.96, lw);
+    teethRing(cx, cy, R * 0.84, R * 0.96, 52);
+    petalRing(cx, cy, R * 0.7, 20, R * 0.06, R * 0.18);
+    petalRing(cx, cy, R * 0.3, 14, R * 0.16, R * 0.55);
+    petalRing(cx, cy, R * 0.24, 11, R * 0.13, R * 0.42);
+    petalRing(cx, cy, R * 0.16, 8, R * 0.1, R * 0.3);
+    teethRing(cx, cy, R * 0.1, R * 0.16, 18);
+    strokeCircle(cx, cy, R * 0.12, Math.max(1.5, R * 0.02));
+    lineRing(cx, cy, R * 0.06, R * 0.12, 12);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.045, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawFuMedallion(cx, cy, R) {
+    var lw = Math.max(2, R * 0.03);
+    strokeCircle(cx, cy, R, lw);
+    strokeCircle(cx, cy, R * 0.88, Math.max(1.5, R * 0.02));
+    teethRing(cx, cy, R * 0.78, R * 0.88, 36);
+    // 四向角花 + 如意云头
+    smallFlower(cx, cy - R * 0.62, R * 0.16);
+    smallFlower(cx, cy + R * 0.62, R * 0.16);
+    smallFlower(cx - R * 0.62, cy, R * 0.16);
+    smallFlower(cx + R * 0.62, cy, R * 0.16);
+    fishMotif(cx, cy - R * 0.34, R * 0.12, 0);
+    fishMotif(cx, cy + R * 0.34, R * 0.12, Math.PI);
+    fishMotif(cx - R * 0.34, cy, R * 0.12, -Math.PI / 2);
+    fishMotif(cx + R * 0.34, cy, R * 0.12, Math.PI / 2);
+    // 福字
+    ctx.save();
+    ctx.fillStyle = "#141414";
+    ctx.font = 'bold ' + (R * 1.0) + 'px "STKaiti","KaiTi","SimSun",serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("福", cx, cy + R * 0.02);
+    ctx.restore();
+    strokeCircle(cx, cy, R * 0.34, Math.max(1.5, R * 0.02));
+    teethRing(cx, cy, R * 0.26, R * 0.34, 28);
+    lineRing(cx, cy, R * 0.34, R * 0.46, 24);
+  }
+
+  function drawPhoenix(cx, cy, R) {
+    ctx.lineWidth = Math.max(1.5, R * 0.022);
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (var s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s, 1);
+      // 身
+      ctx.beginPath();
+      ctx.moveTo(0, R * 0.12);
+      ctx.bezierCurveTo(R * 0.5, R * 0.22, R * 0.86, -R * 0.08, R * 0.74, -R * 0.5);
+      ctx.stroke();
+      // 颈羽
+      for (var f = 0; f < 4; f++) {
+        ctx.beginPath();
+        ctx.moveTo(R * (0.5 + f * 0.08), R * (0.05 - f * 0.02));
+        ctx.quadraticCurveTo(R * (0.62 + f * 0.08), -R * 0.1, R * (0.7 + f * 0.05), -R * 0.32);
+        ctx.stroke();
+      }
+      // 头冠
+      ctx.beginPath();
+      ctx.arc(R * 0.8, -R * 0.56, R * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(R * 0.82, -R * 0.5);
+      ctx.quadraticCurveTo(R * 0.95, -R * 0.6, R * 0.9, -R * 0.75);
+      ctx.stroke();
+      // 长尾（三段眼斑）
+      var tailX = -R * 0.05, tailY = R * 0.12;
+      for (var t = 0; t < 3; t++) {
+        var bx = tailX - t * R * 0.28;
+        var by = tailY + t * R * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.quadraticCurveTo(bx - R * 0.1, by - R * 0.05, bx, by + R * 0.05);
+        ctx.stroke();
+        // 眼斑
+        ctx.beginPath();
+        ctx.arc(bx, by + R * 0.02, R * 0.1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(bx, by + R * 0.02, R * 0.045, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 翅
+      ctx.beginPath();
+      ctx.moveTo(R * 0.18, -R * 0.02);
+      ctx.bezierCurveTo(R * 0.45, -R * 0.08, R * 0.6, -R * 0.28, R * 0.5, -R * 0.42);
+      ctx.stroke();
+      for (var w = 0; w < 3; w++) {
+        ctx.beginPath();
+        ctx.moveTo(R * (0.3 + w * 0.08), -R * 0.08 - w * R * 0.04);
+        ctx.quadraticCurveTo(R * (0.45 + w * 0.08), -R * 0.18 - w * R * 0.04, R * (0.5 + w * 0.05), -R * 0.3 - w * R * 0.03);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // 中心团
+    strokeCircle(0, 0, R * 0.18, Math.max(1.5, R * 0.02));
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFishLotus(cx, cy, R) {
+    ctx.lineWidth = Math.max(1.5, R * 0.02);
+    // 莲花（双层）
+    ctx.save();
+    ctx.translate(cx, cy - R * 0.12);
+    for (var i = 0; i < 10; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI / 5);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(R * 0.12, -R * 0.28, R * 0.05, -R * 0.5, 0, -R * 0.5);
+      ctx.bezierCurveTo(-R * 0.05, -R * 0.5, -R * 0.12, -R * 0.28, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    for (var j = 0; j < 8; j++) {
+      ctx.save();
+      ctx.rotate(j * Math.PI / 4 + Math.PI / 8);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(R * 0.07, -R * 0.16, R * 0.03, -R * 0.3, 0, -R * 0.3);
+      ctx.bezierCurveTo(-R * 0.03, -R * 0.3, -R * 0.07, -R * 0.16, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // 双鱼（带鳞）
+    for (var s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.translate(cx, cy + R * 0.4);
+      ctx.scale(s, 1);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * 0.3, R * 0.15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 尾
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.28, 0);
+      ctx.lineTo(-R * 0.46, -R * 0.14);
+      ctx.lineTo(-R * 0.46, R * 0.14);
+      ctx.closePath();
+      ctx.fill();
+      // 鳞（弧线）
+      ctx.lineWidth = Math.max(1, R * 0.012);
+      for (var r = 0; r < 3; r++) {
+        for (var c = 0; c < 3; c++) {
+          ctx.beginPath();
+          ctx.arc(R * (0.05 + c * 0.1), -R * 0.08 + r * R * 0.08, R * 0.04, Math.PI * 0.2, Math.PI * 0.8);
+          ctx.stroke();
+        }
+      }
+      // 眼
+      ctx.beginPath();
+      ctx.arc(R * 0.18, -R * 0.02, R * 0.03, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // 水波
+    ctx.lineWidth = Math.max(1, R * 0.014);
+    ctx.save();
+    ctx.translate(cx, cy + R * 0.78);
+    for (var wv = -2; wv <= 2; wv++) {
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.5, wv * R * 0.06);
+      ctx.quadraticCurveTo(-R * 0.25, wv * R * 0.06 - R * 0.05, 0, wv * R * 0.06);
+      ctx.quadraticCurveTo(R * 0.25, wv * R * 0.06 + R * 0.05, R * 0.5, wv * R * 0.06);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // 气泡
+    ctx.save();
+    ctx.translate(cx, cy - R * 0.55);
+    ctx.beginPath(); ctx.arc(-R * 0.1, 0, R * 0.03, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(R * 0.12, -R * 0.05, R * 0.022, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  var patterns = [
+    drawWindowFlower,
+    drawPeony,
+    drawFuMedallion,
+    drawPhoenix,
+    drawFishLotus
+  ];
+
+  // ---- 渲染 ----
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    drawPaper();
+
+    // 图案（黑色）
+    for (var i = 0; i < operations.length; i++) {
+      var op = operations[i];
+      if (op.type === "pattern") {
+        ctx.fillStyle = "#141414";
+        ctx.strokeStyle = "#141414";
+        patterns[op.variant](op.cx, op.cy, op.scale);
+      }
+    }
+
+    // 裁切（仅闭合圈：整块掏空，无透明刀痕）
+    for (var k = 0; k < operations.length; k++) {
+      var cut = operations[k];
+      if (cut.type !== "cut") continue;
+      drawCut(cut);
+    }
+
+    // 拖拽中的引导线（非裁切）
+    if (current) drawGuide(current);
+  }
+
+  function drawCut(op) {
+    var points = op.points;
+    if (!points || points.length < 3) return;
+    // 仅闭合圈：整块掏空，不描透明边
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (var p = 1; p < points.length; p++) ctx.lineTo(points[p].x, points[p].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 拖拽中的实时引导线（非裁切，不留下透明痕迹）
+  function drawGuide(op) {
+    var points = op.points;
+    if (!points || points.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(20,20,20,0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 5]);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (var q = 1; q < points.length; q++) ctx.lineTo(points[q].x, points[q].y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // ---- 交互 ----
+  function getPos(e) {
+    var rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  // 两线段是否相交
+  function segIntersect(a, b, c, d) {
+    function cross(o, p, q) {
+      return (p.x - o.x) * (q.y - o.y) - (p.y - o.y) * (q.x - o.x);
+    }
+    var d1 = cross(c, d, a), d2 = cross(c, d, b);
+    var d3 = cross(a, b, c), d4 = cross(a, b, d);
+    return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) &&
+           ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+  }
+
+  // 轨迹是否闭合：终点回到起点附近，或存在非相邻线段自交叉
+  function isPathClosed(pts) {
+    if (pts.length < 6) return false;
+    var s = pts[0], e2 = pts[pts.length - 1];
+    if (Math.hypot(e2.x - s.x, e2.y - s.y) < 30) return true; // 回到起点
+    for (var i = 0; i < pts.length - 1; i++) {
+      for (var j = i + 2; j < pts.length - 1; j++) {
+        if (segIntersect(pts[i], pts[i + 1], pts[j], pts[j + 1])) return true;
+      }
+    }
+    return false;
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    if (e.button !== 0) return; // 仅左键
+    var p = getPos(e);
+    current = { points: [p], r: CUT_R, mode: "stroke" };
+    moved = false;
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    render();
+  });
+
+  canvas.addEventListener("pointermove", function (e) {
+    if (!current) return;
+    var p = getPos(e);
+    var last = current.points[current.points.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) >= 2) {
+      moved = true;
+      current.points.push(p);
+      render();
+    }
+  });
+
+  canvas.addEventListener("pointerup", function () {
+    if (!current) return;
+    var pts = current.points;
+    // 仅当轨迹闭合（回到起点附近或自交叉）才剪掉整块；否则只是指引、不留下任何透明痕迹
+    if (isPathClosed(pts)) {
+      var reg = pts.slice();
+      var a = reg[0], b = reg[reg.length - 1];
+      if (Math.hypot(b.x - a.x, b.y - a.y) >= 30) reg.push({ x: a.x, y: a.y });
+      operations.push({ type: "cut", mode: "region", points: reg, r: CUT_R });
+    }
+    current = null;
+    render();
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && current) {
+      current = null;
+      moved = false;
+      render();
+    }
+  });
+
+  // ---- 按钮 ----
+  // 任意时刻至多保留一个图案：加盖新图案前先移除旧图案
+  function removePatterns() {
+    for (var i = operations.length - 1; i >= 0; i--) {
+      if (operations[i].type === "pattern") operations.splice(i, 1);
+    }
+  }
+  function stampPattern(variant) {
+    removePatterns();
+    operations.push({
+      type: "pattern",
+      variant: variant,
+      cx: W / 2,
+      cy: H / 2,
+      scale: Math.min(W, H) * 0.34
+    });
+    render();
+  }
+
+  document.getElementById("btnPreset").addEventListener("click", function () {
+    // 已是经典窗花 → 再次点击则关闭移除；否则盖上经典窗花（开关）
+    for (var i = 0; i < operations.length; i++) {
+      if (operations[i].type === "pattern" && operations[i].variant === 0) {
+        removePatterns();
+        render();
+        return;
+      }
+    }
+    patternIndex = 0;
+    stampPattern(0); // 经典窗花
+  });
+
+  document.getElementById("btnSwitch").addEventListener("click", function () {
+    patternIndex = (patternIndex + 1) % patterns.length;
+    stampPattern(patternIndex); // 切换为下一款瑞昌剪纸图案（替换上一个）
+  });
+
+  document.getElementById("btnUndo").addEventListener("click", function () {
+    operations.pop();
+    render();
+  });
+
+  document.getElementById("btnClear").addEventListener("click", function () {
+    operations.length = 0;
+    current = null;
+    moved = false;
+    patternIndex = 0;
+    render();
+  });
+
+  // ---- 启动 ----
+  resize();
+})();
+</script>
+</body>
+</html>

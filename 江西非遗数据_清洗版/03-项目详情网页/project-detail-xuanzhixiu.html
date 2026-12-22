@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赣韵宣纸绣 · 南昌非遗手工刺绣</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            /* 整个页面从上到下渐变：顶部白色 → 底部橙红 */
+            background:
+                linear-gradient(180deg,
+                    #FFFFFF 0%,
+                    #FFFCF9 40%,
+                    #FCEFE6 65%,
+                    #F7DBCC 85%,
+                    #F0C3AC 100%
+                ),
+                radial-gradient(130% 90% at 50% 120%, rgba(225,98,62,0.45) 0%, rgba(225,98,62,0.12) 40%, transparent 70%),
+                radial-gradient(70% 50% at 75% 110%, rgba(235,120,85,0.25) 0%, transparent 55%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        img { display: block; max-width: 100%; height: auto; }
+        .container { max-width: 100%; padding-left: 1.25rem; padding-right: 1.25rem; }
+        @media (min-width: 1280px) { .container { max-width: 1200px; } }
+
+        /* ===== 动画 ===== */
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(12px); letter-spacing: 8px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 2px; }
+        }
+        .text-reveal { animation: textReveal 2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .text-reveal-d1 { animation-delay: 0.4s; }
+        .text-reveal-d2 { animation-delay: 0.8s; }
+
+        @keyframes scrollUnfold {
+            0% { clip-path: inset(0 100% 0 0); }
+            100% { clip-path: inset(0 0% 0 0); }
+        }
+        .scroll-unfold { animation: scrollUnfold 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(180, 120, 80, 0.12), 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scroll-fade.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== 基础样式 ===== */
+        .paper-card {
+            border: 1px solid rgba(200, 160, 130, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 252, 248, 0.85);
+            backdrop-filter: blur(2px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        .divider-scroll {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e0795a, transparent);
+            margin: 3.5rem auto;
+        }
+
+        .mask-bg {
+            background-color: rgba(30, 28, 26, 0.92);
+            backdrop-filter: blur(4px);
+        }
+
+        .grid-3-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        @media (max-width: 768px) {
+            .grid-3-3 { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            .grid-3-3 { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+
+        .card-sub { font-size: 0.9rem; color: #7a6a5a; }
+        .card-quote {
+            font-size: 0.8rem;
+            color: #c4836a;
+            font-style: italic;
+            border-left: 2px solid #d4a088;
+            padding-left: 10px;
+            margin-top: 6px;
+        }
+
+        /* 配色 - 暖色系 */
+        .text-gan-red { color: #c4836a; }
+        .text-gan-cyan { color: #8a9e8a; }
+        .text-wood { color: #d4a088; }
+        .bg-gan-red { background-color: #c4836a; }
+        .bg-gan-cyan { background-color: #8a9e8a; }
+        .bg-wood { background-color: #d4a088; }
+        .border-gan-red { border-color: #c4836a; }
+        .bg-gan-red\/10 { background-color: rgba(196, 131, 106, 0.10); }
+        .bg-gan-cyan\/10 { background-color: rgba(138, 158, 138, 0.10); }
+        .bg-wood\/10 { background-color: rgba(212, 160, 136, 0.10); }
+        .bg-paperDark { background-color: #f5ede6; }
+        .text-cloud-gray { color: #b0a69a; }
+        .hover\:text-gan-cyan:hover { color: #8a9e8a; }
+        .border-wood\/20 { border-color: rgba(212, 160, 136, 0.2); }
+        .border-wood\/30 { border-color: rgba(212, 160, 136, 0.3); }
+        .bg-ink { background-color: #3d3530; }
+        .text-ink { color: #3d3530; }
+        .text-ink\/70 { color: rgba(61, 53, 48, 0.7); }
+        .text-ink\/80 { color: rgba(61, 53, 48, 0.8); }
+        .bg-paper { background-color: #fefcf8; }
+        .bg-paper\/90 { background-color: rgba(254, 252, 248, 0.92); }
+        .bg-paper\/95 { background-color: rgba(254, 252, 248, 0.95); }
+        .border-ink\/10 { border-color: rgba(61, 53, 48, 0.08); }
+        .bg-ink\/5 { background-color: rgba(61, 53, 48, 0.04); }
+        .text-shadow-ink { text-shadow: 1px 1px 4px rgba(61, 53, 48, 0.25); }
+
+        /* ===== 图片容器 ===== */
+        .img-wrapper {
+            width: 100%;
+            background: #f5ede6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+        }
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 4px;
+        }
+        .img-wrapper-gallery {
+            padding: 0.75rem;
+            background: #f5ede6;
+        }
+        .img-wrapper-gallery img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* 首屏题跋装饰 */
+        .colophon {
+            writing-mode: vertical-rl;
+            font-family: 'Noto Serif SC', serif;
+            letter-spacing: 4px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) { .colophon { display: none; } }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 20px;
+            background: rgba(196, 131, 106, 0.08);
+            color: #c4836a;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(196, 131, 106, 0.15);
+        }
+
+        /* 顶部标题 - 完整保留 */
+        .site-title {
+            text-align: center;
+            padding: 1.5rem 0 0.5rem;
+        }
+        .site-title h1 {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            letter-spacing: 4px;
+        }
+        .site-title .sub {
+            font-size: 0.85rem;
+            color: #a08878;
+            letter-spacing: 3px;
+            margin-top: 0.2rem;
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <!-- 顶部标题 - 完整保留“南昌非遗” -->
+    <div class="site-title scroll-fade">
+        <h1 class="font-song text-gan-red flex items-center justify-center gap-3">
+            <i class="fa fa-leaf"></i> 赣韵宣纸绣 · 南昌非遗
+        </h1>
+        <p class="sub">手工刺绣</p>
+    </div>
+
+    <!-- 首屏横幅 -->
+    <section class="container mx-auto mt-6 px-5">
+        <div class="rounded-xl overflow-hidden paper-card relative">
+            <div class="relative h-[clamp(320px,62vh,640px)] overflow-hidden">
+                <div class="scroll-unfold w-full h-full">
+                    <img src="../04-图片资源/xuanzhixiu/1.jpg" alt="滕王阁卷轴宣纸绣" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-10">
+                    <div class="flex items-end gap-6">
+                        <div>
+                            <p class="text-wood text-xl mb-2 font-song text-reveal">赣地一绝 · 宣纸为纸，丝线作墨</p>
+                            <h2 class="text-[clamp(2rem,5vw,3.6rem)] font-song text-white text-shadow-ink mb-4 text-reveal text-reveal-d1">滕王阁山水绣卷</h2>
+                            <p class="text-white/90 max-w-2xl text-lg text-reveal text-reveal-d2">打破绸缎刺绣桎梏，以宣纸承载千丝万缕，复刻豫章名楼千古风华</p>
+                        </div>
+                        <div class="colophon ml-auto hidden md:block text-reveal text-reveal-d2">丙午年 · 赣绣</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-scroll"></div>
+
+    <!-- 绣艺溯源 -->
+    <section id="history" class="container mx-auto px-5 mb-20">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-[clamp(1.6rem,3vw,2.4rem)] font-song text-gan-red text-center mb-10 scroll-fade">
+                <span class="border-b-2 border-wood/30 pb-2">宣纸刺绣 · 赣地百年非遗</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="paper-card p-8 scroll-fade">
+                    <h3 class="font-song text-2xl mb-4 text-gan-cyan">技艺起源</h3>
+                    <p class="leading-loose text-ink/80">
+                        南昌宣纸刺绣诞生于清末赣地书画世家，前人融合苏绣走线技法与江西宣纸特色，首创以宣纸为底料的刺绣形式。区别传统绸缎刺绣，宣纸轻薄吸色，丝线堆叠可完美复刻水墨国画的晕染层次，是独属于江西的手工艺术瑰宝。
+                    </p>
+                    <br>
+                    <h3 class="font-song text-2xl mb-4 text-gan-cyan">文化内核</h3>
+                    <p class="leading-loose text-ink/80">
+                        作品多取材滕王阁、江南山水、梅荷白鹭等国风意象，将王勃《滕王阁序》、山水田园诗词融入刺绣画面，一针一线承载赣派山水文人意境，兼具刺绣工艺价值与国画美学。
+                    </p>
+                </div>
+                <div class="paper-card p-6 scroll-fade">
+                    <h3 class="font-song text-xl mb-5 text-center">四大核心艺术特点</h3>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex gap-3 items-start">
+                            <i class="fa fa-circle text-gan-red mt-1"></i>
+                            <span><strong>基底独一</strong> 特制加厚书画宣纸，温润肌理无可替代</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa fa-circle text-gan-cyan mt-1"></i>
+                            <span><strong>走线如画</strong> 分层长短针，复刻水墨浓淡虚实</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa fa-circle text-wood mt-1"></i>
+                            <span><strong>题材国风</strong> 豫章楼阁、花鸟山水、写意文人画</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa fa-circle text-cloud-gray mt-1"></i>
+                            <span><strong>多元文创</strong> 卷轴、团扇、挂画、桌面圆片摆件</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展厅 -->
+    <section id="gallery" class="container mx-auto px-5 mb-24">
+        <h2 class="text-[clamp(1.6rem,3vw,2.4rem)] font-song text-gan-red text-center mb-4 scroll-fade">
+            <span class="border-b-2 border-wood/30 pb-2">刺绣作品雅集展厅</span>
+        </h2>
+        <p class="text-center text-ink/60 text-sm mb-12 scroll-fade">共12件 · 点击图片可查看大图</p>
+
+        <!-- 滕王阁楼阁系列 -->
+        <div class="scroll-fade mb-16">
+            <div class="text-center mb-6">
+                <span class="section-label">🏯 滕王阁楼阁系列</span>
+            </div>
+            <div class="grid-3-3">
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('1.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/1.jpg" alt="滕王阁卷轴刺绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">滕王阁卷轴绣</h3>
+                        <p class="card-sub">长卷宣纸底，流水楼阁国风构图</p>
+                        <p class="card-quote">落霞与孤鹜齐飞</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('4.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/4.jpg" alt="木绷青绿滕王阁"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">青绿山水木绷绣</h3>
+                        <p class="card-sub">原木绷架，千里江山配色楼阁全景</p>
+                        <p class="card-quote">层峦叠翠，江舟渡远</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('6.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/6.jpg" alt="梅花圆片滕王阁"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">梅花圆片刺绣摆件</h3>
+                        <p class="card-sub">梅花祥云配名楼，小巧桌面文创</p>
+                        <p class="card-quote">梅开五福，楼揽豫章</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('8.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/8.jpg" alt="祥云团扇滕王阁"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">祥云纹刺绣团扇</h3>
+                        <p class="card-sub">随身汉服配饰，双层祥云边框</p>
+                        <p class="card-quote">执扇观楼，清风入怀</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('10.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/10.jpg" alt="原木框滕王阁挂画"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">原木框装饰挂画</h3>
+                        <p class="card-sub">家居客厅装饰，完整水墨江景构图</p>
+                        <p class="card-quote">远山含黛，古楼临江</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('1.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/1.jpg" alt="滕王阁朝晖绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">滕王阁·朝晖卷轴</h3>
+                        <p class="card-sub">晨光映楼，江水如练</p>
+                        <p class="card-quote">画栋朝飞南浦云</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 水墨花鸟系列 -->
+        <div class="scroll-fade mb-16">
+            <div class="text-center mb-6">
+                <span class="section-label">🌸 水墨花鸟系列</span>
+            </div>
+            <div class="grid-3-3">
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('2.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/2.jpg" alt="亭台粉梅刺绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">粉梅亭台图</h3>
+                        <p class="card-sub">浅墨远山，红梅古亭清雅</p>
+                        <p class="card-quote">疏影横斜水清浅</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('3.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/3.jpg" alt="水墨圆扇荷花"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">墨荷圆扇绣</h3>
+                        <p class="card-sub">淡青墨色荷叶，禅意水墨荷花</p>
+                        <p class="card-quote">出淤泥而不染</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('5.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/5.jpg" alt="芦苇白鹭刺绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">芦汀白鹭圆片</h3>
+                        <p class="card-sub">极简水墨灰调，水畔白鹭写意</p>
+                        <p class="card-quote">一行白鹭上青天</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('7.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/7.jpg" alt="水墨墨梅特写"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">水墨寒梅特写</h3>
+                        <p class="card-sub">纯黑白丝线，凸显刺绣肌理细节</p>
+                        <p class="card-quote">凌寒独自开</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('11.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/11.jpg" alt="杜鹃盆景刺绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">映山红盆景圆绣</h3>
+                        <p class="card-sub">奇石杜鹃盆栽，中式庭院风物</p>
+                        <p class="card-quote">杜鹃花发映山红</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('3.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/3.jpg" alt="荷塘清趣绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">荷塘清趣圆扇</h3>
+                        <p class="card-sub">碧叶红荷，水墨氤氲</p>
+                        <p class="card-quote">映日荷花别样红</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 江南山水系列 -->
+        <div class="scroll-fade">
+            <div class="text-center mb-6">
+                <span class="section-label">🏞️ 江南山水系列</span>
+            </div>
+            <div class="grid-3-3">
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('9.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/9.jpg" alt="芦苇拱桥山水绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">芦溪拱桥孤舟图</h3>
+                        <p class="card-sub">平远山水构图，江南水乡烟雨</p>
+                        <p class="card-quote">孤舟横野渡，芦雪满汀洲</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('12.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/12.jpg" alt="松舟浅山刺绣布"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">孤松远山水墨绣片</h3>
+                        <p class="card-sub">素宣纸布底，极简淡墨远山孤舟</p>
+                        <p class="card-quote">孤松临水，远山含烟</p>
+                    </div>
+                </div>
+                <div class="paper-card overflow-hidden cursor-pointer card-hover" onclick="openImg('9.jpg')">
+                    <div class="img-wrapper-gallery"><img src="../04-图片资源/xuanzhixiu/9.jpg" alt="烟雨江南绣"></div>
+                    <div class="p-5">
+                        <h3 class="font-song text-xl mb-2">烟雨江南·拱桥</h3>
+                        <p class="card-sub">烟雨迷蒙，小桥流水人家</p>
+                        <p class="card-quote">春水碧于天，画船听雨眠</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-scroll"></div>
+
+    <!-- 工艺详解 -->
+    <section id="craft" class="container mx-auto px-5 mb-24">
+        <h2 class="text-[clamp(1.6rem,3vw,2.4rem)] font-song text-gan-red text-center mb-12 scroll-fade">
+            <span class="border-b-2 border-wood/30 pb-2">赣绣工艺详解</span>
+        </h2>
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div class="paper-card p-8 scroll-fade">
+                <h3 class="font-song text-2xl text-center mb-6 text-gan-cyan">四大专用绣线色谱</h3>
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/13.jpg" alt="绣线色谱展示">
+                </div>
+                <div class="grid grid-cols-2 gap-6 mt-6">
+                    <div class="text-center p-4 rounded bg-gan-red/10">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gan-red mb-2"></div>
+                        <h4 class="font-song text-lg">赣红系</h4>
+                        <p class="text-sm text-ink/70">楼阁、杜鹃、红梅主色</p>
+                    </div>
+                    <div class="text-center p-4 rounded bg-gan-cyan/10">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gan-cyan mb-2"></div>
+                        <h4 class="font-song text-lg">青山水系</h4>
+                        <p class="text-sm text-ink/70">山峦、荷叶、流水晕染</p>
+                    </div>
+                    <div class="text-center p-4 rounded bg-ink/5">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-ink mb-2"></div>
+                        <h4 class="font-song text-lg">水墨墨系</h4>
+                        <p class="text-sm text-ink/70">寒梅、芦苇、远山淡墨</p>
+                    </div>
+                    <div class="text-center p-4 rounded bg-paperDark">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-wood mb-2"></div>
+                        <h4 class="font-song text-lg">木黄宣纸系</h4>
+                        <p class="text-sm text-ink/70">建筑木构、山石底色</p>
+                    </div>
+                </div>
+            </div>
+            <div class="paper-card p-8 scroll-fade">
+                <h3 class="font-song text-2xl text-center mb-6 text-gan-cyan">宣纸刺绣五步古法流程</h3>
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/14.jpg" alt="五步古法流程">
+                </div>
+                <div class="space-y-5 mt-6">
+                    <div class="flex gap-4 items-start">
+                        <span class="w-8 h-8 rounded-full bg-gan-red text-white flex items-center justify-center shrink-0 font-song">1</span>
+                        <div>
+                            <h4 class="font-song text-lg">宣纸打底</h4>
+                            <p class="text-ink/70">选用加厚特制书画宣纸，防潮定型处理</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="w-8 h-8 rounded-full bg-gan-red text-white flex items-center justify-center shrink-0 font-song">2</span>
+                        <div>
+                            <h4 class="font-song text-lg">国画起稿</h4>
+                            <p class="text-ink/70">在宣纸上手绘山水花鸟底稿，复刻古画构图</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="w-8 h-8 rounded-full bg-gan-red text-white flex items-center justify-center shrink-0 font-song">3</span>
+                        <div>
+                            <h4 class="font-song text-lg">分层配线</h4>
+                            <p class="text-ink/70">按画面浓淡匹配对应色系丝线，区分长短针</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="w-8 h-8 rounded-full bg-gan-red text-white flex items-center justify-center shrink-0 font-song">4</span>
+                        <div>
+                            <h4 class="font-song text-lg">手工刺绣</h4>
+                            <p class="text-ink/70">由浅至深分层走线，堆叠出墨色虚实层次</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="w-8 h-8 rounded-full bg-gan-red text-white flex items-center justify-center shrink-0 font-song">5</span>
+                        <div>
+                            <h4 class="font-song text-lg">装裱成型</h4>
+                            <p class="text-ink/70">卷轴、团扇、木框、圆片多种成品形态</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文创应用场景 -->
+    <section id="scene" class="container mx-auto px-5 mb-24">
+        <h2 class="text-[clamp(1.6rem,3vw,2.4rem)] font-song text-gan-red text-center mb-12 scroll-fade">
+            <span class="border-b-2 border-wood/30 pb-2">文创应用四大场景</span>
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="paper-card p-6 text-center card-hover scroll-fade">
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/15.jpg" alt="家居装饰挂画">
+                </div>
+                <i class="fa fa-picture-o text-gan-cyan text-2xl mt-3 mb-2"></i>
+                <h3 class="font-song text-xl mb-1">家居装饰挂画</h3>
+                <p class="text-ink/70 text-sm">客厅茶室原木框山水绣，提升国风氛围</p>
+            </div>
+            <div class="paper-card p-6 text-center card-hover scroll-fade">
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/16.jpg" alt="汉服配饰团扇">
+                </div>
+                <i class="fa fa-sun-o text-gan-red text-2xl mt-3 mb-2"></i>
+                <h3 class="font-song text-xl mb-1">汉服配饰团扇</h3>
+                <p class="text-ink/70 text-sm">古风穿搭搭配，拍照出行雅致道具</p>
+            </div>
+            <div class="paper-card p-6 text-center card-hover scroll-fade">
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/17.jpg" alt="桌面圆片摆件">
+                </div>
+                <i class="fa fa-desktop text-wood text-2xl mt-3 mb-2"></i>
+                <h3 class="font-song text-xl mb-1">桌面圆片摆件</h3>
+                <p class="text-ink/70 text-sm">书房办公桌小型国风装饰摆件</p>
+            </div>
+            <div class="paper-card p-6 text-center card-hover scroll-fade">
+                <div class="rounded-lg overflow-hidden img-wrapper">
+                    <img src="../04-图片资源/xuanzhixiu/18.jpg" alt="江西伴手礼卷轴">
+                </div>
+                <i class="fa fa-gift text-cloud-gray text-2xl mt-3 mb-2"></i>
+                <h3 class="font-song text-xl mb-1">江西伴手礼卷轴</h3>
+                <p class="text-ink/70 text-sm">外地亲友馈赠，代表南昌非遗特色</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片全屏弹窗 -->
+    <div id="imgModal" class="fixed inset-0 mask-bg z-[9999] hidden flex items-center justify-center p-5" onclick="closeImg()">
+        <button class="absolute top-8 right-10 text-white text-4xl"><i class="fa fa-times"></i></button>
+        <div class="absolute top-10 left-10 border-2 border-gan-red px-4 py-2 text-gan-red font-song rotate-[-8deg] bg-black/20 backdrop-blur-sm">宣纸绣品</div>
+        <img id="modalImg" src="" alt="大图预览" class="max-w-full max-h-[90vh] rounded-md">
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-ink text-white py-14 mt-10">
+        <div class="container mx-auto px-5 text-center">
+            <h3 class="font-song text-3xl mb-5">赣韵宣纸绣 · 南昌非遗</h3>
+            <p class="text-white/75 max-w-3xl mx-auto text-lg leading-relaxed">
+                坚守赣派古法宣纸刺绣技艺，以千丝复刻千年山水，让南昌独有的非遗美学走入日常雅生活
+            </p>
+            <div class="mt-10 text-sm text-white/55">2026 赣韵宣纸绣</div>
+        </div>
+    </footer>
+
+    <script>
+        // 大图弹窗
+        const modal = document.getElementById('imgModal');
+        const modalImg = document.getElementById('modalImg');
+        function openImg(src) {
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeImg() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 滚动触发
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.scroll-fade').forEach(el => observer.observe(el));
+    </script>
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

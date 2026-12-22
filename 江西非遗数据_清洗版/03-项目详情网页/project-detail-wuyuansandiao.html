@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>婺源三雕 · 徽派建筑的三重匠心</title>
+    <style>
+        :root {
+            --paper: #F4EFE6;
+            --paper-2: #ECE4D6;
+            --ink: #26211B;
+            --ink-soft: #5B5247;
+            --line: #D8CDB8;
+            --zhu: #9C4221;
+            --dai: #3F5447;
+            --hui: #7A7066;
+            --gold: #B58A4C;
+            --maxw: 1180px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        html {
+            scroll-behavior: smooth
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(circle at 12% 18%, rgba(156, 66, 33, .05), transparent 38%), radial-gradient(circle at 88% 82%, rgba(63, 84, 71, .05), transparent 40%);
+        }
+        .serif {
+            font-family: "Songti SC", "STSong", "SimSun", "Source Han Serif SC", "Noto Serif SC", serif
+        }
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 28px
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(244, 239, 230, .86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 66px
+        }
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .18em
+        }
+        .brand .en {
+            font-size: 11px;
+            letter-spacing: .32em;
+            color: var(--ink-soft);
+            font-weight: 500
+        }
+        .nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none
+        }
+        .nav a {
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: .06em;
+            transition: color .25s
+        }
+        .nav a:hover {
+            color: var(--zhu)
+        }
+        .hero {
+            position: relative;
+            padding: 120px 0 96px;
+            overflow: hidden
+        }
+        .hero .seal {
+            position: absolute;
+            right: -40px;
+            top: 60px;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            color: var(--zhu);
+            opacity: .5;
+            transform: rotate(-8deg);
+            font-size: 120px;
+            line-height: 1;
+        }
+        .hero .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            letter-spacing: .3em;
+            color: var(--ink-soft);
+            margin-bottom: 26px;
+        }
+        .hero .kicker::before {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: var(--gold)
+        }
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 82px);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: .04em;
+            margin-bottom: 22px;
+        }
+        .hero h1 .accent {
+            color: var(--zhu)
+        }
+        .hero p.lead {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--ink-soft);
+            max-width: 600px
+        }
+        .hero .scrollcue {
+            margin-top: 54px;
+            font-size: 12px;
+            letter-spacing: .3em;
+            color: var(--ink-soft)
+        }
+        .hero .scrollcue span {
+            display: inline-block;
+            animation: bob 2s ease-in-out infinite
+        }
+        @keyframes bob {
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(6px)
+            }
+        }
+        section {
+            padding: 84px 0
+        }
+        .sec-head {
+            margin-bottom: 48px;
+            max-width: 760px
+        }
+        .sec-head .tag {
+            font-size: 12px;
+            letter-spacing: .34em;
+            color: var(--zhu);
+            display: block;
+            margin-bottom: 14px
+        }
+        .sec-head h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            letter-spacing: .03em;
+            line-height: 1.25
+        }
+        .sec-head p {
+            margin-top: 16px;
+            color: var(--ink-soft);
+            font-size: 16px
+        }
+        .alt {
+            background: var(--paper-2)
+        }
+        .carve {
+            border-top: 1px solid var(--line)
+        }
+        .carve-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center
+        }
+        .carve:nth-child(even) .carve-grid {
+            direction: rtl
+        }
+        .carve:nth-child(even) .carve-grid>* {
+            direction: ltr
+        }
+        .carve-text .idx {
+            font-size: 13px;
+            letter-spacing: .3em;
+            color: var(--accent)
+        }
+        .carve-text h3 {
+            font-size: clamp(30px, 4.5vw, 46px);
+            font-weight: 700;
+            margin: 8px 0 6px;
+            letter-spacing: .05em
+        }
+        .carve-text .en {
+            font-size: 13px;
+            letter-spacing: .28em;
+            color: var(--ink-soft);
+            text-transform: uppercase
+        }
+        .carve-text .desc {
+            margin-top: 20px;
+            color: var(--ink-soft);
+            font-size: 15.5px
+        }
+        .carve-text .feat {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .carve-text .feat span {
+            font-size: 12.5px;
+            letter-spacing: .05em;
+            padding: 6px 13px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            color: var(--ink-soft);
+            background: var(--paper);
+        }
+        }
+        .imgs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 18px
+        }
+        .img-ph {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            object-fit: cover;
+            background: #e9e0cf;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .img-ph:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -8px rgba(40, 33, 27, .3);
+        }
+        .timeline {
+            display: grid;
+            gap: 0;
+            margin-top: 20px
+        }
+        .tl-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 28px;
+            padding: 24px 0;
+            border-top: 1px solid var(--line)
+        }
+        .tl-item:first-child {
+            border-top: 0
+        }
+        .tl-item .era {
+            font-size: 14px;
+            letter-spacing: .1em;
+            color: var(--zhu);
+            font-weight: 600
+        }
+        .tl-item .body {
+            color: var(--ink-soft);
+            font-size: 15px
+        }
+        footer {
+            background: var(--ink);
+            color: #cfc6b8;
+            padding: 64px 0 36px;
+            margin-top: 40px
+        }
+        footer .f-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+        footer .f-brand {
+            font-size: 22px;
+            letter-spacing: .2em;
+            color: #f4efe6;
+            font-weight: 700
+        }
+        footer .f-brand .en {
+            display: block;
+            font-size: 11px;
+            letter-spacing: .3em;
+            color: #8c8378;
+            margin-top: 8px;
+            font-weight: 400
+        }
+        footer .f-links {
+            display: flex;
+            gap: 54px;
+            flex-wrap: wrap
+        }
+        footer .f-col h5 {
+            font-size: 13px;
+            letter-spacing: .14em;
+            color: #f4efe6;
+            margin-bottom: 14px
+        }
+        footer .f-col a {
+            display: block;
+            color: #a89e8f;
+            text-decoration: none;
+            font-size: 13.5px;
+            margin-bottom: 9px;
+            transition: color .2s
+        }
+        footer .f-col a:hover {
+            color: #f4efe6
+        }
+        footer .f-bottom {
+            margin-top: 28px;
+            font-size: 12.5px;
+            color: #8c8378;
+            letter-spacing: .06em;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+        @media(max-width:860px) {
+            .nav ul {
+                display: none
+            }
+            .carve-grid {
+                grid-template-columns: 1fr;
+                gap: 34px
+            }
+            .carve:nth-child(even) .carve-grid {
+                direction: ltr
+            }
+            .hero {
+                padding: 84px 0 64px
+            }
+            .hero .seal {
+                display: none
+            }
+        }
+        @media(max-width:480px) {
+            .wrap {
+                padding: 0 18px
+            }
+            .tl-item {
+                grid-template-columns: 1fr;
+                gap: 6px
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header>
+        
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="wrap">
+            <div class="seal serif">雕</div>
+            <span class="kicker">国家级非物质文化遗产</span>
+            <h1 class="serif">砖、木、石之间，<br><span class="accent">徽派千年</span>的匠心三重叠影</h1>
+            <p class="lead">婺源三雕，是赣皖交界山水间孕育的建筑装饰艺术。匠人以刀为笔，在青砖、樟木与徽石上刻下花卉、戏文与祥瑞——一门让房屋也会说话的手艺。</p>
+            <div class="scrollcue">向下，遇见三雕 <span>↓</span></div>
+        </div>
+    </section>
+
+    <!-- 三雕展示 -->
+    <section id="carve" style="padding-top:24px">
+        <div class="wrap">
+            <div class="sec-head" style="margin-bottom:36px">
+                <span class="tag">THREE FORMS OF CARVING</span>
+                <h2 class="serif">三种材质，一种虔诚</h2>
+                <p>以下为砖雕、木雕、石雕的实景图集，呈现三雕在不同建筑部位上的精微工艺。</p>
+            </div>
+        </div>
+
+        <!-- 砖雕 -->
+        <div class="carve" style="--accent:var(--zhu)">
+            <div class="wrap">
+                <div class="carve-grid">
+                    <div class="carve-text">
+                        <span class="idx">壹 / 砖雕</span>
+                        <h3 class="serif">砖雕</h3>
+                        <div class="en">Brick Carving</div>
+                        <p class="desc">多见于门楼、八字墙与檐下，是整座宅第的"门面文章"。匠人取水性极佳的青砖，经放样、打坯、出细、修饰、粘补、校排、装銮七道工序，于方寸之间雕出花鸟虫鱼、戏文典故，以"图必有意，意必吉祥"寄托家宅安宁、子孙繁盛的祈愿。</p>
+                        <div class="feat"><span>门楼影壁</span><span>七道工序</span><span>戏文题材</span><span>青砖水性</span></div>
+                    </div>
+                    <div>
+                        <div class="imgs">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/1.jpg" alt="砖雕图1">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/2.jpg" alt="砖雕图2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 木雕 -->
+        <div class="carve alt" style="--accent:var(--dai)">
+            <div class="wrap">
+                <div class="carve-grid">
+                    <div class="carve-text">
+                        <span class="idx">贰 / 木雕</span>
+                        <h3 class="serif">木雕</h3>
+                        <div class="en">Wood Carving</div>
+                        <p class="desc">装点梁枋、斗拱、门窗与雀替，是三雕中题材最盛、层次最丰者。多取樟木、银杏等不易虫蛀的材质，运用平雕、浮雕、镂空雕乃至层层深入的"层次雕"，再现民间传说、山水人物与四时花卉。一扇槅扇门，往往便是半部连环画。</p>
+                        <div class="feat"><span>梁枋门窗</span><span>层次雕</span><span>镂空透雕</span><span>樟木银杏</span></div>
+                    </div>
+                    <div>
+                        <div class="imgs">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/3.jpg" alt="木雕图1">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/4.jpg" alt="木雕图2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 石雕 -->
+        <div class="carve" style="--accent:var(--hui)">
+            <div class="wrap">
+                <div class="carve-grid">
+                    <div class="carve-text">
+                        <span class="idx">叁 / 石雕</span>
+                        <h3 class="serif">石雕</h3>
+                        <div class="en">Stone Carving</div>
+                        <p class="desc">用于柱础、门枕、石狮、栏板与牌坊，是三雕里最耐风霜者。取青石、麻石为材，以平雕、浮雕、圆雕勾勒瑞兽、莲花、博古与暗八仙。柱础承梁而上，石狮镇门而守——石不言，却守了一村又一村的数百年安宁。</p>
+                        <div class="feat"><span>柱础牌坊</span><span>青石麻石</span><span>圆雕瑞兽</span><span>暗八仙</span></div>
+                    </div>
+                    <div>
+                        <div class="imgs">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/5.jpg" alt="石雕图1">
+                            <img class="img-ph" src="../04-图片资源/wuyuansandiao/6.jpg" alt="石雕图2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史源流 -->
+    <section id="history" class="alt">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="tag">ORIGINS & LINEAGE</span>
+                <h2 class="serif">从徽商门第到山水村落</h2>
+                <p>三雕随徽派建筑生长，是财富、礼制与审美在砖木石上的共同落笔。</p>
+            </div>
+            <div class="timeline">
+                <div class="tl-item"><div class="era">明中叶</div><div class="body">徽商崛起，归乡大兴宅第。为显门第又不逾礼制，繁复精美的三雕成为"以艺载富"的含蓄表达，风格渐趋华丽。</div></div>
+                <div class="tl-item"><div class="era">清康乾</div><div class="body">三雕技法臻于极致，层次可达九叠，题材由祥瑞拓至整本戏文。婺源作为徽州一府六县之一，雕工与歙、黟并峙。</div></div>
+                <div class="tl-item"><div class="era">清末民国</div><div class="body">战乱与变迁中，许多宅第倾圮，匠籍散落。幸赖村落封闭、族谱谨严，大量明清雕刻得以在偏远的婺源山乡完整留存。</div></div>
+                <div class="tl-item"><div class="era">2006 至今</div><div class="body">"婺源三雕"列入国家级非物质文化遗产名录，古建修缮与活态传承并行，年轻匠人重新拾起刻刀。</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="footer">
+        <div class="wrap">
+            <div class="f-top">
+                <div class="f-brand serif">婺源三雕<span class="en">WUYUAN THREE CARVINGS</span></div>
+                <div class="f-links">
+                    <div class="f-col">
+                        <h5>导览</h5>
+                        <a href="#carve">三雕展示</a>
+                        <a href="#history">历史源流</a>
+                        <a href="../projects.html">返回非遗名录</a>
+                        <a href="../index_b.html">返回江西文脉首页</a>
+                    </div>
+                </div>
+            </div>
+            <div class="f-bottom">
+                <span>© 2026 婺源三雕数字展示 · 本页为设计原型</span>
+                <span>砖雕 · 木雕 · 石雕 — 国家级非物质文化遗产</span>
+            </div>
+        </div>
+    </footer>
+
+
+
+  <!-- ===== 智能体「小赣」形象接入 ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

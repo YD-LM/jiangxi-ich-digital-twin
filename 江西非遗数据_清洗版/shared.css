@@ -1,0 +1,55 @@
+/* 公共页面基础样式：导航复用统一实现，正文视觉由各页面自行定义。 */
+@import url('./shared-nav.css');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* shared.js 注入的统一页脚。 */
+.footer {
+  margin-top: 40px;
+  padding: 50px 60px 24px;
+  background: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer h3 {
+  margin: 0 0 16px;
+  color: #d4aa61;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.footer .copyright {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 20px 20px;
+  }
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竹韵·匠心 | 江西非遗竹雕数字馆</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121412;
+            --text-primary: #e0e0e0;
+            --accent-green: #789262;
+            --accent-gold: #d4af37;
+            /* 半透明背景变量 */
+            --glass-bg: rgba(18, 20, 18, 0.85); 
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: var(--bg-color);
+            font-family: "Noto Serif SC", serif;
+            color: var(--text-primary);
+            overflow-x: hidden; scroll-behavior: smooth;
+            user-select: none;
+        }
+
+        /* --- 动态竹林背景装饰 (CSS绘制) --- */
+        .bamboo-decoration {
+            position: fixed;
+            top: 0; bottom: 0;
+            width: 150px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .bamboo-left { left: 0; background: linear-gradient(to right, #0f110f 0%, transparent 100%); }
+        .bamboo-right { right: 0; background: linear-gradient(to left, #0f110f 0%, transparent 100%); }
+        
+        /* 模拟竹叶 */
+        .leaf {
+            position: absolute;
+            width: 40px; height: 10px;
+            background: #2a3d2a;
+            border-radius: 0 50% 0 50%;
+            transform-origin: left center;
+            animation: sway 4s infinite ease-in-out alternate;
+        }
+        @keyframes sway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+        /* --- 导航栏 --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            box-sizing: border-box; pointer-events: none;
+        }
+        nav * { pointer-events: auto; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent-green); letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .nav-links a { color: #ddd; text-decoration: none; margin-left: 30px; transition: color 0.3s; font-size: 0.9rem; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- 封面 (Hero Section) --- */
+        #hero {
+            height: 100vh; width: 100%; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("0.jpg"); 
+            background-size: cover; background-position: center;
+            background-color: #1a1c1a;
+            z-index: -2; filter: brightness(0.5);
+            transform: scale(1.05); transition: transform 0.1s ease-out;
+        }
+        .hero-content { z-index: 1; opacity: 0; transform: translateY(30px); animation: heroFadeIn 1.5s ease-out forwards; }
+        .hero-title { font-size: 5rem; font-weight: 700; color: #fff; margin-bottom: 20px; letter-spacing: 10px; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        .hero-subtitle { font-size: 1.5rem; color: #ddd; font-weight: 300; letter-spacing: 5px; margin-bottom: 50px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .scroll-down { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); color: white; cursor: pointer; animation: bounce 2s infinite; }
+        @keyframes heroFadeIn { to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% {transform: translateX(-50%) translateY(0);} 50% {transform: translateX(-50%) translateY(-10px);} }
+
+        /* --- 通用章节 (半透明磨砂风格) --- */
+        section {
+            min-height: 100vh; position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 80px 50px; box-sizing: border-box;
+            /* 关键：半透明背景 */
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px); /* 毛玻璃效果 */
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        h2 { font-size: 2.5rem; margin-bottom: 30px; color: var(--accent-green); border-left: 5px solid var(--accent-gold); padding-left: 20px; }
+
+        /* --- 第一幕：历史 --- */
+        #history .content-wrapper { display: flex; gap: 50px; max-width: 1400px; margin: 0 auto; align-items: center; width: 100%; }
+        .text-part { flex: 1; padding-left: 50px; }
+        .image-part { flex: 1; height: 500px; position: relative; background: rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden; border: 1px solid #333; }
+        .slide-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+        .slide-img.active { opacity: 1; }
+
+        /* --- 第二幕：交互 --- */
+        #interaction { padding: 0; display: flex; flex-direction: row; overflow: hidden; background: rgba(5, 5, 5, 0.9); }
+        #canvas-container { width: 65%; height: 100vh; position: relative; cursor: crosshair; }
+        .info-panel {
+            width: 35%; height: 100vh; 
+            background: rgba(20, 22, 20, 0.95); /* 右侧面板稍微不透明一点以便阅读 */
+            padding: 60px 40px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center;
+            border-left: 1px solid #333;
+        }
+        .control-hint { margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 8px; font-size: 0.9rem; border: 1px solid #333; }
+        .key { display: inline-block; padding: 2px 8px; background: #333; border-radius: 4px; border: 1px solid #555; color: var(--accent-gold); margin: 0 2px; }
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+        button { flex: 1; padding: 12px; background: transparent; border: 1px solid var(--accent-green); color: var(--accent-green); cursor: pointer; transition: all 0.3s; }
+        button:hover { background: var(--accent-green); color: #000; }
+        button:disabled { border-color: #555; color: #555; cursor: not-allowed; }
+
+        /* --- 第三幕：现代 (丰富数据) --- */
+        #modern { background: rgba(10, 12, 10, 0.95); }
+        .modern-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .long-text p { font-size: 1.05rem; line-height: 1.9; color: #ccc; margin-bottom: 25px; text-align: justify; }
+        
+        .data-dashboard {
+            background: rgba(255,255,255,0.03);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #333;
+        }
+        .data-row:last-child { border-bottom: none; }
+        .data-label { color: #888; font-size: 0.9rem; }
+        .data-value { color: var(--accent-green); font-weight: bold; font-size: 1.2rem; }
+
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 1s; }
+        .visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            #history .content-wrapper, #interaction, .modern-grid { flex-direction: column; display: flex; }
+            .text-part { padding-left: 0; }
+            #canvas-container { width: 100%; height: 50vh; }
+            .info-panel { width: 100%; height: auto; }
+            .bamboo-decoration { display: none; } /* 移动端隐藏装饰以免遮挡 */
+        }
+    </style>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <!-- 动态竹林装饰 -->
+    <div class="bamboo-decoration bamboo-left" id="bamboo-left"></div>
+    <div class="bamboo-decoration bamboo-right" id="bamboo-right"></div>
+
+    <nav>
+        <div class="logo">竹韵·匠心</div>
+        <div class="nav-links">
+            <a href="#hero">首页</a>
+            <a href="#history">历史溯源</a>
+            <a href="#interaction">沉浸雕刻</a>
+            <a href="#modern">现代传承</a>
+        </div>
+    </nav>
+
+    <!-- 封面 -->
+    <section id="hero">
+        <div class="hero-bg" id="parallax-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">竹韵 · 匠心</h1>
+            <p class="hero-subtitle">江西非遗竹雕数字体验馆</p>
+        </div>
+        <div class="scroll-down" onclick="document.getElementById('history').scrollIntoView({behavior: 'smooth'})">
+            ↓ 向下探索
+        </div>
+    </section>
+
+    <!-- 第一幕：历史 -->
+    <section id="history">
+        <div class="content-wrapper fade-in">
+            <div class="text-part">
+                <h2>卷一 · 溯源</h2>
+                <p>江西竹雕，源于明清，盛于近代。以<span style="color:var(--accent-gold)">吉安竹刻</span>与<span style="color:var(--accent-gold)">井冈山竹雕</span>为代表，融合了徽派雕刻的细腻与赣文化的豪放。</p>
+                <p>匠人选取生长四年以上的成年毛竹，经煮、晒、刮、磨等二十余道工序，方能成器。其技法多样，留青、翻簧、圆雕各具神韵。</p>
+            </div>
+            <div class="image-part" id="slider">
+                <img src="../04-图片资源/zhudiao/1.jpg" class="slide-img active" alt="竹雕作品1">
+                <img src="../04-图片资源/zhudiao/2.jpg" class="slide-img" alt="竹雕作品2">
+                <img src="../04-图片资源/zhudiao/3.jpg" class="slide-img" alt="竹雕作品3">
+                <img src="../04-图片资源/zhudiao/4.jpg" class="slide-img" alt="竹雕作品4">
+                <img src="../04-图片资源/zhudiao/5.jpg" class="slide-img" alt="竹雕作品5">
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二幕：交互 -->
+    <section id="interaction">
+        <div id="canvas-container"></div>
+        <div class="info-panel">
+            <h2>卷二 · 刀痕</h2>
+            <p>在此模块中，您可以亲身体验“以刀代笔”的快感。江西竹雕讲究力道均匀，线条流畅。</p>
+            <div class="control-hint">
+                <p><strong>操作指南：</strong></p>
+                <ul style="padding-left: 20px; color: #aaa; margin: 10px 0;">
+                    <li><span class="key">左键</span> 拖拽：旋转竹筒</li>
+                    <li><span class="key">Ctrl</span> + <span class="key">左键</span>：<strong>启动刻刀</strong></li>
+                </ul>
+                <div class="status-indicator" style="margin-top:10px; font-size:0.8rem; color:#666;">状态: <span id="statusText" style="color:var(--accent-green)">浏览模式</span></div>
+                <div class="btn-group">
+                    <button id="undoBtn" disabled>撤销</button>
+                    <button id="resetBtn">重置</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三幕：现代 -->
+    <section id="modern">
+        <div class="modern-grid fade-in">
+            <div class="text-part">
+                <h2>卷三 · 新生</h2>
+                <div class="long-text">
+                    <p>
+                        <strong>技艺的数字化革新：</strong> 随着科技的发展，江西竹雕不再局限于传统的师徒口传心授。通过引入3D扫描与数字建模技术，大师们的经典作品得以永久保存并建立数字档案。设计师们利用参数化设计辅助创作，将传统纹样与现代几何美学结合，开发出符合年轻人审美的文创产品。例如，将竹雕元素应用于手机壳、笔记本电脑外壳甚至汽车内饰中，让非遗技艺真正融入现代生活场景。此外，虚拟现实（VR）技术的应用，使得用户无需亲临江西，也能在云端博物馆中近距离欣赏竹雕的毫厘之美，极大地拓宽了传播边界。
+                    </p>
+                    <p>
+                        <strong>产业融合与乡村振兴：</strong> 在井冈山等革命老区，竹雕产业已成为乡村振兴的重要支柱。当地政府通过建立“非遗工坊”，带动留守妇女和老人参与竹材初加工，形成了从竹林种植、材料处理到精细雕刻、电商销售的完整产业链。这种“公司+农户+非遗”的模式，不仅保护了生态环境，实现了竹资源的可持续利用，更显著提高了当地居民的收入水平。如今，江西竹雕已走出国门，在国际文化交流活动中屡获殊荣，成为讲述中国故事、展现东方美学的重要载体。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 数据看板 -->
+            <div class="data-dashboard">
+                <h3 style="color:white; margin-bottom:20px; border-bottom:1px solid #333; padding-bottom:10px;">非遗大数据看板</h3>
+                
+                <div class="data-row">
+                    <span class="data-label">省级以上传承人</span>
+                    <span class="data-value">28 位</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">年创作精品数量</span>
+                    <span class="data-value">1,200+ 件</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">带动乡村就业</span>
+                    <span class="data-value">3,500+ 人</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">作品出口国家</span>
+                    <span class="data-value">15 个</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">数字化档案库</span>
+                    <span class="data-value">500 GB+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module">
+        import * as THREE from "three";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+        // --- 1. 生成动态竹叶装饰 ---
+        function createLeaves(containerId, count) {
+            const container = document.getElementById(containerId);
+            for(let i=0; i<count; i++) {
+                const leaf = document.createElement("div");
+                leaf.className = "leaf";
+                leaf.style.top = Math.random() * 100 + "%";
+                leaf.style.left = Math.random() * 50 + "%";
+                leaf.style.animationDelay = Math.random() * 2 + "s";
+                leaf.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(leaf);
+            }
+        }
+        createLeaves("bamboo-left", 15);
+        createLeaves("bamboo-right", 15);
+
+        // --- 2. 图片轮播逻辑 ---
+        const slides = document.querySelectorAll(".slide-img");
+        let currentSlide = 0;
+        function nextSlide() {
+            if(slides.length === 0) return;
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }
+        setInterval(nextSlide, 3000);
+
+        // --- 3. 封面视差效果 ---
+        window.addEventListener("scroll", () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.getElementById("parallax-bg");
+            if (parallaxBg) {
+                parallaxBg.style.transform = `scale(1.05) translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // --- 4. Three.js 3D 交互逻辑 ---
+        const container = document.getElementById("canvas-container");
+        if (!container) { console.error("Canvas container not found!"); } 
+        else {
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x050505);
+            scene.fog = new THREE.FogExp2(0x050505, 0.02);
+
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0, 9);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+            const dirLight = new THREE.DirectionalLight(0xffeebb, 1.2);
+            dirLight.position.set(5, 5, 5);
+            scene.add(dirLight);
+            const spotLight = new THREE.SpotLight(0x789262, 2);
+            spotLight.position.set(-5, 0, 5);
+            scene.add(spotLight);
+
+            let bambooMesh, originalPositions, vertexDepths, historyStack = [];
+            const MAX_HISTORY = 10;
+            const BRUSH_RADIUS = 0.12;
+            const MAX_CARVE_DEPTH = 0.15;
+
+            function createBamboo() {
+                const geometry = new THREE.CylinderGeometry(1.5, 1.5, 4, 128, 200, false);
+                const posAttribute = geometry.attributes.position;
+                const count = posAttribute.count;
+                originalPositions = new Float32Array(count * 3);
+                vertexDepths = new Float32Array(count).fill(0);
+
+                for (let i = 0; i < count; i++) {
+                    originalPositions[i*3] = posAttribute.getX(i);
+                    originalPositions[i*3+1] = posAttribute.getY(i);
+                    originalPositions[i*3+2] = posAttribute.getZ(i);
+                }
+
+                const material = new THREE.MeshStandardMaterial({
+                    color: 0x8B5A2B, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide, flatShading: false
+                });
+                bambooMesh = new THREE.Mesh(geometry, material);
+                
+                const capGeo = new THREE.CircleGeometry(1.5, 128);
+                const capMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B, side: THREE.DoubleSide });
+                const bottomCap = new THREE.Mesh(capGeo, capMat);
+                bottomCap.position.y = -2; bottomCap.rotation.x = Math.PI / 2;
+                bambooMesh.add(bottomCap);
+                const topCap = new THREE.Mesh(capGeo, capMat);
+                topCap.position.y = 2; topCap.rotation.x = -Math.PI / 2;
+                bambooMesh.add(topCap);
+                scene.add(bambooMesh);
+            }
+            createBamboo();
+
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: null };
+
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            let isCtrlPressed = false, isLeftMouseDown = false, isCarving = false;
+            const statusText = document.getElementById("statusText");
+            const undoBtn = document.getElementById("undoBtn");
+            const geometry = bambooMesh.geometry;
+
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "Control") {
+                    isCtrlPressed = true;
+                    if(statusText) { statusText.innerText = "雕刻模式"; statusText.style.color = "#d4af37"; }
+                    controls.enabled = false;
+                }
+            });
+            window.addEventListener("keyup", (e) => {
+                if (e.key === "Control") {
+                    isCtrlPressed = false;
+                    if(statusText) { statusText.innerText = "浏览模式"; statusText.style.color = "#789262"; }
+                    controls.enabled = true;
+                    if (isCarving) { saveToHistory(); isCarving = false; }
+                }
+            });
+            container.addEventListener("mousedown", (e) => {
+                if (e.button === 0) { isLeftMouseDown = true; if (isCtrlPressed) isCarving = true; }
+            });
+            window.addEventListener("mouseup", () => {
+                isLeftMouseDown = false;
+                if (isCarving) { saveToHistory(); isCarving = false; }
+            });
+            container.addEventListener("mousemove", (event) => {
+                if (isCtrlPressed && isLeftMouseDown) carveOnBamboo(event);
+            });
+
+            function carveOnBamboo(event) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObject(bambooMesh);
+                if (intersects.length > 0) {
+                    const point = intersects[0].point;
+                    const positions = geometry.attributes.position;
+                    const brushRadiusSq = BRUSH_RADIUS * BRUSH_RADIUS;
+                    const targetDepth = 0.02;
+                    for (let i = 0; i < positions.count; i++) {
+                        const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i);
+                        const distSq = (x - point.x)**2 + (y - point.y)**2 + (z - point.z)**2;
+                        if (distSq < brushRadiusSq) {
+                            const factor = 1 - (distSq / brushRadiusSq);
+                            const remainingDepth = MAX_CARVE_DEPTH - vertexDepths[i];
+                            if (remainingDepth <= 0) continue;
+                            const actualCarve = Math.min(targetDepth * factor, remainingDepth);
+                            vertexDepths[i] += actualCarve;
+                            const radialLen = Math.sqrt(x*x + z*z);
+                            if (radialLen > 0.1) {
+                                const scale = 1 - (actualCarve / radialLen);
+                                positions.setXYZ(i, x * scale, y, z * scale);
+                            }
+                        }
+                    }
+                    positions.needsUpdate = true;
+                    geometry.computeVertexNormals();
+                }
+            }
+
+            function saveToHistory() {
+                const positions = geometry.attributes.position;
+                historyStack.push({
+                    positions: new Float32Array(positions.array),
+                    depths: new Float32Array(vertexDepths)
+                });
+                if (historyStack.length > MAX_HISTORY) historyStack.shift();
+                if(undoBtn) undoBtn.disabled = false;
+            }
+
+            function undoLastAction() {
+                if (historyStack.length === 0) return;
+                const prev = historyStack.pop();
+                geometry.attributes.position.array.set(prev.positions);
+                geometry.attributes.position.needsUpdate = true;
+                vertexDepths.set(prev.depths);
+                geometry.computeVertexNormals();
+                if(undoBtn) undoBtn.disabled = historyStack.length === 0;
+            }
+
+            document.getElementById("resetBtn").addEventListener("click", () => {
+                geometry.attributes.position.array.set(originalPositions);
+                geometry.attributes.position.needsUpdate = true;
+                vertexDepths.fill(0);
+                geometry.computeVertexNormals();
+                historyStack = [];
+                if(undoBtn) undoBtn.disabled = true;
+            });
+            if(undoBtn) undoBtn.addEventListener("click", undoLastAction);
+
+            window.addEventListener("resize", () => {
+                const width = container.clientWidth, height = container.clientHeight;
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+        });
+        document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+    </script>
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

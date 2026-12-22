@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滕王阁传说 · 省级非物质文化遗产数据展示</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+/* ===== Design Tokens ===== */
+:root {
+  --ink-deep: #0d0e1a;
+  --ink-mid: #1a1b2e;
+  --ink-soft: #252640;
+  --paper: #F2E8D5;
+  --paper-light: #FAF3E3;
+  --paper-aged: #E8D9BD;
+  --vermillion: #C8392E;
+  --vermillion-bright: #E54B3E;
+  --vermillion-deep: #9C2B22;
+  --gold: #C9A961;
+  --gold-light: #E8D094;
+  --gold-deep: #8B7235;
+  --jade: #2D6E6B;
+  --text-on-dark: #E8DCC4;
+  --text-on-paper: #2C1810;
+  --text-muted: #8B7E6A;
+  --env-red-dark: #7A1A12;
+  --env-red: #9C2B22;
+  --env-red-bright: #B83228;
+  --env-red-light: #C8392E;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(80,40,60,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 30%, rgba(200,100,46,0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #1a0f1e 0%, #0f0a18 30%, #0d0e1a 60%, #0a0b14 100%);
+  color: var(--text-on-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ===== Background Photo ===== */
+.bg-photo {
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url('../04-图片资源/tengwangge/hero.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+.bg-overlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(10,8,16,0.75) 0%,
+    rgba(10,8,16,0.6) 25%,
+    rgba(12,10,20,0.55) 50%,
+    rgba(10,8,16,0.7) 75%,
+    rgba(8,8,14,0.85) 100%
+  );
+}
+.bg-particles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; width: 3px; height: 3px;
+  background: rgba(201,169,97,0.4); border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+}
+
+/* ===== Header ===== */
+.site-header { position: relative; z-index: 10; text-align: center; padding: 60px 20px 20px; }
+.site-header .seal {
+  display: inline-block; width: 56px; height: 56px;
+  background: var(--vermillion); color: var(--paper-light);
+  font-family: 'Ma Shan Zheng', serif; font-size: 18px; line-height: 56px;
+  text-align: center; border-radius: 6px; margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(200,57,46,0.4); letter-spacing: 2px; transform: rotate(-3deg);
+}
+.site-header h1 {
+  font-family: 'Ma Shan Zheng', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 400;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 60%, var(--gold-deep) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: 0.15em; margin-bottom: 8px; text-shadow: 0 0 60px rgba(201,169,97,0.15);
+}
+.site-header .subtitle {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--text-muted); letter-spacing: 0.4em; text-indent: 0.4em;
+}
+.site-header .divider {
+  width: 120px; height: 1px; margin: 20px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent); position: relative;
+}
+.site-header .divider::after {
+  content: '◆'; position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+  color: var(--gold); font-size: 10px; background: var(--ink-deep); padding: 0 8px;
+}
+
+/* ===== Envelope Stage ===== */
+.envelope-stage {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 50px 20px; min-height: 420px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Poster (16:9) ===== */
+.poster {
+  width: 800px; height: 450px;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+  pointer-events: none;
+  position: relative;
+}
+.envelope-stage[data-state="open"] .poster {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+
+.poster-frame {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--paper-light) 0%, var(--paper) 40%, var(--paper-aged) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,97,0.2);
+}
+.poster-frame::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 28px, rgba(139,115,85,0.03) 28px, rgba(139,115,85,0.03) 29px),
+    radial-gradient(ellipse at 20% 30%, rgba(139,115,85,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(139,115,85,0.04) 0%, transparent 50%);
+}
+
+/* Poster corner decorations */
+.poster-corner {
+  position: absolute; width: 24px; height: 24px;
+  border: 2px solid var(--gold); z-index: 5;
+}
+.poster-corner.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.poster-corner.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.poster-corner.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.poster-corner.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+/* Poster Content */
+.poster-content {
+  display: flex; height: 100%;
+  padding: 28px 32px; gap: 24px;
+  position: relative; z-index: 2;
+}
+.poster-left {
+  width: 34%; display: flex; flex-direction: column;
+}
+.poster-right {
+  flex: 1; display: flex; flex-direction: column; min-width: 0;
+}
+
+.poster-header { text-align: center; margin-bottom: 14px; }
+.poster-title {
+  font-family: 'Ma Shan Zheng', serif; font-size: 30px;
+  color: var(--text-on-paper); letter-spacing: 0.12em; margin-bottom: 4px;
+}
+.poster-subtitle {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  color: var(--text-muted); letter-spacing: 0.3em;
+}
+.poster-divider {
+  width: 60px; height: 1px; margin: 8px auto;
+  background: linear-gradient(90deg, transparent, var(--vermillion) 50%, transparent);
+}
+
+/* Poster Image Area */
+.poster-image-area {
+  flex: 1; border: 1px solid rgba(201,169,97,0.3); border-radius: 4px;
+  overflow: hidden; position: relative;
+  background: linear-gradient(135deg, rgba(200,57,46,0.06) 0%, rgba(201,169,97,0.08) 100%);
+  min-height: 180px;
+}
+.poster-image-area::before {
+  content: ''; position: absolute; inset: 5px;
+  border: 1px solid rgba(201,169,97,0.2); border-radius: 2px; z-index: 3; pointer-events: none;
+}
+.poster-img {
+  width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;
+}
+.poster-img-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 0;
+}
+.poster-img-fallback svg { width: 60%; height: 60%; opacity: 0.2; }
+.poster-img-fallback span {
+  font-family: 'Long Cang', cursive; font-size: 16px;
+  color: var(--gold-deep); letter-spacing: 0.2em; opacity: 0.5; margin-top: 4px;
+}
+
+/* Poster Text */
+.poster-text { position: relative; flex: 1; }
+.text-line {
+  opacity: 0; transform: translateX(-12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  margin-bottom: 8px; font-size: 13px; line-height: 1.9;
+  color: var(--text-on-paper); letter-spacing: 0.05em;
+}
+.text-line.visible { opacity: 1; transform: translateX(0); }
+.text-line .accent { color: var(--vermillion); font-weight: 500; }
+.text-line .gold-text { color: var(--gold-deep); font-weight: 500; }
+
+/* Data badges */
+.poster-data {
+  display: flex; gap: 8px; margin-top: 14px;
+  opacity: 0; transform: translateX(-12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.poster-data.visible { opacity: 1; transform: translateX(0); }
+.data-badge {
+  flex: 1; text-align: center; padding: 8px 4px;
+  background: rgba(200,57,46,0.05); border: 1px solid rgba(200,57,46,0.15); border-radius: 4px;
+}
+.data-badge .num {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 18px;
+  color: var(--vermillion); display: block;
+}
+.data-badge .label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; }
+
+/* ===== Envelope ===== */
+.envelope {
+  width: 360px; height: 250px;
+  position: relative; cursor: pointer;
+  perspective: 1200px;
+  transition: transform 0.3s ease;
+}
+.envelope:hover { transform: translateY(-3px); }
+
+/* Envelope Body */
+.envelope-body {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, var(--env-red) 0%, var(--env-red-bright) 40%, var(--env-red-light) 70%, var(--env-red) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.5),
+    inset 0 0 80px rgba(0,0,0,0.12),
+    inset 0 2px 4px rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+/* Body texture */
+.envelope-body::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, transparent 0px, transparent 60px, rgba(201,169,97,0.03) 60px, rgba(201,169,97,0.03) 61px),
+    repeating-linear-gradient(-45deg, transparent 0px, transparent 60px, rgba(201,169,97,0.03) 60px, rgba(201,169,97,0.03) 61px);
+}
+
+.envelope-border {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 100%; position: relative; z-index: 2;
+}
+
+/* Corner decorations on envelope */
+.corner-deco {
+  position: absolute; width: 28px; height: 28px; z-index: 3;
+}
+.corner-deco::before, .corner-deco::after {
+  content: ''; position: absolute; background: var(--gold); opacity: 0.5;
+}
+.corner-deco.tl { top: 8px; left: 8px; }
+.corner-deco.tl::before { top: 0; left: 0; width: 20px; height: 1.5px; }
+.corner-deco.tl::after { top: 0; left: 0; width: 1.5px; height: 20px; }
+.corner-deco.tr { top: 8px; right: 8px; }
+.corner-deco.tr::before { top: 0; right: 0; width: 20px; height: 1.5px; }
+.corner-deco.tr::after { top: 0; right: 0; width: 1.5px; height: 20px; }
+.corner-deco.bl { bottom: 8px; left: 8px; }
+.corner-deco.bl::before { bottom: 0; left: 0; width: 20px; height: 1.5px; }
+.corner-deco.bl::after { bottom: 0; left: 0; width: 1.5px; height: 20px; }
+.corner-deco.br { bottom: 8px; right: 8px; }
+.corner-deco.br::before { bottom: 0; right: 0; width: 20px; height: 1.5px; }
+.corner-deco.br::after { bottom: 0; right: 0; width: 1.5px; height: 20px; }
+
+/* Envelope Seal */
+.envelope-seal {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    #D4453A 0%, #C8392E 30%, #9C2B22 60%, #7A1A12 100%);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.4),
+    inset 0 -3px 6px rgba(0,0,0,0.3),
+    inset 0 2px 4px rgba(255,255,255,0.15);
+  position: relative; margin-bottom: 14px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.envelope-seal::before {
+  content: ''; position: absolute; inset: 5px;
+  border: 1px solid rgba(201,169,97,0.3); border-radius: 50%;
+}
+.envelope-seal span {
+  font-family: 'Ma Shan Zheng', serif; font-size: 38px;
+  color: var(--gold-light); text-shadow: 0 1px 2px rgba(0,0,0,0.5); line-height: 1;
+}
+.envelope-stage[data-state="open"] .envelope-seal {
+  opacity: 0; transform: scale(0.4);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Envelope Label */
+.envelope-label {
+  font-family: 'Ma Shan Zheng', serif; font-size: 22px;
+  color: var(--gold-light); letter-spacing: 0.15em;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.envelope-sublabel {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  color: rgba(201,169,97,0.6); letter-spacing: 0.25em; margin-top: 6px;
+}
+
+/* Envelope Flap */
+.envelope-flap {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, var(--env-red-dark) 0%, var(--env-red) 50%, var(--env-red-bright) 100%);
+  border: 2px solid var(--gold);
+  border-bottom: 3px solid var(--gold-deep);
+  border-radius: 8px 8px 2px 2px;
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  z-index: 4; overflow: hidden;
+}
+/* Flap pattern */
+.envelope-flap::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 50%, rgba(201,169,97,0.06) 0%, transparent 25%),
+    radial-gradient(circle at 50% 30%, rgba(201,169,97,0.05) 0%, transparent 20%),
+    radial-gradient(circle at 75% 50%, rgba(201,169,97,0.06) 0%, transparent 25%),
+    repeating-linear-gradient(45deg, transparent 0px, transparent 40px, rgba(201,169,97,0.02) 40px, rgba(201,169,97,0.02) 41px);
+}
+/* Flap back (visible when open) */
+.envelope-flap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(0deg, #5A150A 0%, #4A1008 50%, #3A0D06 100%);
+  border: 2px solid var(--gold-deep);
+  border-radius: 8px 8px 2px 2px;
+  backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+.envelope-stage[data-state="open"] .envelope-flap {
+  transform: rotateX(-168deg);
+}
+
+/* Envelope Hint */
+.envelope-hint {
+  text-align: center; margin-top: 28px;
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 14px;
+  color: var(--gold); letter-spacing: 0.3em; opacity: 0.7;
+  animation: pulse 2s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+/* Closed state glow */
+.envelope-stage:not([data-state="open"]) .envelope:not(:hover) {
+  animation: envelopeGlow 3s ease-in-out infinite;
+}
+@keyframes envelopeGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(201,169,97,0.15)); }
+  50% { filter: drop-shadow(0 0 35px rgba(201,169,97,0.3)); }
+}
+
+/* ===== Docked State ===== */
+.envelope-stage[data-state="docked"] {
+  position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+  padding: 0; min-height: 0;
+  transform: scale(0.22); transform-origin: bottom left;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+}
+.envelope-stage[data-state="docked"] .poster {
+  opacity: 0; transform: translateY(20px); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.envelope-stage[data-state="docked"] .envelope-flap {
+  transform: rotateX(0);
+  transition: transform 0.4s ease 0.2s;
+}
+.envelope-stage[data-state="docked"] .envelope-seal {
+  opacity: 1; transform: scale(1);
+  transition: opacity 0.3s ease 0.5s, transform 0.3s ease 0.5s;
+}
+.envelope-stage[data-state="docked"] .envelope-hint { opacity: 0; }
+.envelope-stage[data-state="docked"] .envelope {
+  animation: dockedPulse 2.5s ease-in-out infinite;
+}
+@keyframes dockedPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(201,169,97,0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(201,169,97,0.6)); }
+}
+.envelope-stage:not([data-state="docked"]) {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Docked hint tooltip */
+.docked-hint {
+  position: fixed; bottom: 72px; left: 28px; z-index: 1001;
+  display: none;
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  color: var(--gold); letter-spacing: 0.15em; opacity: 0.7;
+  animation: pulse 2s ease-in-out infinite; pointer-events: none;
+  white-space: nowrap;
+}
+.docked-hint.show { display: block; }
+
+/* ===== Stories Auto-Scroll Carousel ===== */
+.stories-section { position: relative; z-index: 10; margin-top: 40px; padding: 0 0 60px; }
+.stories-header { text-align: center; margin-bottom: 28px; padding: 0 20px; }
+.stories-header h2 {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 20px;
+  color: var(--gold); letter-spacing: 0.3em; margin-bottom: 6px;
+}
+.stories-header p { font-size: 12px; color: var(--text-muted); letter-spacing: 0.15em; }
+
+.stories-carousel {
+  position: relative; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+.stories-track-inner {
+  display: flex; width: max-content;
+  animation: autoScroll 90s linear infinite;
+}
+.stories-track-inner:hover { animation-play-state: paused; }
+@keyframes autoScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Story Card */
+.story-card {
+  flex-shrink: 0; width: 300px; margin-right: 20px;
+  background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper) 50%, var(--paper-aged) 100%);
+  border-radius: 6px; padding: 24px 22px; position: relative;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,169,97,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden;
+}
+.story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,169,97,0.35);
+}
+.story-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--vermillion), var(--gold), var(--vermillion));
+}
+.story-card .card-num {
+  position: absolute; top: 14px; right: 18px;
+  font-family: 'Long Cang', cursive; font-size: 32px;
+  color: rgba(200,57,46,0.12); line-height: 1;
+}
+.story-card .card-tag {
+  display: inline-block; font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  color: var(--vermillion); background: rgba(200,57,46,0.08);
+  padding: 3px 10px; border-radius: 2px; letter-spacing: 0.15em; margin-bottom: 10px;
+}
+.story-card h3 {
+  font-family: 'Ma Shan Zheng', serif; font-size: 20px;
+  color: var(--text-on-paper); letter-spacing: 0.1em; margin-bottom: 14px; font-weight: 400;
+}
+.story-card .card-text { font-size: 12.5px; line-height: 1.9; color: var(--text-on-paper); letter-spacing: 0.04em; }
+.story-card .card-text p { margin-bottom: 6px; }
+.story-card .card-seal { margin-top: 14px; display: flex; justify-content: flex-end; }
+.story-card .card-seal span {
+  display: inline-block; width: 30px; height: 30px;
+  background: var(--vermillion); color: var(--paper-light);
+  font-family: 'Ma Shan Zheng', serif; font-size: 10px; line-height: 30px;
+  text-align: center; border-radius: 3px; letter-spacing: 1px; opacity: 0.8;
+}
+
+/* Image Card with .jpg */
+.image-card {
+  flex-shrink: 0; width: 300px; margin-right: 20px;
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,169,97,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; background: var(--ink-mid);
+  display: flex; flex-direction: column;
+}
+.image-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,169,97,0.35);
+}
+.image-card .img-frame {
+  width: 100%; position: relative; overflow: hidden;
+  background: var(--ink-mid);
+}
+.image-card .card-img {
+  width: 100%; height: auto; display: block;
+  position: relative; z-index: 2;
+  transition: transform 0.5s ease;
+}
+.image-card:hover .card-img { transform: scale(1.03); }
+.image-card .img-fallback {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--ink-mid) 0%, var(--ink-soft) 100%);
+}
+.image-card .img-fallback svg { width: 44px; height: 44px; margin-bottom: 8px; opacity: 0.4; }
+.image-card .img-fallback span {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  color: var(--gold); letter-spacing: 0.2em; opacity: 0.5;
+}
+.image-card .img-fallback .fallback-pattern {
+  position: absolute; inset: 0; opacity: 0.1;
+}
+.image-card .img-corner {
+  position: absolute; width: 18px; height: 18px;
+  border: 2px solid var(--gold); opacity: 0.5; z-index: 3;
+}
+.image-card .img-corner.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.image-card .img-corner.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.image-card .img-corner.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.image-card .img-corner.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+.image-card .img-info { padding: 14px 18px; background: linear-gradient(180deg, var(--ink-mid) 0%, var(--ink-soft) 100%); }
+.image-card .img-info .img-title {
+  font-family: 'Ma Shan Zheng', serif; font-size: 17px;
+  color: var(--gold-light); letter-spacing: 0.1em; margin-bottom: 4px;
+}
+.image-card .img-info .img-desc { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; line-height: 1.6; }
+
+/* Carousel hint */
+.carousel-hint {
+  text-align: center; padding: 16px 0 0;
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  color: var(--text-muted); letter-spacing: 0.2em;
+}
+.carousel-hint .icon { display: inline-block; margin: 0 6px; opacity: 0.6; }
+
+/* ===== Footer ===== */
+.site-footer {
+  position: relative; z-index: 10; text-align: center;
+  padding: 40px 20px; border-top: 1px solid rgba(201,169,97,0.1);
+}
+.site-footer p {
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  color: var(--text-muted); letter-spacing: 0.2em; line-height: 2;
+}
+.site-footer .footer-seal {
+  display: inline-block; width: 40px; height: 40px;
+  background: var(--vermillion); color: var(--paper-light);
+  font-family: 'Ma Shan Zheng', serif; font-size: 12px; line-height: 40px;
+  text-align: center; border-radius: 4px; margin-bottom: 12px; opacity: 0.8;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .poster { width: 640px; height: 360px; }
+  .poster-title { font-size: 26px; }
+  .poster-image-area { min-height: 140px; }
+  .text-line { font-size: 12px; }
+  .envelope { width: 320px; height: 220px; }
+}
+@media (max-width: 700px) {
+  .poster { width: 480px; height: 270px; }
+  .poster-content { padding: 16px 18px; gap: 14px; }
+  .poster-left { width: 38%; }
+  .poster-title { font-size: 20px; }
+  .poster-image-area { min-height: 100px; }
+  .text-line { font-size: 10px; line-height: 1.6; margin-bottom: 4px; }
+  .data-badge .num { font-size: 14px; }
+  .data-badge .label { font-size: 8px; }
+  .envelope { width: 280px; height: 195px; }
+  .envelope-seal { width: 60px; height: 60px; }
+  .envelope-seal span { font-size: 30px; }
+  .envelope-label { font-size: 18px; }
+  .story-card, .image-card { width: 270px; }
+}
+@media (max-width: 520px) {
+  .poster { width: 360px; height: 202px; }
+  .poster-content { padding: 12px 14px; gap: 10px; }
+  .poster-left { width: 40%; }
+  .poster-title { font-size: 16px; }
+  .poster-subtitle { font-size: 9px; }
+  .text-line { font-size: 8px; line-height: 1.5; margin-bottom: 2px; }
+  .poster-data { gap: 4px; margin-top: 8px; }
+  .data-badge { padding: 4px 2px; }
+  .data-badge .num { font-size: 11px; }
+  .data-badge .label { font-size: 7px; }
+  .envelope { width: 240px; height: 168px; }
+  .envelope-seal { width: 52px; height: 52px; }
+  .envelope-seal span { font-size: 26px; }
+  .envelope-label { font-size: 16px; }
+  .envelope-sublabel { font-size: 9px; }
+  .story-card, .image-card { width: 240px; }
+  .envelope-stage[data-state="docked"] { transform: scale(0.18); }
+}
+
+/* ===== Curtain Embed (珠帘 · 滕王阁序) ===== */
+.curtain-embed {
+  --c-paper: #e7e9e4;
+  --c-ink: #1f2024;
+  --c-muted: #71756f;
+  --c-hairline: rgba(31, 32, 36, 0.32);
+  --c-seal: #9c2b22;
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-left: 1px solid rgba(201, 169, 97, 0.18);
+  border-right: 1px solid rgba(201, 169, 97, 0.18);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.4);
+  background:
+    repeating-linear-gradient(91deg, rgba(31,32,36,0.02) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(2deg, rgba(31,32,36,0.014) 0 1px, transparent 1px 14px),
+    radial-gradient(circle at 53% 14%, rgba(255,255,255,0.32), transparent 36%),
+    radial-gradient(ellipse 86% 52% at 50% 102%, rgba(86,102,106,0.18), transparent 62%),
+    var(--c-paper);
+}
+.curtain-embed::after {
+  content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  opacity: 0.06;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.5), transparent 60%);
+}
+#curtain {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%; cursor: none; touch-action: none;
+}
+.curtain-title {
+  position: absolute; z-index: 8; top: clamp(16px, 2.6vh, 28px); left: 50%;
+  transform: translateX(-50%); text-align: center;
+  font: 500 clamp(18px, 2.4vw, 30px)/1.2 "Songti SC", SimSun, Georgia, serif;
+  letter-spacing: 0.22em; color: var(--c-ink); pointer-events: none;
+}
+.curtain-temple {
+  position: absolute; z-index: 4; top: clamp(54px, 8.5vh, 86px); left: 50%;
+  width: min(420px, 44vw); transform: translateX(-50%); pointer-events: none;
+}
+.curtain-temple img {
+  position: relative; z-index: 1; width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 18px 28px rgba(31,32,36,0.14)) drop-shadow(0 6px 10px rgba(31,32,36,0.08));
+}
+.curtain-caption {
+  position: absolute; z-index: 6; left: 50%; bottom: clamp(16px, 3vh, 30px);
+  transform: translateX(-50%);
+  width: min(920px, 90%); margin: 0; padding: 13px 22px 14px; color: var(--c-ink);
+  background: rgba(231,233,228,0.72); border: 1px solid var(--c-hairline); border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(31,32,36,0.08); backdrop-filter: blur(3px);
+  font: 12px/1.72 "Songti SC", SimSun, serif; text-align: justify; text-justify: inter-ideograph;
+  pointer-events: none;
+}
+.curtain-caption b {
+  display: inline; margin-right: 8px; font: 600 13px/1.4 "Songti SC", SimSun, serif;
+  letter-spacing: 0.06em; color: var(--c-seal);
+}
+.curtain-cursor {
+  position: absolute; z-index: 12; width: 12px; height: 12px;
+  border: 1px solid rgba(31,32,36,0.7); border-radius: 50%;
+  transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+}
+.curtain-embed.is-active .curtain-cursor { opacity: 1; }
+
+@media (max-width: 720px) {
+  .curtain-temple { top: 86px; width: min(420px, 88vw); }
+  .curtain-caption {
+    left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none;
+    transform: none;
+    padding: 11px 13px; font-size: 11px; line-height: 1.62;
+  }
+}
+
+/* Floating button -> standalone curtain page */
+.curtain-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1001;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border: 1px solid var(--gold);
+  background: linear-gradient(135deg, rgba(156,43,34,0.92), rgba(200,57,46,0.92));
+  color: var(--paper-light); font-family: 'ZCOOL XiaoWei', serif; font-size: 14px;
+  letter-spacing: 0.12em; text-decoration: none; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,169,97,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.curtain-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,97,0.5);
+}
+.curtain-fab .fab-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-light); box-shadow: 0 0 8px var(--gold-light);
+}
+
+/* ===== 公共导航（接入江西文脉站点）— 暗金主题 ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 56px;
+  background: rgba(13, 14, 26, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.25);
+  transition: background 0.2s;
+}
+.navbar .logo { font-size: 22px; font-weight: 700; color: var(--gold-light); letter-spacing: 4px; cursor: pointer; }
+.navbar .nav-links { display: flex; gap: 28px; }
+.navbar .nav-links a {
+  color: var(--text-on-dark); font-size: 14px; font-weight: 500;
+  padding: 6px 0; position: relative; text-decoration: none; transition: color 0.2s;
+}
+.navbar .nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 2px; background: var(--gold); transition: width 0.25s;
+}
+.navbar .nav-links a:hover, .navbar .nav-links a.active { color: var(--gold-light); }
+.navbar .nav-links a:hover::after, .navbar .nav-links a.active::after { width: 100%; }
+.calendar-bar {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(37, 38, 64, 0.7); border-radius: 30px;
+  padding: 4px 16px; color: var(--text-on-dark); font-size: 13px;
+  border: 1px solid rgba(201, 169, 97, 0.18); backdrop-filter: blur(4px);
+}
+.calendar-bar .cal-date { font-weight: 600; color: var(--gold-light); }
+.calendar-bar .cal-week { color: var(--text-muted); }
+.calendar-bar .cal-lunar { color: #b9a884; }
+.calendar-bar .cal-term { color: var(--gold); font-weight: 500; }
+.calendar-bar .cal-time { font-family: monospace; font-weight: 600; }
+.calendar-bar .cal-icon { font-size: 15px; }
+.menu-toggle { display: none; font-size: 24px; color: var(--gold-light); cursor: pointer; }
+@media (max-width: 1024px) { .navbar { padding: 0 20px; } .calendar-bar .cal-lunar, .calendar-bar .cal-term { display: none; } }
+@media (max-width: 768px) {
+  .navbar .nav-links { display: none; }
+  .navbar .nav-links.open {
+    display: flex; position: absolute; top: 56px; left: 0; right: 0;
+    flex-direction: column; background: rgba(13, 14, 26, 0.96);
+    padding: 16px 20px; gap: 14px; border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+  }
+  .calendar-bar { font-size: 11px; padding: 2px 10px; gap: 6px; }
+  .calendar-bar .cal-week { display: none; }
+  .menu-toggle { display: block; }
+}
+/* 接入导航后为主视觉 / 珠帘让出顶部空间 */
+.site-header { padding-top: 100px; }
+.curtain-embed { padding-top: 56px; }
+.curtain-title { top: clamp(70px, 9vh, 96px); }
+
+</style>
+</head>
+<body>
+
+<div id="site-navbar"></div>
+
+<!-- Background -->
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="bg-particles" id="particles"></div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="seal">非遗</div>
+  <h1>滕王阁传说</h1>
+  <p class="subtitle">省级非物质文化遗产数据展示</p>
+  <div class="divider"></div>
+</header>
+
+<!-- Envelope Stage -->
+<div class="envelope-stage" id="envelopeStage" data-state="closed">
+
+  <!-- 16:9 Poster (appears above envelope when open) -->
+  <div class="poster" id="poster">
+    <div class="poster-frame">
+      <div class="poster-corner tl"></div>
+      <div class="poster-corner tr"></div>
+      <div class="poster-corner bl"></div>
+      <div class="poster-corner br"></div>
+
+      <div class="poster-content">
+        <!-- Left: Title + Image -->
+        <div class="poster-left">
+          <div class="poster-header">
+            <div class="poster-title">滕王阁序</div>
+            <div class="poster-subtitle">唐 · 王勃</div>
+            <div class="poster-divider"></div>
+          </div>
+          <div class="poster-image-area">
+            <div class="poster-img-fallback">
+              <svg viewBox="0 0 200 120" fill="none">
+                <path d="M100,10 L70,30 L130,30 Z" stroke="#C9A961" stroke-width="1.5"/>
+                <path d="M60,30 L140,30 L145,40 L55,40 Z" stroke="#C9A961" stroke-width="1"/>
+                <path d="M65,40 L135,40 L130,55 L70,55 Z" stroke="#C9A961" stroke-width="1"/>
+                <path d="M70,55 L130,55 L125,70 L75,70 Z" stroke="#C9A961" stroke-width="1"/>
+                <path d="M75,70 L125,70 L120,85 L80,85 Z" stroke="#C9A961" stroke-width="1"/>
+                <path d="M80,85 L120,85 L115,100 L85,100 Z" stroke="#C9A961" stroke-width="1"/>
+                <rect x="85" y="100" width="30" height="15" stroke="#C9A961" stroke-width="1"/>
+                <line x1="100" y1="10" x2="100" y2="115" stroke="#C9A961" stroke-width="0.5" opacity="0.4"/>
+              </svg>
+              <span>滕王阁</span>
+            </div>
+            <img src="../04-图片资源/tengwangge/hero.png" alt="滕王阁" class="poster-img"
+                 onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <!-- Right: Text + Data -->
+        <div class="poster-right">
+          <div class="poster-text" id="posterText">
+            <div class="text-line">豫章故郡，洪都新府。<span class="accent">星分翼轸</span>，地接衡庐。</div>
+            <div class="text-line">襟三江而带五湖，控蛮荆而引瓯越。</div>
+            <div class="text-line">物华天宝，龙光射牛斗之墟；<span class="gold-text">人杰地灵</span>，徐孺下陈蕃之榻。</div>
+            <div class="text-line">时维九月，序属三秋。潦水尽而寒潭清，烟光凝而暮山紫。</div>
+            <div class="text-line"><span class="accent">落霞与孤鹜齐飞，秋水共长天一色。</span></div>
+            <div class="text-line">渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。</div>
+          </div>
+
+          <div class="poster-data" id="posterData">
+            <div class="data-badge">
+              <span class="num">29</span>
+              <span class="label">次毁建</span>
+            </div>
+            <div class="data-badge">
+              <span class="num">1350+</span>
+              <span class="label">年历史</span>
+            </div>
+            <div class="data-badge">
+              <span class="num">省级</span>
+              <span class="label">非遗名录</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Envelope -->
+  <div class="envelope" id="envelope">
+    <!-- Flap (top, rotates open) -->
+    <div class="envelope-flap"></div>
+
+    <!-- Body -->
+    <div class="envelope-body">
+      <div class="envelope-border">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+        <div class="envelope-seal"><span>滕</span></div>
+        <div class="envelope-label">滕王阁传说</div>
+        <div class="envelope-sublabel">省级非物质文化遗产</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hint -->
+  <div class="envelope-hint" id="envelopeHint">点击信封展开</div>
+</div>
+
+<!-- Docked tooltip -->
+<div class="docked-hint" id="dockedHint">点击展开信封</div>
+
+<!-- Stories Auto-Scroll Carousel -->
+<section class="stories-section">
+  <div class="stories-header">
+    <h2>滕王阁传说 · 非遗故事长卷</h2>
+    <p>自动轮播 · 鼠标悬停暂停</p>
+  </div>
+
+  <div class="stories-carousel">
+    <div class="stories-track-inner" id="storiesTrackInner">
+      <!-- Cards generated by JS, then duplicated for seamless loop -->
+    </div>
+  </div>
+
+  <div class="carousel-hint">
+    <span class="icon">⟵</span>
+    <span>鼠标移入暂停 · 移出继续</span>
+    <span class="icon">⟶</span>
+  </div>
+</section>
+
+<!-- Curtain (珠帘) Experience -->
+<section class="curtain-embed" id="artboard">
+  <canvas id="curtain" aria-label="可交互的自定义文字珠帘"></canvas>
+
+  <div class="curtain-title">江西非遗：滕王阁传说</div>
+
+  <div class="curtain-temple" id="temple">
+    <picture>
+      <source id="templeSource" srcset="../04-图片资源/tengwangge/twg.png" type="image/png" />
+      <img
+        id="templeImg"
+        src="../04-图片资源/tengwangge/twg.png"
+        fetchpriority="high"
+        decoding="async"
+        alt="滕王阁"
+      />
+    </picture>
+  </div>
+
+  <p class="curtain-caption" id="story">
+    <b>滕王阁传说 · 江西非遗</b>
+    滕王阁传说为江西省省级非物质文化遗产，自古流传于南昌赣江之滨。相传唐高祖之子李元婴任洪州都督时营建此阁，后因王勃即席挥毫写就《滕王阁序》而名动天下。民间更附会出「江神献图」「仙人抚阁」「子安乘鹤」等诸多神异故事，将楼阁的兴废与赣地百姓的悲欢相连。千余年间，滕王阁屡毁屡建凡二十九次，每一次重建都伴随着新的传说生长，成为江南文脉与市井记忆交织的活态标本。如今这些口耳相传的故事，仍由老者向孩童娓娓道来，延续着一座楼与一座城的精神羁绊。
+  </p>
+
+  <div class="curtain-cursor" id="cursor" aria-hidden="true"></div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-seal">阁</div>
+  <p>滕王阁传说 · 省级非物质文化遗产</p>
+  <p>数据展示 · 传承千年文脉</p>
+</footer>
+
+<script>
+// ===== Particle System =====
+(function initParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (15 + Math.random() * 20) + 's';
+    p.style.animationDelay = Math.random() * 20 + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    p.style.opacity = 0.2 + Math.random() * 0.3;
+    container.appendChild(p);
+  }
+})();
+
+// ===== Envelope Interaction =====
+const envelopeStage = document.getElementById('envelopeStage');
+const envelope = document.getElementById('envelope');
+const envelopeHint = document.getElementById('envelopeHint');
+const dockedHint = document.getElementById('dockedHint');
+const posterText = document.getElementById('posterText');
+const posterData = document.getElementById('posterData');
+
+let textRevealed = false;
+let isAnimating = false;
+
+function revealText() {
+  if (textRevealed) return;
+  textRevealed = true;
+  const lines = posterText.querySelectorAll('.text-line');
+  lines.forEach((line, i) => {
+    setTimeout(() => line.classList.add('visible'), i * 450 + 600);
+  });
+  setTimeout(() => posterData.classList.add('visible'), lines.length * 450 + 800);
+}
+
+envelope.addEventListener('click', () => {
+  if (isAnimating) return;
+  const state = envelopeStage.getAttribute('data-state');
+
+  if (state === 'closed') {
+    // Open envelope
+    envelopeStage.setAttribute('data-state', 'open');
+    envelopeHint.textContent = '点击信封收起';
+    revealText();
+  } else if (state === 'open') {
+    // Dock to bottom-left
+    isAnimating = true;
+    envelopeStage.setAttribute('data-state', 'docked');
+    envelopeHint.style.opacity = '0';
+    setTimeout(() => {
+      dockedHint.classList.add('show');
+      isAnimating = false;
+    }, 1200);
+  } else if (state === 'docked') {
+    // Fly back to center, then open
+    isAnimating = true;
+    dockedHint.classList.remove('show');
+    envelopeStage.setAttribute('data-state', 'closed');
+    setTimeout(() => {
+      envelopeStage.setAttribute('data-state', 'open');
+      envelopeHint.style.opacity = '';
+      envelopeHint.textContent = '点击信封收起';
+      isAnimating = false;
+    }, 700);
+  }
+});
+
+// ===== Story Data =====
+const stories = [
+  {
+    tag: '初唐 · 675年', title: '王勃挥毫', seal: '勃',
+    paragraphs: [
+      '唐高宗上元二年，初秋。洪都阎公重修滕王阁，大宴宾客。阎公欲夸其婿吴子章才学，预先命人撰序。',
+      '席间佯请诸客作序，众皆辞之。唯年少王勃，不辞而执笔。阎公不悦，拂袖而去，密令人报勃所书。',
+      '初报"南昌故郡，洪都新府"，公曰"亦是老生常谈"。再报"星分翼轸，地接衡庐"，公沉吟不语。',
+      '及至"落霞与孤鹜齐飞，秋水共长天一色"，公矍然起曰："此真天才，当垂不朽矣！"'
+    ]
+  },
+  {
+    tag: '唐 · 653年', title: '滕王建阁', seal: '滕',
+    paragraphs: [
+      '唐永徽四年，唐高祖之子李元婴封于洪州，是为滕王。',
+      '滕王雅好歌舞，性喜山水，遂于赣江之滨建阁，以为游观宴饮之所。',
+      '阁高七丈，飞檐翘角，金碧辉煌。登阁远眺，西山叠翠，赣水东流，尽收眼底。',
+      '后因王勃一序，阁以人名，人以阁传，遂为千古名胜。'
+    ]
+  },
+  {
+    tag: '千古名句', title: '落霞孤鹜', seal: '霞',
+    paragraphs: [
+      '"落霞与孤鹜齐飞，秋水共长天一色"——此句一出，千古传诵。',
+      '每当秋日黄昏，登阁西望，晚霞如火，孤鹜振翅，江天一色，浑然无际。',
+      '此景此情，正如王勃笔下所绘。千年来，无数文人登阁赏景，皆欲一睹此番胜境。',
+      '落霞不落，孤鹜不孤，只因那一序，将瞬间化为了永恒。'
+    ]
+  },
+  {
+    tag: '千年沧桑', title: '千载兴废', seal: '兴',
+    paragraphs: [
+      '自唐以来，滕王阁历经二十九次毁建。兵燹、火灾、水患，屡毁屡建。',
+      '每一次重建，皆凝聚一代工匠之心血与文人墨客之情怀。',
+      '宋大观二年重建，范致虚为之记；明景泰三年重修，韩雍作记。',
+      '清同治十一年复建，刘坤一督之。千年沧桑，阁虽屡毁，文脉不绝。'
+    ]
+  },
+  {
+    tag: '天文地理', title: '星分翼轸', seal: '星',
+    paragraphs: [
+      '古人以星象分野，豫章之地对应天上翼、轸二宿。',
+      '王勃以"星分翼轸"开篇，将滕王阁置于天地宇宙之间，气象恢弘。',
+      '地接衡庐，言其山川之胜；襟三江带五湖，状其水系之广。',
+      '阁之所建，非仅一地之景，实乃天地交汇、人文荟萃之所在。'
+    ]
+  },
+  {
+    tag: '非遗保护', title: '非遗传承', seal: '传',
+    paragraphs: [
+      '滕王阁传说列入省级非物质文化遗产名录，承载着赣鄱大地的文化记忆。',
+      '传说涵盖王勃作序、滕王建阁、神仙相助等数十个民间故事。',
+      '南昌百姓口耳相传，代代不绝，承载着一座城市的文化记忆。',
+      '今有专人整理记录，建立数据库，以数字化手段保存这份珍贵遗产。'
+    ]
+  },
+  {
+    tag: '文人雅集', title: '阁中帝子', seal: '阁',
+    paragraphs: [
+      '"阁中帝子今何在？槛外长江空自流。"王勃一序，道尽千古沧桑。',
+      '滕王李元婴早已湮没于历史长河，而滕王阁却因王勃之序名垂千古。',
+      '文以阁传，阁以文显，相得益彰，此乃中国文化之独特魅力。',
+      '千百年来，无数文人登阁赋诗，留下佳作万千，共同编织了滕王阁的文化图谱。'
+    ]
+  },
+  {
+    tag: '建筑之美', title: '飞阁流丹', seal: '飞',
+    paragraphs: [
+      '"层峦耸翠，上出重霄；飞阁流丹，下临无地。"',
+      '滕王阁建筑宏伟，碧瓦重檐，雕梁画栋，乃江南三大名楼之一。',
+      '阁凡三层，回廊四达，登临其上，如凌虚而行，飘飘欲仙。',
+      '历经千年重建，每一版滕王阁都凝聚着当时的建筑智慧与审美追求。'
+    ]
+  }
+];
+
+// Image data — all .jpg format
+const imagePlaceholders = [
+  {
+    title: '滕王阁巧克力模型',
+    desc: '以巧克力为材，精雕滕王阁之飞檐翘角，将非遗传说融入甜蜜艺术之中。',
+    src: '../04-图片资源/tengwangge/chocolate.png',
+    icon: 'M24,8 C20,8 16,10 14,14 C10,14 6,18 6,22 C6,28 12,32 16,30 C18,34 22,36 26,34 C30,36 36,32 36,26 C40,24 42,18 38,14 C36,10 32,8 28,8 L24,8 Z'
+  },
+  {
+    title: '滕王阁纸雕',
+    desc: '层层叠叠的纸雕艺术，以刀代笔，将滕王阁的层楼叠翠立体呈现于方寸之间。',
+    src: '../04-图片资源/tengwangge/paper-carving.png',
+    icon: 'M12,4 L36,4 L36,36 L12,36 Z M16,10 L32,10 M16,16 L32,16 M16,22 L32,22 M16,28 L32,28'
+  },
+  {
+    title: '滕王阁实拍风景',
+    desc: '赣江之滨，夕阳西下，飞阁流丹映晚霞，千年胜景尽收镜头之中。',
+    src: '../04-图片资源/tengwangge/scenery.jpg',
+    icon: 'M8,12 L40,12 L40,34 L8,34 Z M14,18 C16,16 20,16 22,18 M20,24 C22,22 24,22 26,24 M30,18 C31,17 33,17 34,18'
+  }
+];
+
+// ===== Generate All Cards =====
+const trackInner = document.getElementById('storiesTrackInner');
+const numChinese = ['壹','贰','叁','肆','伍','陆','柒','捌','玖','拾','拾壹','拾贰','拾叁','拾肆','拾伍'];
+
+function buildCardSet() {
+  const fragment = document.createDocumentFragment();
+  let cardNum = 0;
+  let imgIdx = 0;
+
+  for (let i = 0; i < 3; i++) {
+    fragment.appendChild(makeStoryCard(stories[i], cardNum++));
+  }
+  fragment.appendChild(makeImageCard(imagePlaceholders[0], imgIdx++));
+  for (let i = 3; i < 5; i++) {
+    fragment.appendChild(makeStoryCard(stories[i], cardNum++));
+  }
+  fragment.appendChild(makeImageCard(imagePlaceholders[1], imgIdx++));
+  for (let i = 5; i < 7; i++) {
+    fragment.appendChild(makeStoryCard(stories[i], cardNum++));
+  }
+  fragment.appendChild(makeImageCard(imagePlaceholders[2], imgIdx++));
+  fragment.appendChild(makeStoryCard(stories[7], cardNum++));
+
+  return fragment;
+}
+
+function makeStoryCard(story, idx) {
+  const card = document.createElement('div');
+  card.className = 'story-card';
+  const num = numChinese[idx] || (idx + 1);
+  let paragraphsHTML = '';
+  story.paragraphs.forEach(p => { paragraphsHTML += `<p>${p}</p>`; });
+  card.innerHTML = `
+    <div class="card-num">${num}</div>
+    <span class="card-tag">${story.tag}</span>
+    <h3>${story.title}</h3>
+    <div class="card-text">${paragraphsHTML}</div>
+    <div class="card-seal"><span>${story.seal}</span></div>
+  `;
+  return card;
+}
+
+function makeImageCard(img, idx) {
+  const card = document.createElement('div');
+  card.className = 'image-card';
+  card.innerHTML = `
+    <div class="img-frame">
+      <div class="img-fallback">
+        <svg class="fallback-pattern" viewBox="0 0 300 220" preserveAspectRatio="none">
+          <defs>
+            <pattern id="fp${idx}" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M0,20 Q10,10 20,20 T40,20" fill="none" stroke="#C9A961" stroke-width="0.5"/>
+              <circle cx="20" cy="20" r="1" fill="#C9A961"/>
+            </pattern>
+          </defs>
+          <rect width="300" height="220" fill="url(#fp${idx})"/>
+        </svg>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#C9A961" stroke-width="1.5">
+          <path d="${img.icon}" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>配图位置</span>
+      </div>
+      <img src="${img.src}" alt="${img.title}" class="card-img"
+           onerror="this.style.display='none'">
+      <div class="img-corner tl"></div>
+      <div class="img-corner tr"></div>
+      <div class="img-corner bl"></div>
+      <div class="img-corner br"></div>
+    </div>
+    <div class="img-info">
+      <div class="img-title">${img.title}</div>
+      <div class="img-desc">${img.desc}</div>
+    </div>
+  `;
+  return card;
+}
+
+// Generate cards, then duplicate for seamless infinite loop
+const set1 = buildCardSet();
+const set2 = buildCardSet();
+trackInner.appendChild(set1);
+trackInner.appendChild(set2);
+
+// Auto-open envelope on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    envelopeStage.setAttribute('data-state', 'open');
+    envelopeHint.textContent = '点击信封收起';
+    revealText();
+  }, 1000);
+});
+</script>
+
+<!-- Curtain (珠帘) interactive script -->
+<script>
+(() => {
+  const artboard = document.getElementById("artboard");
+  const canvas = document.getElementById("curtain");
+  const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+  const cursor = document.getElementById("cursor");
+  const temple = document.getElementById("temple");
+  const templeImg = document.getElementById("templeImg");
+  const chains = [];
+
+  const defaultGlyphs = `豫章故郡，洪都新府。星分翼轸，地接衡庐。襟三江而带五湖，控蛮荆而引瓯越。物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。雄州雾列，俊采星驰。台隍枕夷夏之交，宾主尽东南之美。都督阎公之雅望，棨戟遥临；宇文新州之懿范，襜帷暂驻。十旬休假，胜友如云；千里逢迎，高朋满座。腾蛟起凤，孟学士之词宗；紫电青霜，王将军之武库。家君作宰，路出名区；童子何知，躬逢胜饯。
+时维九月，序属三秋。潦水尽而寒潭清，烟光凝而暮山紫。俨骖騑于上路，访风景于崇阿；临帝子之长洲，得天人之旧馆。层峦耸翠，上出重霄；飞阁流丹，下临无地。鹤汀凫渚，穷岛屿之萦回；桂殿兰宫，即冈峦之体势。
+披绣闼，俯雕甍；山原旷其盈视，川泽纡其骇瞩。闾阎扑地，钟鸣鼎食之家；舸舰弥津，青雀黄龙之舳。云销雨霁，彩彻区明。落霞与孤鹜齐飞，秋水共长天一色。渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。
+遥襟甫畅，逸兴遄飞。爽籁发而清风生，纤歌凝而白云遏。睢园绿竹，气凌彭泽之樽；邺水朱华，光照临川之笔。四美具，二难并。穷睇眄于中天，极娱游于暇日。天高地迥，觉宇宙之无穷；兴尽悲来，识盈虚之有数。望长安于日下，目吴会于云间。地势极而南溟深，天柱高而北辰远。关山难越，谁悲失路之人？萍水相逢，尽是他乡之客。怀帝阍而不见，奉宣室以何年？
+呜呼！时运不齐，命途多舛。冯唐易老，李广难封。屈贾谊于长沙，非无圣主；窜梁鸿于海曲，岂乏明时？所赖君子见机，达人知命。老当益壮，宁移白首之心？穷且益坚，不坠青云之志。酌贪泉而觉爽，处涸辙以犹欢。北海虽赊，扶摇可接；东隅已逝，桑榆非晚。孟尝高洁，空余报国之情；阮籍猖狂，岂效穷途之哭！`;
+
+  const glyphs = defaultGlyphs;
+  const mouse = { x: -999, y: -999, oldX: -999, oldY: -999, active: false };
+  const physics = { strength: 0.82, radius: 34, friction: 0.95, gravity: 0.18 };
+  const sound = {
+    context: null, output: null, lastStrike: [], lastGlobal: 0, voices: 0,
+    scale: [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760],
+  };
+  const RIBBON_COLORS = [
+    "rgba(54, 60, 64, 0.05)", "rgba(40, 48, 52, 0.045)",
+    "rgba(70, 76, 80, 0.042)", "rgba(30, 36, 40, 0.038)",
+  ];
+  let width = 0, height = 0, dpr = 1;
+
+  function unlockSound() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!sound.context) {
+      const context = new AudioContext();
+      const output = context.createGain();
+      const compressor = context.createDynamicsCompressor();
+      const delay = context.createDelay(0.3);
+      const feedback = context.createGain();
+      const wet = context.createGain();
+      output.gain.value = 0.62; compressor.threshold.value = -18; compressor.ratio.value = 3;
+      delay.delayTime.value = 0.11; feedback.gain.value = 0.14; wet.gain.value = 0.13;
+      output.connect(compressor); output.connect(delay); delay.connect(feedback);
+      feedback.connect(delay); delay.connect(wet); wet.connect(compressor);
+      compressor.connect(context.destination);
+      sound.context = context; sound.output = output;
+    }
+    if (sound.context.state === "suspended") sound.context.resume().catch(() => {});
+  }
+
+  function strikeChain(columnIndex, impact, x) {
+    const context = sound.context;
+    if (!context || context.state !== "running" || impact < 1.1) return;
+    const timestamp = performance.now();
+    if (timestamp - (sound.lastStrike[columnIndex] || 0) < 95) return;
+    if (timestamp - sound.lastGlobal < 28 || sound.voices >= 8) return;
+    sound.lastStrike[columnIndex] = timestamp; sound.lastGlobal = timestamp; sound.voices += 1;
+    const now = context.currentTime;
+    const frequency = sound.scale[columnIndex % sound.scale.length];
+    const level = 0.028 + (Math.min(impact, 18) / 18) * 0.075;
+    const duration = 0.72 + Math.random() * 0.32;
+    const spatial = context.createStereoPanner ? context.createStereoPanner() : context.createGain();
+    const pan = Math.max(-0.9, Math.min(0.9, (x / width) * 2 - 1));
+    if (spatial.pan) spatial.pan.setValueAtTime(pan, now);
+    spatial.connect(sound.output);
+    [
+      { ratio: 1, amount: 1, decay: 1 }, { ratio: 2.01, amount: 0.24, decay: 0.62 },
+      { ratio: 3.96, amount: 0.1, decay: 0.38 },
+    ].forEach((partial) => {
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency * partial.ratio, now);
+      oscillator.detune.setValueAtTime((Math.random() - 0.5) * 8, now);
+      envelope.gain.setValueAtTime(level * partial.amount, now);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration * partial.decay);
+      oscillator.connect(envelope); envelope.connect(spatial);
+      oscillator.start(now); oscillator.stop(now + duration + 0.05);
+    });
+    window.setTimeout(() => { sound.voices = Math.max(0, sound.voices - 1); spatial.disconnect(); }, (duration + 0.15) * 1000);
+  }
+
+  function build() {
+    chains.length = 0;
+    const source = glyphs;
+    const narrow = width < 720;
+    const maxColumns = narrow ? 16 : 26;
+    const minColumns = 2;
+    const MIN_CURTAIN_HEIGHT = narrow ? 260 : 360;
+    const fontSpacingFactor = 17;
+    const absoluteMinRows = Math.ceil(MIN_CURTAIN_HEIGHT / fontSpacingFactor);
+    const rowCapacity = Math.max(1, absoluteMinRows - 1);
+    let columns = Math.max(minColumns, Math.min(maxColumns, Math.ceil(source.length / rowCapacity)));
+
+    const templeRect = temple.getBoundingClientRect();
+    const artboardRect = artboard.getBoundingClientRect();
+    const buildingCenter = templeRect.left - artboardRect.left + templeRect.width * 0.5;
+    const columnGap = narrow ? 16 : 24;
+    const maxCurtainWidth = width * 0.94;
+    const curtainWidth = Math.min(maxCurtainWidth, (columns - 1) * columnGap);
+    const left = buildingCenter - curtainWidth / 2;
+    const templeTop = templeRect.top - artboardRect.top;
+    const imageBottom = templeTop + templeRect.height - 2;
+
+    const requiredTextRows = Math.max(1, Math.ceil(source.length / columns)) + 1;
+    const reserveTop = imageBottom + 14;
+    const reserveBottom = narrow ? 170 : 210;
+    const availTop = reserveTop;
+    const availBottom = height - reserveBottom;
+    const span = Math.max(1, availBottom - availTop);
+    const maxAvailableRows = Math.max(absoluteMinRows, Math.floor(span / fontSpacingFactor) + 1);
+    let rows = Math.max(absoluteMinRows, requiredTextRows);
+    rows = Math.min(maxAvailableRows, rows);
+
+    const segFit = span / (rows - 1 || 1);
+    const segmentLength = Math.max(6.4, Math.min(segFit, 30));
+    const top = availTop + (span - (rows - 1) * segmentLength) / 2;
+
+    for (let column = 0; column < columns; column += 1) {
+      const x = columns > 1 ? left + (column * curtainWidth) / (columns - 1) : buildingCenter;
+      const readingColumn = columns - 1 - column;
+      const chain = [];
+      for (let row = 0; row < rows; row += 1) {
+        const y = top + (row === 0 ? 0 : 4) + row * segmentLength;
+        let charToShow = "";
+        if (row > 0) {
+          const textRowIndex = row - 1;
+          const textRowsCount = rows - 1;
+          const globalIndex = readingColumn * textRowsCount + textRowIndex;
+          if (globalIndex < source.length) charToShow = source[globalIndex];
+        }
+        chain.push({
+          x, y, oldX: x, oldY: y, anchorX: x, anchorY: y,
+          pinned: row === 0, restLength: segmentLength, char: charToShow, alpha: 0.8,
+        });
+      }
+      chain._ribbon = null;
+      chains.push(chain);
+    }
+  }
+
+  function resize() {
+    const rect = artboard.getBoundingClientRect();
+    width = rect.width; height = rect.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const fontSize = width < 720 ? 9.5 : 10.5;
+    ctx.font = `500 ${fontSize}px "Songti SC", SimSun, Georgia, serif`;
+    build();
+  }
+
+  function injectMouseDelta() {
+    if (!mouse.active) return;
+    const moveX = mouse.x - mouse.oldX, moveY = mouse.y - mouse.oldY;
+    const speed = Math.hypot(moveX, moveY);
+    if (speed < 0.01 || speed > 80) return;
+    for (let chainIndex = 0; chainIndex < chains.length; chainIndex += 1) {
+      const chain = chains[chainIndex];
+      let strongestImpact = 0;
+      for (let index = 1; index < chain.length; index += 1) {
+        const point = chain[index];
+        const distance = Math.hypot(point.x - mouse.oldX, point.y - mouse.oldY);
+        if (distance >= physics.radius) continue;
+        const falloff = 1 - distance / physics.radius;
+        strongestImpact = Math.max(strongestImpact, speed * falloff);
+        point.x += moveX * physics.strength * falloff;
+        point.y += moveY * physics.strength * falloff;
+      }
+      if (strongestImpact > 0) strikeChain(chainIndex, strongestImpact, chain[0].x);
+    }
+  }
+
+  function integrate() {
+    for (const chain of chains) {
+      for (const point of chain) {
+        if (point.pinned) continue;
+        const velocityX = (point.x - point.oldX) * physics.friction;
+        const velocityY = (point.y - point.oldY) * physics.friction;
+        point.oldX = point.x; point.oldY = point.y;
+        point.x += velocityX; point.y += velocityY + physics.gravity;
+      }
+    }
+  }
+
+  function constrain() {
+    for (let pass = 0; pass < 6; pass += 1) {
+      for (const chain of chains) {
+        const anchor = chain[0];
+        anchor.x = anchor.anchorX; anchor.y = anchor.anchorY;
+        for (let index = 1; index < chain.length; index += 1) {
+          const a = chain[index - 1], b = chain[index];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const distance = Math.max(0.0001, Math.hypot(dx, dy));
+          const difference = (distance - b.restLength) / distance;
+          if (a.pinned) { b.x -= dx * difference; b.y -= dy * difference; }
+          else {
+            const cx = dx * difference * 0.5, cy = dy * difference * 0.5;
+            a.x += cx; a.y += cy; b.x -= cx; b.y -= cy;
+          }
+        }
+      }
+    }
+  }
+
+  function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+
+  function updateRibbons(widthParam) {
+    for (let c = 0; c < chains.length; c += 1) {
+      const chain = chains[c]; const n = chain.length;
+      let ribbon = chain._ribbon;
+      if (!ribbon || ribbon.length !== n) {
+        ribbon = chain._ribbon = new Array(n);
+        for (let i = 0; i < n; i += 1) ribbon[i] = { lx: 0, ly: 0, rx: 0, ry: 0 };
+      }
+      for (let i = 0; i < n; i += 1) {
+        const prev = chain[i === 0 ? 0 : i - 1];
+        const next = chain[i === n - 1 ? n - 1 : i + 1];
+        const dx = next.x - prev.x, dy = next.y - prev.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dist, ny = dx / dist;
+        const extraExtend = i === n - 1 ? 6.5 : 0;
+        const point = chain[i], p = ribbon[i];
+        p.lx = point.x + nx * widthParam; p.ly = point.y + ny * widthParam + extraExtend;
+        p.rx = point.x - nx * widthParam; p.ry = point.y - ny * widthParam + extraExtend;
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    const columnsCount = chains.length;
+    if (!columnsCount) return;
+    const widthParam = clamp(((width * 0.84) / columnsCount) * 0.34, 4.5, 6.5);
+    updateRibbons(widthParam);
+
+    ctx.shadowColor = "rgba(31, 32, 36, 0.08)"; ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 1.2; ctx.shadowOffsetY = 2;
+    ctx.lineWidth = 0.5; ctx.strokeStyle = "rgba(31, 32, 36, 0.06)";
+
+    for (let tone = 0; tone < 4; tone += 1) {
+      ctx.beginPath();
+      for (let c = tone; c < columnsCount; c += 4) {
+        const ribbon = chains[c]._ribbon; const n = ribbon.length;
+        if (n < 2) continue;
+        ctx.moveTo(ribbon[0].lx, ribbon[0].ly);
+        for (let i = 1; i < n; i += 1) ctx.lineTo(ribbon[i].lx, ribbon[i].ly);
+        for (let i = n - 1; i >= 0; i -= 1) ctx.lineTo(ribbon[i].rx, ribbon[i].ry);
+        ctx.closePath();
+      }
+      ctx.fillStyle = RIBBON_COLORS[tone]; ctx.fill(); ctx.stroke();
+    }
+
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+
+    ctx.beginPath();
+    for (let c = 0; c < columnsCount; c += 1) {
+      const anchor = chains[c][0];
+      ctx.moveTo(anchor.x + 1.8, anchor.y + 2);
+      ctx.arc(anchor.x, anchor.y + 2, 1.8, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = "rgba(156, 43, 34, 0.66)"; ctx.fill();
+
+    ctx.fillStyle = "#1f2024";
+    for (let c = 0; c < columnsCount; c += 1) {
+      const chain = chains[c];
+      for (let index = 1; index < chain.length; index += 1) {
+        const point = chain[index];
+        if (!point.char) continue;
+        ctx.fillText(point.char, point.x, point.y);
+      }
+    }
+  }
+
+  function frame() {
+    injectMouseDelta();
+    mouse.oldX = mouse.x; mouse.oldY = mouse.y;
+    integrate(); constrain(); draw();
+    requestAnimationFrame(frame);
+  }
+
+  function enter(event) {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = mouse.oldX = event.clientX - rect.left;
+    mouse.y = mouse.oldY = event.clientY - rect.top;
+    mouse.active = true;
+    cursor.style.left = `${mouse.x}px`; cursor.style.top = `${mouse.y}px`;
+    artboard.classList.add("is-active");
+  }
+  function move(event) {
+    if (!mouse.active) enter(event);
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = event.clientX - rect.left; mouse.y = event.clientY - rect.top;
+    cursor.style.left = `${mouse.x}px`; cursor.style.top = `${mouse.y}px`;
+  }
+  function leave() { mouse.active = false; artboard.classList.remove("is-active"); }
+
+  canvas.addEventListener("pointerenter", enter);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerleave", leave);
+  window.addEventListener("pointerdown", unlockSound, { passive: true });
+  window.addEventListener("resize", resize);
+
+  if (templeImg.complete) resize();
+  else { resize(); templeImg.addEventListener("load", resize); }
+  frame();
+})();
+</script>
+
+  <script src="../shared.js"></script>
+</body>
+</html>

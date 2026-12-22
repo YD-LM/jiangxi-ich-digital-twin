@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陶渊明与江西 · 归园田居</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flipbook.css">
+<style>.poet-bg{background-image:url('bg_taoyuanming.jpg')}</style>
+</head>
+<body>
+
+<!-- 诗人半透明背景 -->
+<div class="poet-bg"></div><div class="poet-veil"></div>
+
+<!-- 氛围 -->
+<div class="ambient"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>
+
+<!-- 翻页提示 -->
+<div class="hint">点击右侧翻下页 · 左侧翻上页 · 方向键亦可</div>
+
+<!-- ========== 场景 / 翻书（共八页） ========== -->
+<div class="scene">
+  <div class="book" id="book">
+
+    <!-- 左侧空白页 -->
+    <div class="blank-page"><div class="paper-bg"></div><div class="deckle-edge"></div><div class="watermark"><span>渊明</span></div></div>
+
+    <!-- 书脊 -->
+    <div class="spine"></div>
+
+    <!-- 第1叶：封面（右）/ 壹·柴桑故里（左） -->
+    <div class="leaf" data-leaf="0">
+
+      <!-- 封面 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/><path d="M8,8 Q12,4 16,6 Q14,10 10,12 Q6,10 8,8" fill="#4a7c7c" opacity=".3"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>田园</span></div>
+        <div class="page-frame cover-page">
+          <svg class="cover-illust" width="280" height="90" viewBox="0 0 280 90">
+            <defs>
+              <linearGradient id="cv-m1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a3a3a" stop-opacity=".45"/><stop offset="100%" stop-color="#4a7c7c" stop-opacity=".08"/></linearGradient>
+              <linearGradient id="cv-m2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2d5a5a" stop-opacity=".32"/><stop offset="100%" stop-color="#5f9ea0" stop-opacity=".04"/></linearGradient>
+              <linearGradient id="cv-gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a67c1e" stop-opacity=".35"/><stop offset="100%" stop-color="#a67c1e" stop-opacity=".06"/></linearGradient>
+            </defs>
+            <path d="M0,72 Q50,30 95,48 Q145,22 195,46 Q245,28 280,48 L280,100 L0,100Z" fill="url(#cv-m2)"/>
+            <path d="M0,84 Q40,58 78,66 Q118,42 158,62 Q198,42 238,62 Q268,52 280,64 L280,100 L0,100Z" fill="url(#cv-m1)"/>
+            <path d="M0,92 Q140,94 280,92 L280,100 L0,100Z" fill="url(#cv-gold)" opacity=".2"/>
+            <g opacity=".4" fill="#b8463a"><circle cx="30" cy="86" r="3"/><circle cx="42" cy="82" r="2.5"/><circle cx="55" cy="87" r="3"/><circle cx="68" cy="83" r="2.5"/><circle cx="80" cy="88" r="2.5"/></g>
+            <g opacity=".38" transform="translate(190,70)"><path d="M-3,6 L24,6 L10,-3Z" fill="#1a3a3a"/><rect x="2" y="6" width="17" height="10" fill="#1a3a3a" opacity=".75"/></g>
+          </svg>
+          <div class="cover-title">陶渊明<br>归园田居</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">五柳先生 · 田园诗祖</div>
+          <div class="cover-meta">东晋 · 三六五 — 四二七 · 浔阳柴桑</div>
+          <div class="seal" style="bottom:36px;right:36px;width:48px;height:48px"><div class="seal-grid" style="font-size:11px"><span>五柳</span><span>先生</span></div></div>
+        </div>
+        <div class="paper-cut">
+          <svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="tyc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a3a" stop-opacity=".13"/><stop offset="1" stop-color="#1a3a3a" stop-opacity=".42"/></linearGradient>
+            <linearGradient id="tyc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".09"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".33"/></linearGradient></defs>
+            <path d="M0,80 Q120,46 240,62 Q360,34 480,58 L800,120 L0,120Z" fill="url(#tyc2)"/>
+            <path d="M0,96 Q90,72 200,82 Q320,56 460,80 L800,120 L0,120Z" fill="url(#tyc1)"/>
+            <g opacity=".3" fill="#a67c1e"><circle cx="120" cy="104" r="2.5"/><circle cx="150" cy="100" r="2"/><circle cx="180" cy="108" r="2.5"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 壹·柴桑故里 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>柴桑</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">壹</div>
+              <div class="title-box"><div class="page-title">柴桑故里 · 浔阳之子</div><div class="page-sub">CHAISANG · 生于九江</div></div>
+            </div>
+            <div class="page-mark">东晋兴宁三年<br>三六五年</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">陶渊明，名潜，字元亮，自号<strong>五柳先生</strong>，世称<strong>靖节先生</strong>，<span class="era">东晋兴宁三年（365）</span>生于浔阳<strong class="hl">柴桑</strong>（今江西九江西南）。曾祖陶侃为东晋开国名将；他自幼"闲静少言，不慕荣利"，居于<strong class="hl">庐山</strong>脚下的栗里，与九江山水相伴一生。</p>
+            <p class="desc">九江依庐山、临长江、傍鄱阳湖，山川灵秀。渊明的血脉与诗魂，皆植根于这片<strong class="hl">江右沃土</strong>；他笔下的南山即巍巍庐山，归耕的田园即柴桑的阡陌桑麻。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>江西省级非遗 · 九江</div>
+                <div class="heritage-name">陶渊明传说</div>
+                <div class="heritage-text">列入江西省非物质文化遗产。九江建有陶渊明纪念馆、靖节祠，栗里陶村世代传颂其归隐遗风。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">采菊东篱下<br>悠然见南山</div><div class="poem-cite">饮酒·其五</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">柴桑 · 庐山脚下</span><span>卷一</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>柴桑</span><span>故里</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ty1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".28"/></linearGradient><linearGradient id="ty1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".38"/></linearGradient></defs><path d="M0,74 Q110,46 220,60 Q340,32 460,54 Q540,30 660,52 Q740,42 800,56 L800,120 L0,120Z" fill="url(#ty1a)"/><path d="M0,90 Q120,66 240,78 Q360,54 480,74 Q600,56 720,74 Q800,66 800,78 L800,120 L0,120Z" fill="url(#ty1b)"/><g opacity=".3" fill="#a67c1e"><circle cx="120" cy="64" r="2.5"/><circle cx="140" cy="60" r="2.5"/><circle cx="160" cy="66" r="2.5"/></g></svg></div>
+      </div>
+    </div>
+
+    <!-- 第2叶：贰·彭泽挂印（右）/ 叁·田园诗祖（左） -->
+    <div class="leaf" data-leaf="1">
+
+      <!-- 贰·彭泽挂印 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>彭泽</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">贰</div>
+              <div class="title-box"><div class="page-title">彭泽挂印 · 归去来兮</div><div class="page-sub">PENGZE · 不为五斗米折腰</div></div>
+            </div>
+            <div class="page-mark">义熙元年<br>四〇五年</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">渊明早年为生计几度出仕。<span class="era">义熙元年（405）</span>出任<strong>彭泽县令</strong>（今江西彭泽）。郡遣督邮至县，属吏请他束带迎候，他喟然长叹：<strong class="hl">"吾不能为五斗米折腰向乡里小儿！"</strong>遂解印去职，赋《归去来兮辞》，终身不仕。</p>
+            <p class="desc">彭泽一别，是中国文人风骨的千古一挥。他放下俸禄簪缨，拾起<strong>精神自由</strong>，自此江西的田园山水中多了一位躬耕饮酒的隐者，也多了一种影响千年的<strong>"归隐"</strong>文化母题。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>江西省级非遗 · 九江</div>
+                <div class="heritage-name">九江封缸酒酿造技艺</div>
+                <div class="heritage-text">渊明"偶有名酒，无夕不饮"，九江封缸酒酿造技艺为省级非遗，酒文化与隐逸诗心相映成趣。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">归去来兮<br>田园将芜<br>胡不归</div><div class="poem-cite">归去来兮辞</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">彭泽 · 挂印处</span><span>卷一</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>归去</span><span>来兮</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ty2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".1"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".32"/></linearGradient><linearGradient id="ty2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a3a" stop-opacity=".16"/><stop offset="1" stop-color="#1a3a3a" stop-opacity=".44"/></linearGradient></defs><rect x="0" y="55" width="800" height="65" fill="url(#ty2a)"/><path d="M0,95 Q100,80 200,86 Q320,70 440,84 Q560,70 680,86 Q760,78 800,88 L800,120 L0,120Z" fill="url(#ty2b)"/><g opacity=".4" transform="translate(300,52)"><path d="M0,0 L26,0 L22,7 L4,7Z" fill="#1a3a3a"/><line x1="13" y1="0" x2="13" y2="-15" stroke="#1a3a3a" stroke-width=".7"/></g></svg></div>
+      </div>
+
+      <!-- 叁·田园诗祖 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>桃源</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">叁</div>
+              <div class="title-box"><div class="page-title">田园诗祖 · 桃源理想</div><div class="page-sub">POETRY · 归园田居</div></div>
+            </div>
+            <div class="page-mark">归隐柴桑<br>四〇五后</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">归隐之后，渊明躬耕于柴桑田园，写下《归园田居》《饮酒》《桃花源记》等不朽篇章，开创中国<strong class="hl">田园诗</strong>一脉，被尊为"古今隐逸诗人之宗"。以质朴自然之笔，写农耕、饮酒、菊松、归鸟。</p>
+            <p class="desc">《桃花源记》以江右山水为底色，勾勒"黄发垂髫，并怡然自乐"的理想国，成为中华文化中最动人的<strong class="hl">乌托邦</strong>想象。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 江西</div>
+                <div class="heritage-name">赣剧（含青阳腔）</div>
+                <div class="heritage-text">赣剧常演田园隐逸题材，陶渊明式"渔樵耕读"母题融入江西戏曲非遗，隐士形象搬演于红氍毹上。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">种豆南山下<br>草盛豆苗稀</div><div class="poem-cite">归园田居</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">柴桑 · 田园深处</span><span>卷一</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>田园</span><span>之宗</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ty3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".26"/></linearGradient><linearGradient id="ty3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".36"/></linearGradient></defs><path d="M0,70 Q110,42 220,56 Q340,26 460,50 Q540,24 660,48 Q740,38 800,54 L800,120 L0,120Z" fill="url(#ty3a)"/><path d="M0,86 Q120,64 240,74 Q360,52 480,68 Q600,52 720,68 Q800,60 800,74 L800,120 L0,120Z" fill="url(#ty3b)"/><g opacity=".4" transform="translate(220,76)"><line x1="0" y1="0" x2="0" y2="16" stroke="#5c3d28" stroke-width="1"/><circle cx="-4" cy="-2" r="4" fill="#b8463a" opacity=".4"/><circle cx="4" cy="-4" r="4" fill="#b8463a" opacity=".4"/><circle cx="0" cy="-8" r="4.5" fill="#b8463a" opacity=".4"/></g></svg></div>
+      </div>
+    </div>
+
+    <!-- 第3叶：肆·东篱采菊（右）/ 伍·庐山种豆（左） -->
+    <div class="leaf" data-leaf="2">
+
+      <!-- 肆·东篱采菊 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>东篱</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">肆</div>
+              <div class="title-box"><div class="page-title">东篱采菊 · 菊酒诗心</div><div class="page-sub">CHRYSANTHEMUM · 重阳之俗</div></div>
+            </div>
+            <div class="page-mark">秋菊之落英<br>隐逸之趣</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">渊明爱菊成癖，"秋菊之落英"入诗入酒。<strong class="hl">重阳赏菊、饮菊酒</strong>之俗，自晋代便流传江右千年，至今仍是赣地节令风情。</p>
+            <p class="desc">遍植篱菊的田园意象，化作江西村落美学的源头；菊之傲霜，恰是五柳先生不肯折腰的风骨写照。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 婺源</div>
+                <div class="heritage-name">婺源三雕（砖木石）</div>
+                <div class="heritage-text">婺源砖木石三雕题材多取渔樵耕读、篱菊归隐，陶渊明式隐逸母题刻入门楼照壁，为国家级非遗。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">秋菊有佳色<br>裛露掇其英</div><div class="poem-cite">饮酒·其七</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">东篱 · 篱菊</span><span>卷一</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>东篱</span><span>采菊</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ty4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".26"/></linearGradient><linearGradient id="ty4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".34"/></linearGradient></defs><path d="M0,74 Q110,46 220,60 Q340,32 460,54 Q540,30 660,52 Q740,42 800,56 L800,120 L0,120Z" fill="url(#ty4a)"/><path d="M0,90 Q120,66 240,78 Q360,54 480,74 Q600,56 720,74 Q800,66 800,78 L800,120 L0,120Z" fill="url(#ty4b)"/><g opacity=".35" fill="#b8463a"><circle cx="120" cy="62" r="3"/><circle cx="140" cy="58" r="2.5"/><circle cx="160" cy="64" r="3"/><circle cx="430" cy="66" r="2.5"/><circle cx="470" cy="62" r="3"/></g></svg></div>
+      </div>
+
+      <!-- 伍·庐山种豆 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>匡庐</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">伍</div>
+              <div class="title-box"><div class="page-title">南山种豆 · 云雾茶乡</div><div class="page-sub">LUSHAN · 茶事悠然</div></div>
+            </div>
+            <div class="page-mark">庐山云雾<br>汉晋贡茶</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">渊明笔下的<strong class="hl">南山即巍巍庐山</strong>；"种豆南山下"写尽躬耕之乐。庐山云雾缭绕，自汉晋便产茶，茶农于云山之间采制。</p>
+            <p class="desc">山水田园与茶事相生，恰如渊明南山种豆之悠然——一片茶叶里，也藏着江右文人的隐逸诗境。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>江西省级非遗 · 庐山</div>
+                <div class="heritage-name">庐山云雾茶制作技艺</div>
+                <div class="heritage-text">庐山云雾茶自晋代为贡茶，制作技艺列入江西省级非遗，云山茶事与田园诗境一脉相承。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">晨兴理荒秽<br>带月荷锄归</div><div class="poem-cite">归园田居</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">庐山 · 云雾茶乡</span><span>卷一</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>南山</span><span>种豆</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ty5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".26"/></linearGradient><linearGradient id="ty5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".36"/></linearGradient></defs><path d="M0,72 Q110,42 220,56 Q340,26 460,50 Q540,24 660,48 Q740,38 800,54 L800,120 L0,120Z" fill="url(#ty5a)"/><path d="M0,88 Q120,64 240,74 Q360,52 480,68 Q600,52 720,68 Q800,60 800,74 L800,120 L0,120Z" fill="url(#ty5b)"/><g opacity=".3" fill="#5c3d28"><path d="M300,60 q4,-12 8,0 q-4,6 -8,0z"/><path d="M320,66 q3,-9 6,0 q-3,5 -6,0z"/><path d="M500,64 q4,-12 8,0 q-4,6 -8,0z"/></g></svg></div>
+      </div>
+    </div>
+
+    <!-- 第4叶：陆·非遗匠心（右）/ 封底（左） -->
+    <div class="leaf" data-leaf="3">
+
+      <!-- 陆·非遗匠心 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>遗韵</span></div>
+        <div class="page-frame cover-page">
+          <div class="cover-divider" style="height:26px;margin:8px auto"></div>
+          <div class="cover-title" style="font-size:32px;letter-spacing:6px">非遗匠心<br>山河印记</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">陶渊明田园文化 · 隐逸美学</div>
+          <p class="desc" style="font-size:11.5px;line-height:1.9;max-width:80%;margin:14px auto 0;text-align:justify">陶渊明的田园美学与隐逸精神，深刻塑造了江西非遗的创作母题——<strong class="hl">瑞昌剪纸</strong>的篱菊纹样、<strong class="hl">婺源三雕</strong>的渔樵耕读、<strong class="hl">赣剧</strong>的隐士形象、<strong class="hl">景德镇陶瓷</strong>的文人画意，皆可见五柳风骨。</p>
+          <div class="back-poem" style="margin-top:16px;font-size:18px">结庐在人境<br>而无车马喧</div>
+          <div class="back-year">江右人文 · 卷一终</div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="tye1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".06"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".22"/></linearGradient></defs><path d="M0,80 Q120,50 240,68 Q360,42 480,64 Q600,46 720,66 Q780,56 800,70 L800,120 L0,120Z" fill="url(#tye1)"/></svg></div>
+      </div>
+
+      <!-- 封底 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <div class="watermark"><span>归隐</span></div>
+        <div class="page-frame back-page">
+          <div class="back-poem">问君何能尔<br>心远地自偏</div>
+          <div class="back-sub">陶渊明 · 饮酒 · 其五</div>
+          <div class="back-year">东晋 · 四二七年卒 · 享年六十三</div>
+          <div class="back-poem" style="margin-top:30px;font-size:18px">归去来兮<br>请息交以绝游</div>
+          <div class="back-sub" style="margin-top:15px">归去来兮辞</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<a class="home-btn" href="index.html"><span class="home-ico">⌂</span>江右人文首页</a>
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" aria-label="上一页">‹</button>
+  <div class="indicator"><span class="cur" id="curPage">1</span><span class="sep">/</span><span id="totalPages">8</span></div>
+  <button class="nav-btn" id="nextBtn" aria-label="下一页">›</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var book=document.getElementById('book');
+  var leaves=Array.from(book.querySelectorAll('.leaf'));
+  var prevBtn=document.getElementById('prevBtn');
+  var nextBtn=document.getElementById('nextBtn');
+  var curPageEl=document.getElementById('curPage');
+  var totalPagesEl=document.getElementById('totalPages');
+  var TOTAL=8;
+  totalPagesEl.textContent=TOTAL;
+  var totalSpreads=leaves.length+1;
+  var currentSpread=0;
+
+  function updateIndicator(){
+    // 当前右页编号 = 2×展开 + 1，封底页封顶为 8
+    var p=Math.min(2*currentSpread+1,TOTAL);
+    curPageEl.textContent=p;
+  }
+  function updateButtons(){prevBtn.disabled=currentSpread===0;nextBtn.disabled=currentSpread===totalSpreads-1}
+  function updateZIndex(){
+    leaves.forEach(function(leaf,i){
+      if(i<currentSpread){leaf.style.zIndex=i+1}
+      else{leaf.style.zIndex=leaves.length-i+10}
+    });
+  }
+  function next(){
+    if(currentSpread<totalSpreads-1){
+      if(currentSpread<leaves.length){leaves[currentSpread].classList.add('flipped')}
+      currentSpread++;
+      updateZIndex();updateIndicator();updateButtons();
+    }
+  }
+  function prev(){
+    if(currentSpread>0){
+      currentSpread--;
+      if(currentSpread<leaves.length){leaves[currentSpread].classList.remove('flipped')}
+      updateZIndex();updateIndicator();updateButtons();
+    }
+  }
+  nextBtn.addEventListener('click',function(e){e.stopPropagation();next()});
+  prevBtn.addEventListener('click',function(e){e.stopPropagation();prev()});
+  book.addEventListener('click',function(e){
+    var rect=book.getBoundingClientRect();
+    var x=e.clientX-rect.left;
+    if(x>rect.width/2){next()}else{prev()}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+  });
+  var tsX=0;
+  book.addEventListener('touchstart',function(e){tsX=e.changedTouches[0].screenX},{passive:true});
+  book.addEventListener('touchend',function(e){
+    var d=e.changedTouches[0].screenX-tsX;
+    if(Math.abs(d)>50){d<0?next():prev()}
+  },{passive:true});
+  for(var i=0;i<8;i++){
+    (function(i){
+      var p=document.createElement('div');
+      p.style.cssText='position:fixed;top:-20px;left:'+(Math.random()*100)+'vw;width:8px;height:8px;border-radius:50% 0 50% 50%;background:#b8463a;opacity:'+((Math.random()*.3+.15))+';z-index:999;pointer-events:none;animation:fall '+((Math.random()*6+6))+'s linear infinite;animation-delay:'+(Math.random()*5)+'s';
+      document.body.appendChild(p);
+    })(i);
+  }
+  updateZIndex();updateIndicator();updateButtons();
+})();
+</script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

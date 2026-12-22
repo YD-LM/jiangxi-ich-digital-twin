@@ -1,0 +1,312 @@
+/* 江西文脉智能体 — 小黑猫悬浮组件 v3 */
+
+:root {
+  --agent-bubble-bg: #ffffff;
+  --agent-bubble-text: #1f1f1f;
+  --agent-bubble-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  --agent-input-bg: rgba(0, 0, 0, 0.78);
+  --agent-input-border: rgba(255, 255, 255, 0.08);
+  --agent-input-text: #ffffff;
+  --agent-input-placeholder: rgba(255, 255, 255, 0.5);
+  --agent-send-bg: #ffffff;
+  --agent-send-text: #111111;
+  --agent-transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 整体悬浮容器 */
+.agent-widget {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 360px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.agent-widget > * {
+  pointer-events: auto;
+}
+
+/* 回复气泡 */
+.agent-bubble {
+  position: relative;
+  max-width: 320px;
+  min-width: 180px;
+  margin-bottom: 10px;
+  background: var(--agent-bubble-bg);
+  color: var(--agent-bubble-text);
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: var(--agent-bubble-shadow);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: var(--agent-transition);
+}
+
+.agent-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 气泡小三角，指向猫的脑袋（偏左） */
+.agent-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 36%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid var(--agent-bubble-bg);
+}
+
+.bubble-content {
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+
+.bubble-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bubble-content::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 2px;
+}
+
+/* 思考中动画 */
+.agent-bubble.thinking .bubble-content {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 22px;
+}
+
+.agent-bubble.thinking .dot {
+  width: 7px;
+  height: 7px;
+  background: #999;
+  border-radius: 50%;
+  animation: thinking-dot 1.4s infinite ease-in-out both;
+}
+
+.agent-bubble.thinking .dot:nth-child(1) { animation-delay: -0.32s; }
+.agent-bubble.thinking .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes thinking-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* 错误提示 */
+.bubble-error {
+  color: #cf1322;
+  font-size: 13px;
+}
+
+/* 小黑猫容器，压在输入框上 */
+.agent-cat {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -14px;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.28));
+}
+
+/* 猫背后的柔光，让黑色小猫在黑色输入框上也清晰可见 */
+.agent-cat::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 64px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 黑色半透明输入框 */
+.agent-input-bar {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--agent-input-bg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 28px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.agent-input-bar textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--agent-input-text);
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 90px;
+  min-height: 22px;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  padding: 5px 2px;
+}
+
+.agent-input-bar textarea::placeholder {
+  color: var(--agent-input-placeholder);
+}
+
+.agent-input-bar .send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--agent-send-bg);
+  color: var(--agent-send-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.agent-input-bar .send-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.08);
+}
+
+.agent-input-bar .send-btn:disabled {
+  background: #666;
+  color: #aaa;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 打字机光标 */
+.cursor-blink {
+  display: inline-block;
+  color: #888;
+  animation: cursor-blink-anim 0.8s infinite;
+}
+
+@keyframes cursor-blink-anim {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Markdown 样式（气泡内） */
+.bubble-content strong {
+  color: #111;
+  font-weight: 600;
+}
+
+.bubble-content .md-li {
+  padding-left: 8px;
+  margin: 4px 0;
+  position: relative;
+}
+
+.bubble-content .md-li-bullet {
+  padding-left: 4px;
+}
+
+.bubble-content .md-h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin: 8px 0 4px;
+}
+
+.bubble-content .md-h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 6px 0 4px;
+}
+
+.bubble-content .md-inline-code {
+  background: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.bubble-content .md-code {
+  background: #f5f5f5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+
+.bubble-content .md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.bubble-content .md-table td {
+  border: 1px solid #e0e0e0;
+  padding: 4px 8px;
+}
+
+.bubble-content .md-link {
+  color: #d32f2f;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed #d32f2f;
+  transition: all 0.2s;
+}
+
+.bubble-content .md-link:hover {
+  color: #b71c1c;
+  border-bottom: 1px solid #b71c1c;
+}
+
+/* 移动端适配 */
+@media (max-width: 480px) {
+  .agent-widget {
+    width: calc(100vw - 32px);
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .agent-bubble {
+    max-width: calc(100vw - 72px);
+  }
+
+  .agent-cat {
+    margin-bottom: -14px;
+  }
+
+  .agent-avatar {
+    width: 95px;
+    height: 95px;
+  }
+
+  .agent-input-bar {
+    padding: 8px 12px;
+  }
+}

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>豫章绣 - 江西文脉</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f4efe9;
+      font-family: 'Georgia', 'Noto Serif SC', 'Songti SC', serif;
+      color: #2c241f;
+      line-height: 1.8;
+    
+            padding-top: 56px;}
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+    .gold-stitch {
+      background: repeating-linear-gradient(90deg, #d4af37 0px, #d4af37 6px, transparent 6px, transparent 14px);
+      height: 3px; width: 100%; border-radius: 2px; margin: 0.8rem 0; opacity: 0.7;
+    }
+    .gold-stitch-thin {
+      background: repeating-linear-gradient(90deg, #d4af37 0px, #d4af37 4px, transparent 4px, transparent 10px);
+      height: 2px; width: 70%; margin: 0.6rem auto; border-radius: 2px; opacity: 0.6;
+    }
+    /* ---- HEADER with Video Background ---- */
+    .hero {
+      position: relative; text-align: center; padding: 2.8rem 1.5rem 2.2rem;
+      border-radius: 60px 16px 60px 16px; box-shadow: 0 10px 28px rgba(159,34,34,0.25);
+      margin-bottom: 3rem; border-left: 6px solid #d4af37; border-right: 2px solid #d4af37;
+      overflow: hidden; min-height: 320px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+    }
+    .hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(60,20,20,0.55); z-index: 1; }
+    .hero *:not(.hero-video):not(.hero-overlay) { position: relative; z-index: 2; }
+    .hero::before {
+      content: '✦ ✦ ✦'; font-size: 1.2rem; letter-spacing: 12px; color: #d4af37;
+      position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+      background: #f4efe9; padding: 0 20px; opacity: 0.7; z-index: 3;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 12vw, 5.4rem); font-weight: 700; letter-spacing: 12px;
+      color: #f5e9c8; text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+      font-family: 'Times New Roman','Songti SC',serif;
+    }
+    .hero .subhead {
+      font-size: clamp(1rem, 2.2vw, 1.3rem); color: #f5e9c8;
+      background: rgba(159,34,34,0.5); display: inline-block; padding: 0.4rem 2.6rem;
+      border-radius: 60px; letter-spacing: 6px; border: 1px solid #d4af37;
+      backdrop-filter: blur(2px); margin-top: 0.3rem;
+    }
+    .hero .subhead i { margin: 0 6px; color: #d4af37; }
+    .distinctive-badge {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 2.5rem;
+      margin: 1.8rem 0 0.6rem; font-size: 0.95rem; color: #f5e9c8;
+    }
+    .distinctive-badge span {
+      background: rgba(212,175,55,0.25); padding: 0.2rem 1.4rem; border-radius: 40px;
+      border: 1px solid #d4af37; letter-spacing: 2px; font-weight: 500; color: #f5e9c8;
+      backdrop-filter: blur(4px);
+    }
+    .distinctive-badge i { color: #d4af37; margin-right: 6px; }
+    .hero .hero-footer-text {
+      font-size: 0.92rem; color: #f5e9c8; margin-top: 0.5rem; letter-spacing: 2px; opacity: 0.9;
+    }
+    /* ---- 引言 ---- */
+    .intro-card {
+      display: flex; flex-wrap: wrap; gap: 1.8rem; background: #faf6f1;
+      border-radius: 48px 8px 48px 8px; padding: 2rem 2.5rem; margin-bottom: 3.2rem;
+      box-shadow: 0 6px 18px rgba(80,60,45,0.05); border-left: 8px solid #d4af37;
+      border-right: 1px solid #ddd0c3;
+    }
+    .intro-card .icon-symbol { font-size: 3.4rem; color: #9f2222; flex: 0 0 70px; text-align: center; line-height: 1.1; }
+    .intro-card .text { flex: 1; }
+    .intro-card .text .big-quote {
+      font-size: 2.6rem; line-height: 0.8; color: #c4b0a0; font-family: 'Times New Roman',serif;
+      opacity: 0.5; margin-right: 6px; float: left;
+    }
+    .intro-card .text p { font-size: 1.08rem; color: #3c2e24; margin-bottom: 0.5rem; }
+    .intro-card .text .highlight-ink {
+      background: linear-gradient(120deg, rgba(159,34,34,0.12) 0%, rgba(159,34,34,0.12) 50%, transparent 80%);
+      padding: 0 6px 0 4px; font-weight: 600; color: #9f2222;
+    }
+    /* ---- 三大特点 ---- */
+    .grid-3-features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 2rem;
+      margin: 3rem 0 3.2rem;
+    }
+    .feature-card {
+      background: #faf6f1; border-radius: 32px 6px 32px 6px; padding: 1.8rem 1.6rem 2rem;
+      box-shadow: 0 4px 14px rgba(70,50,40,0.04); border: 1px solid #dfd0c3; transition: all 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: #d4af37; box-shadow: 0 12px 26px rgba(159,34,34,0.08); }
+    .feature-card .fc-icon {
+      font-size: 2.4rem; color: #9f2222; border-bottom: 3px dotted #d9c8ba;
+      padding-bottom: 0.6rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;
+    }
+    .feature-card .fc-icon span { font-size: 0.9rem; font-weight: 300; color: #7a6353; letter-spacing: 2px; }
+    .feature-card h3 {
+      font-size: 1.6rem; font-weight: 600; letter-spacing: 2px; color: #9f2222;
+      margin: 0.2rem 0 0.6rem; font-family: 'Times New Roman','Songti SC',serif;
+    }
+    .feature-card p { color: #4d3a2d; font-size: 1rem; margin-bottom: 0.6rem; }
+    .feature-card .inset-note {
+      background: #eee5dd; padding: 0.5rem 1rem; border-radius: 24px 2px 24px 2px;
+      font-style: italic; color: #4f3b2c; font-size: 0.92rem; border-left: 4px solid #d4af37;
+      margin-top: 0.4rem;
+    }
+    /* ============================================================
+       卷轴自动展开 (滚动触发)
+       ============================================================ */
+    .scroll-container { margin: 1.5rem 0 2.5rem; }
+    .scroll-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .scroll-item {
+      border-radius: 16px 6px 16px 6px; overflow: hidden; border: 1px solid #dfd0c3;
+      background: #faf6f1; box-shadow: 0 4px 14px rgba(70,50,40,0.05);
+      transition: all 0.3s ease; display: flex; flex-direction: column;
+    }
+    .scroll-item:hover { border-color: #d4af37; box-shadow: 0 8px 24px rgba(159,34,34,0.08); }
+    .scroll-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 1rem; background: #f0e8e0; border-bottom: 2px solid #d4af37;
+      min-height: 50px; flex-shrink: 0;
+    }
+    .scroll-header .title {
+      font-size: 0.95rem; font-weight: 600; color: #2c1c16;
+      font-family: 'Times New Roman','Songti SC',serif; display: flex; align-items: center; gap: 6px;
+    }
+    .scroll-header .title i { color: #9f2222; font-size: 1rem; }
+    .scroll-header .status-icon { font-size: 1rem; color: #9f2222; opacity: 0.6; flex-shrink: 0; }
+    .scroll-body {
+      max-height: 0; overflow: hidden; transition: max-height 1.2s cubic-bezier(0.25,0.46,0.45,0.94),
+                  padding 0.8s ease, opacity 0.8s ease;
+      padding: 0 0.8rem; opacity: 0; background: #faf6f1;
+    }
+    .scroll-body.open { max-height: 520px; padding: 0.8rem; opacity: 1; }
+    .scroll-body .img-wrap {
+      width: 100%; display: flex; justify-content: center; background: #ede6de;
+      border-radius: 12px 4px 12px 4px; overflow: hidden; border: 1px solid #d4af37;
+      transform-origin: top center; transition: transform 0.6s ease;
+    }
+    .scroll-body.open .img-wrap { animation: scrollUnfold 0.8s ease forwards; }
+    @keyframes scrollUnfold {
+      0% { transform: scaleY(0); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+    .scroll-body .img-wrap img {
+      width: 100%; max-width: 100%; height: auto; max-height: 280px;
+      object-fit: contain; display: block; background: #ede6de;
+    }
+    .scroll-body .caption {
+      padding: 0.6rem 0.2rem 0.1rem; color: #4d3a2d; font-size: 0.85rem;
+      text-align: center; line-height: 1.7; opacity: 0; transition: opacity 0.6s ease 0.4s;
+    }
+    .scroll-body.open .caption { opacity: 1; }
+    .scroll-body .caption i { color: #9f2222; margin-right: 4px; }
+    .scroll-body .caption p { margin-bottom: 0.3rem; }
+    .scroll-body .caption .detail-text {
+      font-size: 0.82rem; color: #5f4a3a; margin-top: 0.2rem;
+      border-top: 1px dashed #d4af37; padding-top: 0.3rem;
+    }
+    .scroll-item.side-by-side .scroll-body.open { max-height: 560px; }
+    .scroll-item.side-by-side .scroll-body .side-content {
+      display: flex; flex-direction: row; gap: 1.2rem; align-items: flex-start;
+    }
+    .scroll-item.side-by-side .scroll-body .side-content .img-wrap {
+      flex: 1 1 55%; max-width: 55%; margin: 0;
+    }
+    .scroll-item.side-by-side .scroll-body .side-content .img-wrap img { max-height: 380px; }
+    .scroll-item.side-by-side .scroll-body .side-content .caption {
+      flex: 1 1 45%; text-align: left; padding: 0.2rem 0 0 0.2rem;
+      opacity: 0; transition: opacity 0.6s ease 0.5s;
+    }
+    .scroll-item.side-by-side .scroll-body.open .side-content .caption { opacity: 1; }
+    .scroll-item.side-by-side .scroll-body .side-content .caption .detail-text { border-top: none; padding-top: 0; }
+    .scroll-item.featured { grid-column: 1 / -1; margin-top: 0.2rem; }
+    .scroll-item.featured .scroll-body.open { max-height: 580px; }
+
+    /* ===== 博物馆3D轮播：无厚重阴影，仅轻微暗角 ===== */
+    .museum-section {
+      margin: 4rem 0; padding: 2.5rem 2rem; background: #faf6f1;
+      border-radius: 48px 12px 48px 12px; border: 1px solid #dfd0c3;
+      box-shadow: 0 6px 18px rgba(80,60,45,0.05);
+    }
+    .museum-section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; letter-spacing: 4px;
+      color: #9f2222; text-align: center; margin-bottom: 0.5rem;
+      font-family: 'Times New Roman','Songti SC',serif;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .museum-section h2 i { color: #d4af37; }
+    .museum-desc {
+      text-align: center; color: #6b584a; margin-bottom: 2.5rem; font-size: 1.1rem;
+    }
+    /* 3D透视外层 */
+    .rotate-wrap {
+      width: 100%; height: 460px; perspective: 2000px;
+      display: flex; justify-content: center; align-items: center;
+      background: radial-gradient(ellipse, #f0e6dc 0%, transparent 70%);
+      border-radius: 24px;
+    }
+    /* 旋转容器 - 半径加大，间距更开 */
+    .rotate-box {
+      width: 720px; height: 400px;
+      position: relative; transform-style: preserve-3d;
+      animation: autoRotate 28s linear infinite;
+    }
+    .rotate-wrap:hover .rotate-box { animation-play-state: paused; }
+    /* 卡片样式 - 无厚重阴影，仅基础边框 */
+    .rotate-item {
+      width: 400px; height: 240px;
+      position: absolute; left: 50%; top: 50%;
+      margin-left: -200px; margin-top: -120px;
+      border-radius: 18px; overflow: hidden;
+      backface-visibility: visible; transform-origin: center center;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(212, 175, 55, 0.25);
+      background: #1c1410;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .rotate-item:hover { transform: translateY(-8px) scale(1.02); z-index: 10; }
+    .rotate-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px;
+    }
+    /* 光影：仅背面轻微变暗，无厚重阴影 */
+    .rotate-item::after {
+      content: ""; position: absolute; inset: 0; border-radius: 16px;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none; z-index: 3;
+      transition: opacity 0.3s;
+    }
+    /* 每个面独立的光照方向，让背面变暗但依然清晰可见 */
+    .rotate-item1::after { background: radial-gradient(ellipse at 75% 25%, transparent 45%, rgba(0,0,0,0.20) 100%); }
+    .rotate-item2::after { background: radial-gradient(ellipse at 20% 30%, transparent 45%, rgba(0,0,0,0.22) 100%); }
+    .rotate-item3::after { background: radial-gradient(ellipse at 40% 70%, transparent 45%, rgba(0,0,0,0.20) 100%); }
+    .rotate-item4::after { background: radial-gradient(ellipse at 80% 65%, transparent 45%, rgba(0,0,0,0.22) 100%); }
+    .rotate-item5::after { background: radial-gradient(ellipse at 50% 20%, transparent 45%, rgba(0,0,0,0.20) 100%); }
+    .rotate-item6::after { background: radial-gradient(ellipse at 15% 60%, transparent 45%, rgba(0,0,0,0.22) 100%); }
+    .rotate-item7::after { background: radial-gradient(ellipse at 65% 75%, transparent 45%, rgba(0,0,0,0.20) 100%); }
+    .rotate-item8::after { background: radial-gradient(ellipse at 30% 40%, transparent 45%, rgba(0,0,0,0.22) 100%); }
+
+    /* 8张图均分360°，每张间隔45°，加大translateZ使间距更开 */
+    .rotate-item1 { transform: rotateY(0deg) translateZ(520px); }
+    .rotate-item2 { transform: rotateY(45deg) translateZ(520px); }
+    .rotate-item3 { transform: rotateY(90deg) translateZ(520px); }
+    .rotate-item4 { transform: rotateY(135deg) translateZ(520px); }
+    .rotate-item5 { transform: rotateY(180deg) translateZ(520px); }
+    .rotate-item6 { transform: rotateY(225deg) translateZ(520px); }
+    .rotate-item7 { transform: rotateY(270deg) translateZ(520px); }
+    .rotate-item8 { transform: rotateY(315deg) translateZ(520px); }
+
+    @keyframes autoRotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(-360deg); }
+    }
+
+    /* ---- 小屏适配 ---- */
+    @media (max-width: 820px) {
+      .scroll-grid { grid-template-columns: repeat(2,1fr); }
+      .scroll-item.side-by-side .scroll-body .side-content { flex-direction: column; }
+      .scroll-item.side-by-side .scroll-body .side-content .img-wrap { flex: 1 1 100%; max-width: 100%; }
+      .scroll-item.side-by-side .scroll-body .side-content .img-wrap img { max-height: 260px; }
+      .scroll-item.side-by-side .scroll-body .side-content .caption { text-align: center; }
+      .rotate-wrap { height: 360px; }
+      .rotate-box { width: 520px; height: 300px; }
+      .rotate-item { width: 300px; height: 180px; margin-left: -150px; margin-top: -90px; }
+      .rotate-item1 { transform: rotateY(0deg) translateZ(380px); }
+      .rotate-item2 { transform: rotateY(45deg) translateZ(380px); }
+      .rotate-item3 { transform: rotateY(90deg) translateZ(380px); }
+      .rotate-item4 { transform: rotateY(135deg) translateZ(380px); }
+      .rotate-item5 { transform: rotateY(180deg) translateZ(380px); }
+      .rotate-item6 { transform: rotateY(225deg) translateZ(380px); }
+      .rotate-item7 { transform: rotateY(270deg) translateZ(380px); }
+      .rotate-item8 { transform: rotateY(315deg) translateZ(380px); }
+    }
+    @media (max-width: 640px) {
+      .scroll-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .scroll-header { padding: 0.4rem 0.6rem; min-height: 40px; }
+      .scroll-header .title { font-size: 0.8rem; }
+      .scroll-body.open { max-height: 340px; padding: 0.6rem; }
+      .scroll-body .img-wrap img { max-height: 180px; }
+      .scroll-item.featured .scroll-body.open { max-height: 420px; }
+      .scroll-item.featured .scroll-body .img-wrap img { max-height: 280px; }
+      .scroll-item.side-by-side .scroll-body.open { max-height: 480px; }
+      .scroll-item.side-by-side .scroll-body .side-content .img-wrap img { max-height: 220px; }
+      .scroll-body .caption { font-size: 0.75rem; }
+      .hero { min-height: 240px; padding: 1.8rem 1rem 1.5rem; }
+      .distinctive-badge { gap: 0.6rem 1rem; font-size: 0.75rem; }
+      .distinctive-badge span { padding: 0.1rem 0.8rem; }
+      .museum-section { padding: 1.5rem 1rem; }
+      .rotate-wrap { height: 280px; }
+      .rotate-box { width: 380px; height: 220px; }
+      .rotate-item { width: 210px; height: 126px; margin-left: -105px; margin-top: -63px; }
+      .rotate-item1 { transform: rotateY(0deg) translateZ(270px); }
+      .rotate-item2 { transform: rotateY(45deg) translateZ(270px); }
+      .rotate-item3 { transform: rotateY(90deg) translateZ(270px); }
+      .rotate-item4 { transform: rotateY(135deg) translateZ(270px); }
+      .rotate-item5 { transform: rotateY(180deg) translateZ(270px); }
+      .rotate-item6 { transform: rotateY(225deg) translateZ(270px); }
+      .rotate-item7 { transform: rotateY(270deg) translateZ(270px); }
+      .rotate-item8 { transform: rotateY(315deg) translateZ(270px); }
+    }
+    @media (max-width: 450px) {
+      .scroll-grid { grid-template-columns: 1fr; }
+      .rotate-wrap { height: 230px; }
+      .rotate-box { width: 300px; height: 180px; }
+      .rotate-item { width: 160px; height: 96px; margin-left: -80px; margin-top: -48px; }
+      .rotate-item1 { transform: rotateY(0deg) translateZ(210px); }
+      .rotate-item2 { transform: rotateY(45deg) translateZ(210px); }
+      .rotate-item3 { transform: rotateY(90deg) translateZ(210px); }
+      .rotate-item4 { transform: rotateY(135deg) translateZ(210px); }
+      .rotate-item5 { transform: rotateY(180deg) translateZ(210px); }
+      .rotate-item6 { transform: rotateY(225deg) translateZ(210px); }
+      .rotate-item7 { transform: rotateY(270deg) translateZ(210px); }
+      .rotate-item8 { transform: rotateY(315deg) translateZ(210px); }
+    }
+    /* ---- 传承人表格 ---- */
+    .table-wrap {
+      background: #faf6f1; border-radius: 40px 6px 40px 6px; padding: 1.8rem 1.8rem 2.2rem;
+      margin: 3rem 0 2.8rem; border: 1px solid #dfd0c3; box-shadow: 0 4px 12px rgba(70,50,40,0.03);
+    }
+    .table-wrap h2 {
+      font-size: 2rem; font-weight: 600; letter-spacing: 4px; color: #9f2222;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px dashed #cebdb0; padding-bottom: 0.8rem; margin-bottom: 1.8rem;
+    }
+    .table-wrap h2 i { color: #d4af37; font-size: 1.8rem; }
+    .styled-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+    .styled-table th {
+      text-align: left; padding: 0.6rem 0.6rem 0.6rem 0; font-weight: 600;
+      color: #4a3528; border-bottom: 2px solid #cbb8a9; letter-spacing: 1px; font-size: 1rem;
+    }
+    .styled-table td { padding: 0.8rem 0.6rem 0.8rem 0; border-bottom: 1px dotted #d5c6b9; vertical-align: top; }
+    .styled-table tr:last-child td { border-bottom: none; }
+    .styled-table .label { font-weight: 600; color: #533f2f; width: 22%; }
+    .styled-table .role { font-weight: 500; color: #735b49; width: 20%; }
+    .styled-table .contribution { color: #382a20; width: 58%; }
+    .contribution i { color: #9f2222; margin-right: 8px; }
+    /* ---- 诗意结尾 ---- */
+    .epilogue {
+      margin: 3.2rem 0 1.5rem; padding: 2.8rem 2.2rem;
+      background: linear-gradient(145deg, #f0e6dc 0%, #faf4ee 100%);
+      border-radius: 80px 8px 80px 8px; border: 1px solid #d5c5b8;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .epilogue::before {
+      content: ''; position: absolute; top: -30%; left: -10%; width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(180,155,140,0.08), transparent 70%); border-radius: 50%; pointer-events: none;
+    }
+    .epilogue::after {
+      content: ''; position: absolute; bottom: -20%; right: -5%; width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(180,155,140,0.08), transparent 70%); border-radius: 50%; pointer-events: none;
+    }
+    .epilogue .divider-gold { width: 80px; height: 3px; background: #d4af37; margin: 0 auto 1.2rem; border-radius: 4px; position: relative; z-index: 1; }
+    .epilogue p {
+      font-size: 1.2rem; color: #34261d; max-width: 760px; margin: 0 auto 1rem;
+      line-height: 2; position: relative; z-index: 1; font-style: italic;
+    }
+    .epilogue p .quote-mark { font-size: 2.8rem; font-family: 'Times New Roman',serif; color: #c4b0a0; opacity: 0.4; margin-right: 4px; }
+    .epilogue .signature {
+      font-family: 'Times New Roman',cursive; font-size: 1.4rem; color: #735b49;
+      letter-spacing: 6px; margin-top: 0.4rem; opacity: 0.85; position: relative; z-index: 1;
+    }
+    .epilogue .signature i { margin: 0 12px; color: #9f2222; }
+    .epilogue .compare-note {
+      background: rgba(159,34,34,0.05); border-radius: 40px; padding: 0.6rem 1.8rem;
+      display: inline-block; margin-top: 1.2rem; border: 1px dashed #d4af37;
+      font-size: 0.95rem; color: #4d372b; position: relative; z-index: 1;
+    }
+    .epilogue .compare-note i { color: #9f2222; margin: 0 4px; }
+    @media (max-width: 640px) {
+      .wrapper { padding: 1rem 0.8rem; }
+      .intro-card { padding: 1.2rem; }
+      .feature-card { padding: 1.2rem; }
+      .hero { border-radius: 40px 8px 40px 8px; }
+      .table-wrap { padding: 1rem; }
+      .epilogue { padding: 1.8rem 1rem; }
+      .styled-table .label, .styled-table .role, .styled-table .contribution { width: 100%; display: block; padding: 0.2rem 0; }
+      .styled-table td { display: block; padding: 0.4rem 0; border-bottom: 1px solid #e2d3c7; }
+      .styled-table tr { display: block; margin-bottom: 1.2rem; border-bottom: 2px solid #cfbcae; }
+      .styled-table th { display: none; }
+    }
+    .text-gold { color: #d4af37; }
+  </style>
+    <link rel="stylesheet" href="../shared.css">
+
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+<div class="wrapper">
+  <!-- HEADER with Video Background -->
+  <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="../04-图片资源/yuzhangxiu/1.mp4" type="video/mp4">您的浏览器不支持视频标签。
+    </video>
+    <div class="hero-overlay"></div>
+    <h1>豫章绣</h1>
+    <div class="subhead"><i class="fas fa-feather-alt"></i> 绸缎重工 · 盘金立绣 <i class="fas fa-feather-alt"></i></div>
+    <div class="distinctive-badge">
+      <span><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;"></i> 绸缎 · 绫罗</span>
+      <span><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;"></i> 盘金 · 打籽 · 堆绫</span>
+      <span><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;"></i> 滕王阁 · 赣派纹样</span>
+    </div>
+    <div class="gold-stitch" style="max-width:320px;margin:0.4rem auto; opacity:0.5;"></div>
+    <p class="hero-footer-text"><i class="fas fa-map-pin" style="color:#d4af37;"></i> 南昌 · 豫章后街 · 八代传承</p>
+  </header>
+  <!-- 缘起 -->
+  <div class="intro-card">
+    <div class="icon-symbol"><i class="fas fa-crown" style="opacity:0.7;"></i></div>
+    <div class="text">
+      <p><span class="big-quote">“</span><span class="highlight-ink">皇姑一绣，名动京城</span> —— 清乾隆十六年（1751年），南昌熊月英以绸缎绣品被乾隆母亲认作“干女儿”，获封“一品夫人”。其绣坊位于豫章后街，<strong>豫章绣</strong>由此得名。</p>
+      <p style="font-size:0.98rem;color:#5a4638;"><i class="fas fa-stitch" style="color:#9f2222;"></i> 以绫罗绸缎为底，金银彩线为笔，复刻豫章千年滕王阁盛景，一针一线藏赣鄱烟火祥瑞。</p>
+      <div class="gold-stitch-thin" style="margin:0.4rem 0 0 0;"></div>
+    </div>
+  </div>
+  <!-- 三大特点 -->
+  <div class="grid-3-features">
+    <div class="feature-card">
+      <div class="fc-icon"><i class="fas fa-thread"></i> <span>底料·材质</span></div>
+      <h3>绸缎绫罗 · 华贵基底</h3>
+      <p>豫章绣以<strong>真丝缎面、织锦</strong>为基底，自带柔和绸缎光泽，质感厚重华贵；与宣纸绣的轻薄纸本基底完全区分，适配服饰、摆件、软装多重实物载体。</p>
+      <div class="inset-note"><i class="fas fa-quote-left" style="color:#9f2222;"></i> 绸缎柔光，金线闪耀，重工华彩。</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon"><i class="fas fa-building"></i> <span>纹样·主题</span></div>
+      <h3>滕王阁 · 赣派风物</h3>
+      <p>独有的赣派楼阁纹样，搭配<strong>仙鹤、梅花、牡丹、海浪、荷花</strong>等传统吉祥图案，复刻南昌地标文化，是豫章绣独有的视觉标识，与宣纸绣的文人写意水墨截然不同。</p>
+      <div class="inset-note"><i class="fas fa-eye"></i> 楼阁巍峨，祥瑞环绕，尽显豫章气象。</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon"><i class="fas fa-star"></i> <span>针法·工艺</span></div>
+      <h3>盘金立体 · 堆绫重工</h3>
+      <p>大量使用<strong>金线盘绕、分层打籽、堆绫绣</strong>，图案立体凸起，光泽华丽重工；宣纸绣以平针水墨晕染为主，二者针法视觉差异极强。</p>
+      <div class="inset-note"><i class="fas fa-hands"></i> 立体浮雕，金彩交辉，指尖上的奢华。</div>
+    </div>
+  </div>
+  <!-- =========================================================
+       一、滕王阁主题绣品 (1/2/3/4/7/8.jpg)
+       ========================================================= -->
+  <section class="gallery-section" id="works">
+    <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight:600; letter-spacing:4px; color:#9f2222; text-align:center; margin-bottom:0.5rem; font-family:'Times New Roman','Songti SC',serif;">一、滕王阁主题 · 绣品集</h2>
+    <p style="text-align:center; color:#6b584a; margin-bottom:2rem; font-size:1.1rem;">豫章绣标志性系列 · 滚动至卷轴自动展开</p>
+    <div class="scroll-container">
+      <div class="scroll-grid">
+        <div class="scroll-item" data-delay="0">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 墨底金纹圆绣垫</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/1.jpg" alt="豫章绣圆形滕王阁桌垫"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>黑缎底 · 金线勾勒</strong> —— 圆形茶席桌垫，金线盘绣滕王阁楼阁，环绕红梅仙鹤，海水江崖纹铺底。</p><p class="detail-text"><i class="fas fa-stitch"></i> 针法：平金盘绕 + 打籽绣梅花，立体感强。</p></div></div>
+        </div>
+        <div class="scroll-item" data-delay="100">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 长幅牡丹楼阁绣缎</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/2.jpg" alt="豫章绣长条丝绸滕王阁牡丹绣"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>米白绸缎 · 重彩楼阁</strong> —— 长条形绣幅，彩线绣制滕王阁全景，配盛放牡丹、缠枝莲纹。</p><p class="detail-text"><i class="fas fa-stitch"></i> 常用于旗袍门襟、屏风镶边，重工彩绣代表。</p></div></div>
+        </div>
+        <div class="scroll-item" data-delay="200">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 赣江归帆团扇</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/3.jpg" alt="豫章绣滕王阁帆船落日团扇"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>浅米缎面 · 落日归帆</strong> —— 文人雅扇，绣制赣江落日、归帆点点、滕王阁远影。</p><p class="detail-text"><i class="fas fa-stitch"></i> 平针与飘针结合，表现水波烟云之韵。</p></div></div>
+        </div>
+        <div class="scroll-item" data-delay="0">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 圆框梅花仙鹤挂画</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/4.jpg" alt="豫章绣木框梅花仙鹤滕王阁装饰画"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>原木圆框 · 月洞构图</strong> —— 红梅绽放、双鹤翩跹，远处滕王阁巍然屹立。</p><p class="detail-text"><i class="fas fa-stitch"></i> 配色典雅，适合新中式客厅、书房挂饰。</p></div></div>
+        </div>
+        <div class="scroll-item" data-delay="100">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 绸缎仙鹤方巾</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/7.jpg" alt="豫章绣丝绸方巾滕王阁仙鹤海水纹"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>米白真丝 · 满工方巾</strong> —— 满工绣制海浪、仙鹤、滕王阁，纹样繁而不乱。</p><p class="detail-text"><i class="fas fa-stitch"></i> 可用作茶席垫、女士披帛、书画包裹布。</p></div></div>
+        </div>
+        <div class="scroll-item" data-delay="200">
+          <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 青缎牡丹飞燕框绣</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+          <div class="scroll-body"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/8.jpg" alt="豫章绣浅青底牡丹飞燕滕王阁框画"></div><div class="caption"><p><i class="fas fa-info-circle"></i> <strong>浅青绸缎 · 牡丹飞燕</strong> —— 盛放牡丹、翻飞春燕，滕王阁隐于云水之间。</p><p class="detail-text"><i class="fas fa-stitch"></i> 分层铺色与金线勾勒，牡丹花瓣层次分明。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 红木雕花台屏 · 9.jpg -->
+  <section class="gallery-section">
+    <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight:600; letter-spacing:4px; color:#9f2222; text-align:center; margin-bottom:0.5rem; font-family:'Times New Roman','Songti SC',serif;">红木雕花台屏 · 荷鹤滕王阁</h2>
+    <p style="text-align:center; color:#6b584a; margin-bottom:2rem; font-size:1.1rem;">立式摆件 · 重工收藏级 · 滚动自动展开</p>
+    <div class="scroll-container">
+      <div class="scroll-item side-by-side featured" data-delay="100">
+        <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 红木雕花台屏 · 荷鹤滕王阁</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+        <div class="scroll-body"><div class="side-content"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/9.jpg" alt="豫章绣雕花圆框荷花仙鹤滕王阁台屏"></div><div class="caption"><p><i class="fas fa-frame"></i> <strong>红木雕花 · 圆框台屏</strong> —— 荷花盛开、红日初升、双鹤展翅、滕王阁巍然。金线彩线多层堆叠，立体感极强。</p><p class="detail-text"><i class="fas fa-stitch"></i> 涵盖盘金、打籽、堆绫、平绣等十余种技法，收藏级重工绣品。</p><div style="display:flex; flex-wrap:wrap; gap:0.3rem 0.6rem; margin-top:0.4rem;"><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">盘金绣</span><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">打籽绣</span><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">堆绫绣</span><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">平绣</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 成衣服饰 · 6.jpg -->
+  <section class="gallery-section">
+    <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight:600; letter-spacing:4px; color:#9f2222; text-align:center; margin-bottom:0.5rem; font-family:'Times New Roman','Songti SC',serif;">二、成衣服饰 · 豫章绣</h2>
+    <p style="text-align:center; color:#6b584a; margin-bottom:2rem; font-size:1.1rem;">婚嫁旗袍 · 盘金重工 · 滚动自动展开</p>
+    <div class="scroll-container">
+      <div class="scroll-item side-by-side" data-delay="100">
+        <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 酒红婚嫁旗袍 · 盘金绣纹</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+        <div class="scroll-body"><div class="side-content"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/6.jpg" alt="豫章绣酒红婚嫁旗袍牡丹蝴蝶双喜纹"></div><div class="caption"><p><i class="fas fa-circle" style="font-size:0.4rem;vertical-align:middle;color:#9f2222;"></i> <strong>酒红织锦缎 · 盘金绣牡丹双喜</strong> —— 盘金绣大牡丹、彩蝶、万字双喜纹。牡丹花瓣层层堆叠，金线盘绕立体饱满。</p><p style="margin-top:0.3rem;"><i class="fas fa-circle" style="font-size:0.4rem;vertical-align:middle;color:#9f2222;"></i> <strong>与宣纸绣核心区别：</strong>绸缎为底可直接缝制成衣，金线打籽绣呈现立体浮雕，婚庆华贵非凡。</p><div style="display:flex; flex-wrap:wrap; gap:0.3rem 0.6rem; margin-top:0.4rem;"><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">婚嫁礼服</span><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">盘金打籽绣</span><span style="background:rgba(159,34,34,0.08); padding:0.1rem 0.8rem; border-radius:30px; border:1px solid #d4af37; font-size:0.75rem;">绸缎成衣底料</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 针法工艺 · 5.jpg -->
+  <section class="gallery-section">
+    <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight:600; letter-spacing:4px; color:#9f2222; text-align:center; margin-bottom:0.5rem; font-family:'Times New Roman','Songti SC',serif;">三、针法工艺 · 特写</h2>
+    <p style="text-align:center; color:#6b584a; margin-bottom:2rem; font-size:1.1rem;">金线盘绕 · 分层堆绣 · 立体绸缎肌理</p>
+    <div class="scroll-container">
+      <div class="scroll-item side-by-side" data-delay="100">
+        <div class="scroll-header"><span class="title"><i class="fas fa-chevron-circle-right"></i> 金线翠鸟 · 海水牡丹细节</span><span class="status-icon"><i class="fas fa-scroll"></i></span></div>
+        <div class="scroll-body"><div class="side-content"><div class="img-wrap"><img src="../04-图片资源/yuzhangxiu/5.jpg" alt="豫章绣金线翠鸟海水牡丹细节特写"></div><div class="caption"><p><i class="fas fa-search-plus"></i> <strong>微观工艺 · 金彩交辉</strong> —— 多层色线分层铺色，翠鸟羽毛以蓝绿丝线逐层晕染，金线勾勒轮廓与海浪纹样。</p><p class="detail-text"><i class="fas fa-stitch"></i> 绸缎底料柔光反射，丝线堆叠立体浮雕。翠鸟眼睛打籽绣，牡丹套针与散套针结合，金线盘绕收边。</p></div></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 博物馆典藏珍品：8张图3D环形轮播，无厚重阴影，仅轻微暗角 -->
+  <section class="museum-section">
+    <h2><i class="fas fa-university"></i> 豫章绣馆藏 · 博物馆典藏珍品</h2>
+    <p class="museum-desc">豫章绣环绕 · 悬停暂停</p>
+    <div class="rotate-wrap">
+      <div class="rotate-box">
+        <div class="rotate-item rotate-item1"><img src="../04-图片资源/yuzhangxiu/10.jpg" alt="馆藏一"></div>
+        <div class="rotate-item rotate-item2"><img src="../04-图片资源/yuzhangxiu/11.jpg" alt="馆藏二"></div>
+        <div class="rotate-item rotate-item3"><img src="../04-图片资源/yuzhangxiu/12.jpg" alt="馆藏三"></div>
+        <div class="rotate-item rotate-item4"><img src="../04-图片资源/yuzhangxiu/13.jpg" alt="馆藏四"></div>
+        <div class="rotate-item rotate-item5"><img src="../04-图片资源/yuzhangxiu/14.jpg" alt="馆藏五"></div>
+        <div class="rotate-item rotate-item6"><img src="../04-图片资源/yuzhangxiu/15.jpg" alt="馆藏六"></div>
+        <div class="rotate-item rotate-item7"><img src="../04-图片资源/yuzhangxiu/16.jpg" alt="馆藏七"></div>
+        <div class="rotate-item rotate-item8"><img src="../04-图片资源/yuzhangxiu/17.jpg" alt="馆藏八"></div>
+      </div>
+    </div>
+    <div class="gold-stitch-thin" style="margin-top:2rem;"></div>
+    <p style="text-align:center; margin-top:1rem; color:#5a4638;">
+      <i class="fas fa-book-open" style="color:#d4af37;"></i> 绸缎盘金绣，保留清代至近现代原始工艺配色。
+    </p>
+  </section>
+  <!-- 传承人表格 -->
+  <div class="table-wrap">
+    <h2><i class="fas fa-people-arrows"></i> 豫章绣 · 传承谱系</h2>
+    <table class="styled-table">
+      <thead><tr><th>传承人</th><th>身份</th><th>核心贡献</th></tr></thead>
+      <tbody>
+        <tr><td class="label"><i class="fas fa-crown" style="color:#d4af37;"></i> 熊月英<br><span style="font-size:0.8rem;color:#735b49;">（裘皇姑）</span></td><td class="role">创始人 · 清代“一品夫人”</td><td class="contribution"><i class="fas fa-check-circle"></i> 以绸缎绫罗开创豫章绣，奠定“盘金重工、楼阁祥瑞”审美基调，获皇家认可。</td></tr>
+        <tr><td class="label"><i class="fas fa-fan" style="color:#d4af37;"></i> 余正连 · 周南英</td><td class="role">第八代代表性传承人</td><td class="contribution"><i class="fas fa-check-circle"></i> 坚守绸缎盘金传统，系统化滕王阁纹样；创办“豫章赣绣坊”，推动公益与校园传承。</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:0.6rem;font-size:0.9rem;color:#6b5544;text-align:right;border-top:1px dashed #cebdb0;padding-top:0.6rem;"><i class="fas fa-thread" style="color:#d4af37;"></i> 针线不息 · 豫章遗韵</div>
+  </div>
+  <!-- 诗意结尾 -->
+  <div class="epilogue">
+    <div class="divider-gold"></div>
+    <p><span class="quote-mark">“</span>一针一线，绣的是南昌古城的文化记忆；一浓一淡，染的是赣鄱大地的水墨精神。<br>豫章绣，这门“活着的国宝”，正在新时代的针脚穿梭中，续写着属于自己的传奇。</p>
+    <div class="signature"><i class="fas fa-feather"></i> 针尖上的水墨丹青 · 匠心永续 <i class="fas fa-feather"></i></div>
+    <div style="margin-top:0.6rem;font-size:0.9rem;color:#8b7362;letter-spacing:1px;position:relative;z-index:1;"><i class="fas fa-eye" style="margin-right:6px;"></i> 下次当你驻足于一幅豫章绣作品前，不妨凑近些，细细端详……</div>
+    <div class="compare-note"><i class="fas fa-arrow-right"></i> 后续《南昌宣纸绣》将以宣纸水墨、轻薄纸本、文人写意平针为核心，二者载体、针法、视觉风格完全区分，形成南昌两大刺绣非遗双线展示。 <i class="fas fa-arrow-left"></i></div>
+    <div class="gold-stitch" style="max-width:200px;margin:0.8rem auto 0;position:relative;z-index:1;"></div>
+  </div>
+  <div style="text-align:center;margin-top:2.2rem;font-size:0.75rem;color:#b7a392;letter-spacing:3px;border-top:1px solid #d5c6b9;padding-top:1.2rem;"><i class="fas fa-thread"></i> 南昌 · 豫章绣 · 绸缎盘金 · 滕王阁纹样 <i class="fas fa-thread"></i></div>
+</div>
+<script>
+  function initScrollUnfold() {
+    const items = document.querySelectorAll('.scroll-item');
+    function checkItems() {
+      items.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight - 80 && rect.bottom > 0;
+        const body = item.querySelector('.scroll-body');
+        if (isVisible && body && !body.classList.contains('open')) {
+          const delay = parseInt(item.dataset.delay) || 0;
+          setTimeout(() => {
+            body.classList.add('open');
+            const icon = item.querySelector('.status-icon i');
+            if (icon) { icon.className = 'fas fa-chevron-up'; icon.style.color = '#d4af37'; }
+          }, delay);
+        }
+      });
+    }
+    setTimeout(checkItems, 300);
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(() => { checkItems(); ticking = false; }); ticking = true; }
+    });
+    window.addEventListener('resize', checkItems);
+  }
+  document.addEventListener('DOMContentLoaded', initScrollUnfold);
+</script>
+
+<div id="site-footer"></div>
+    <script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

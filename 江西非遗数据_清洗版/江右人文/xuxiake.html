@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐霞客与江西 · 江右游踪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flipbook.css">
+<style>.poet-bg{background-image:url('bg_xuxiake.jpg')}</style>
+</head>
+<body>
+
+<!-- 诗人半透明背景 -->
+<div class="poet-bg"></div><div class="poet-veil"></div>
+
+<div class="ambient"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>
+
+<div class="hint">点击右侧翻下页 · 左侧翻上页 · 方向键亦可</div>
+
+<!-- ========== 场景 / 翻书（共八页） ========== -->
+<div class="scene">
+  <div class="book" id="book">
+
+    <div class="blank-page"><div class="paper-bg"></div><div class="deckle-edge"></div><div class="watermark"><span>霞客</span></div></div>
+    <div class="spine"></div>
+
+    <!-- 第1叶：封面（右）/ 壹·万里遐征（左） -->
+    <div class="leaf" data-leaf="0">
+
+      <!-- 封面 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>游踪</span></div>
+        <div class="page-frame cover-page">
+          <svg class="cover-illust" width="280" height="90" viewBox="0 0 280 90">
+            <defs>
+              <linearGradient id="cv-m1x" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#b8463a" stop-opacity=".35"/><stop offset="100%" stop-color="#9c3528" stop-opacity=".06"/></linearGradient>
+              <linearGradient id="cv-m2x" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a67c1e" stop-opacity=".28"/><stop offset="100%" stop-color="#5c3d28" stop-opacity=".04"/></linearGradient>
+              <linearGradient id="cv-m3x" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4a7c7c" stop-opacity=".18"/><stop offset="100%" stop-color="#2d5a5a" stop-opacity=".05"/></linearGradient>
+            </defs>
+            <path d="M0,70 L30,42 L60,68 L95,38 L130,64 L170,36 L210,62 L250,40 L280,58 L280,100 L0,100Z" fill="url(#cv-m1x)"/>
+            <path d="M0,86 L45,62 L85,82 L135,56 L180,78 L225,58 L270,80 L280,84 L280,100 L0,100Z" fill="url(#cv-m2x)"/>
+            <rect x="0" y="92" width="280" height="8" fill="url(#cv-m3x)"/>
+            <g opacity=".4" transform="translate(160,88)"><path d="M0,0 L22,0 L21,2 L1,2Z" fill="#5c3d28"/><line x1="4" y1="0" x2="4" y2="2"/><line x1="10" y1="0" x2="10" y2="2"/><line x1="16" y1="0" x2="16" y2="2"/></g>
+            <g opacity=".5" transform="translate(90,76)"><circle cx="0" cy="-6" r="1.8" fill="#1a3a3a"/><path d="M0,-5 L0,3 M0,-3 L-3,1 M0,-3 L3,1 M0,3 L-2,9 M0,3 L2,9" stroke="#1a3a3a" stroke-width=".8" fill="none"/><line x1="4" y1="-3" x2="6" y2="10" stroke="#5c3d28" stroke-width=".6"/></g>
+          </svg>
+          <div class="cover-title">徐霞客<br>江右游踪</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">千古奇人 · 江右游踪</div>
+          <div class="cover-meta">明 · 一五八七 — 一六四一 · 《江右游日记》</div>
+          <div class="seal" style="bottom:36px;right:36px;width:48px;height:48px"><div class="seal-grid" style="font-size:11px"><span>江右</span><span>游踪</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="xcvc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8463a" stop-opacity=".08"/><stop offset="1" stop-color="#9c3528" stop-opacity=".26"/></linearGradient></defs><path d="M0,78 L80,48 160,74 240,44 320,70 400,48 460,68 L800,120 L0,120Z" fill="url(#xcvc1)"/></svg></div>
+      </div>
+
+      <!-- 壹·万里遐征 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>入赣</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">壹</div>
+              <div class="title-box"><div class="page-title">千古奇人 · 万里遐征</div><div class="page-sub">XU XIAKE · 入赣缘起</div></div>
+            </div>
+            <div class="page-mark">崇祯九年<br>一六三六年</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">徐霞客，名弘祖，字振之，号霞客。一生"问奇于名山大川"，足迹遍及大半个中国，写成六十余万字<strong>《徐霞客游记》</strong>，被誉为"千古奇人"，其书为"千古奇书"。</p>
+            <p class="desc"><span class="era">崇祯九年（1636）</span>他始"万里遐征"，自浙江入江西，遍游赣东北、赣中诸胜，逐日记录形胜水文，写下著名的<strong class="hl">《江右游日记》</strong>。"江右"即江西古称，为后世留下明代江西山水的珍贵实录。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 鹰潭</div>
+                <div class="heritage-name">龙虎山正一道（天师道）</div>
+                <div class="heritage-text">徐霞客入赣首访道教祖庭龙虎山。正一道（天师道）为国家级非遗，张天师世居于此，道脉千年。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">达人所之未达<br>探人所之未知</div><div class="poem-cite">徐霞客志</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">玉山 · 广信 · 入赣首站</span><span>卷三</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>江右</span><span>游踪</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="x1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".28"/></linearGradient><linearGradient id="x1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".38"/></linearGradient></defs><path d="M0,74 Q110,46 220,60 Q340,32 460,54 Q540,30 660,52 Q740,42 800,56 L800,120 L0,120Z" fill="url(#x1a)"/><path d="M0,90 Q120,66 240,78 Q360,54 480,74 Q600,56 720,74 Q800,66 800,78 L800,120 L0,120Z" fill="url(#x1b)"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 第2叶：贰·龟峰龙虎（右）/ 叁·麻姑庐山（左） -->
+    <div class="leaf" data-leaf="1">
+
+      <!-- 贰·龟峰龙虎 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>龙虎</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">贰</div>
+              <div class="title-box"><div class="page-title">龟峰奇秀 · 龙虎仙都</div><div class="page-sub">GUIFENG · LONGHU</div></div>
+            </div>
+            <div class="page-mark">弋阳 · 贵溪<br>丹霞胜地</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">入赣后徐霞客游<strong class="hl">弋阳龟峰</strong>，以丹霞地貌之奇绝惊叹"三十六峰，如展画屏"，后人誉之"江上第一奇峰"。继而探访<strong class="hl">贵溪龙虎山</strong>——道教正一派祖庭、张天师世居之地。</p>
+            <p class="desc">他细录泸溪河两岸的<strong>崖墓悬棺</strong>与丹山碧水，为这座"道都"留下明代实地考据，亦印证了赣东北丹霞与人文的交融。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 鹰潭</div>
+                <div class="heritage-name">龙虎山道教音乐</div>
+                <div class="heritage-text">龙虎山道教音乐为国家级非遗，韵调古朴。泸溪河畔春秋战国崖墓悬棺群至今成谜，世界自然遗产名不虚传。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">三十六峰<br>如展画屏</div><div class="poem-cite">徐霞客赞龟峰</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">龟峰 · 龙虎山</span><span>卷三</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>龙虎</span><span>仙都</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="x2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8463a" stop-opacity=".1"/><stop offset="1" stop-color="#9c3528" stop-opacity=".3"/></linearGradient><linearGradient id="x2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a67c1e" stop-opacity=".1"/><stop offset="1" stop-color="#5c3d28" stop-opacity=".32"/></linearGradient></defs><path d="M0,90 L60,50 110,88 160,40 220,86 280,48 340,88 400,60 460,90 L800,120 L0,120Z" fill="url(#x2a)"/><path d="M0,100 L70,72 120,96 180,66 240,94 300,72 360,96 420,76 480,96 L800,120 L0,120Z" fill="url(#x2b)"/></svg></div>
+      </div>
+
+      <!-- 叁·麻姑庐山 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>匡庐</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">叁</div>
+              <div class="title-box"><div class="page-title">麻姑灵秀 · 匡庐余韵</div><div class="page-sub">MAGU · LUSHAN</div></div>
+            </div>
+            <div class="page-mark">南城 · 九江<br>洞天名山</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">西行访<strong class="hl">南城麻姑山</strong>，此山为道教三十六洞天之一，以麻姑仙女传说与颜真卿《麻姑仙坛记》名世。他细察飞瀑清泉、丹井灵坛，一一录于游记。</p>
+            <p class="desc">早在<span class="era">万历四十六年（1618）</span>徐霞客即两登<strong class="hl">庐山</strong>，作《游庐山日记》，以精准笔触记录三叠泉、五老峰，开中国地理实测游记之先河。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 抚州</div>
+                <div class="heritage-name">麻姑传说</div>
+                <div class="heritage-text">南城麻姑传说为国家级非遗，麻姑献寿、沧海桑田之典流传千年；庐山云雾茶制作技艺则为省级非遗。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">千丈素流<br>三叠而下</div><div class="poem-cite">三叠泉</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">麻姑山 · 庐山</span><span>卷三</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>霞客</span><span>遗踪</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="x3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".26"/></linearGradient><linearGradient id="x3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".36"/></linearGradient></defs><path d="M0,72 Q110,42 220,56 Q340,26 460,50 Q540,24 660,48 Q740,38 800,54 L800,120 L0,120Z" fill="url(#x3a)"/><path d="M0,88 Q120,64 240,74 Q360,52 480,68 Q600,52 720,68 Q800,60 800,74 L800,120 L0,120Z" fill="url(#x3b)"/><g opacity=".4"><path d="M260,54 L264,72 L260,72Z" fill="#7ba8a8"/><path d="M260,74 L264,88 L260,88Z" fill="#7ba8a8"/><path d="M260,90 L264,104 L260,104Z" fill="#7ba8a8"/></g></svg></div>
+      </div>
+    </div>
+
+    <!-- 第3叶：肆·赣江舟行（右）/ 伍·丹霞行旅（左） -->
+    <div class="leaf" data-leaf="2">
+
+      <!-- 肆·赣江舟行 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>赣水</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">肆</div>
+              <div class="title-box"><div class="page-title">赣江舟行 · 鄱湖烟波</div><div class="page-sub">GANJIANG · 万顷稻乡</div></div>
+            </div>
+            <div class="page-mark">吉安 · 鄱阳<br>舟楫之利</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">徐霞客沿<strong class="hl">赣江</strong>南下，过吉安、抵南昌，放眼<strong class="hl">鄱阳湖</strong>万顷烟波。赣抚平原沃野千里，舟楫往来，是江西"鱼米之乡"的命脉。</p>
+            <p class="desc">他记两岸墟市、陂塘、圩田，正是这片水土，孕育了延续万年的稻作文明——一粒稻种，写就了人类农业的非遗华章。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>世界级非遗 · 万年</div>
+                <div class="heritage-name">万年稻作文化系统</div>
+                <div class="heritage-text">江西万年是世界稻作起源地之一，万年稻作文化系统列入全球重要农业文化遗产，舟行赣水可见万顷稻乡。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">舟行赣水<br>烟波万顷</div><div class="poem-cite">江右纪行</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">赣江 · 鄱阳湖</span><span>卷三</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>赣水</span><span>舟行</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="x4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".08"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".26"/></linearGradient><linearGradient id="x4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a5a" stop-opacity=".12"/><stop offset="1" stop-color="#2d5a5a" stop-opacity=".36"/></linearGradient></defs><path d="M0,74 Q110,46 220,60 Q340,32 460,54 Q540,30 660,52 Q740,42 800,56 L800,120 L0,120Z" fill="url(#x4a)"/><path d="M0,92 Q120,72 240,82 Q360,62 480,80 Q600,62 720,80 Q800,72 800,82 L800,120 L0,120Z" fill="url(#x4b)"/><g opacity=".3" fill="#5c3d28"><rect x="300" y="86" width="3" height="10"/><rect x="306" y="84" width="3" height="12"/><rect x="312" y="86" width="3" height="10"/><rect x="318" y="84" width="3" height="12"/></g></svg></div>
+      </div>
+
+      <!-- 伍·丹霞行旅 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>弋阳</span></div>
+        <div class="page-frame">
+          <div class="page-head">
+            <div class="head-left">
+              <div class="page-num">伍</div>
+              <div class="title-box"><div class="page-title">丹霞行旅 · 弋水高腔</div><div class="page-sub">YIYANG · 腔调之源</div></div>
+            </div>
+            <div class="page-mark">弋阳 · 龟峰<br>高腔之乡</div>
+          </div>
+          <div class="page-body">
+            <p class="desc">龟峰所在的<strong class="hl">弋阳</strong>，亦是<strong class="hl">弋阳腔</strong>的故乡。作为明代四大声腔之一，弋阳腔"向无曲谱，只沿土俗"，高亢粗犷，随商帮流播半个中国。</p>
+            <p class="desc">徐霞客足迹所至的赣东北山水，与这嘹亮乡音同呼吸——丹霞奇峰之下，千载腔调犹在回响。</p>
+            <div class="dual-col">
+              <div class="heritage is-key">
+                <div class="heritage-tag"><span class="heritage-badge">遗</span>国家级非遗 · 上饶</div>
+                <div class="heritage-name">弋阳腔</div>
+                <div class="heritage-text">弋阳腔为国家级非遗，是中国最古老的戏曲声腔之一，对青阳腔、京腔及多路高腔影响深远，被誉为"高腔之祖"。</div>
+              </div>
+              <div class="poem-box"><div class="poem-vert">弋水高腔<br>响遏行云</div><div class="poem-cite">江右腔调</div></div>
+            </div>
+            <div class="page-foot"><span class="foot-loc">弋阳 · 龟峰</span><span>卷三</span></div>
+          </div>
+          <div class="seal"><div class="seal-grid"><span>弋阳</span><span>高腔</span></div></div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="x5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8463a" stop-opacity=".1"/><stop offset="1" stop-color="#9c3528" stop-opacity=".3"/></linearGradient><linearGradient id="x5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a67c1e" stop-opacity=".1"/><stop offset="1" stop-color="#5c3d28" stop-opacity=".32"/></linearGradient></defs><path d="M0,90 L60,50 110,88 160,40 220,86 280,48 340,88 400,60 460,90 L800,120 L0,120Z" fill="url(#x5a)"/><path d="M0,100 L70,72 120,96 180,66 240,94 300,72 360,96 420,76 480,96 L800,120 L0,120Z" fill="url(#x5b)"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 第4叶：陆·非遗匠心（右）/ 封底（左） -->
+    <div class="leaf" data-leaf="3">
+
+      <!-- 陆·非遗匠心 -->
+      <div class="face front">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <svg class="corner-flower tl" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <svg class="corner-flower br" viewBox="0 0 40 40"><g fill="none" stroke="#1a3a3a" stroke-width=".8"><path d="M5,15 Q8,8 15,5 M5,20 Q12,12 20,5 M10,25 Q18,15 25,8"/><circle cx="8" cy="8" r="2" fill="#1a3a3a" opacity=".5"/></g></svg>
+        <div class="watermark"><span>遗韵</span></div>
+        <div class="page-frame cover-page">
+          <div class="cover-divider" style="height:26px;margin:8px auto"></div>
+          <div class="cover-title" style="font-size:32px;letter-spacing:6px">非遗匠心<br>山河印记</div>
+          <div class="cover-divider"></div>
+          <div class="cover-sub">徐霞客游记 · 江右地理实录</div>
+          <p class="desc" style="font-size:11.5px;line-height:1.9;max-width:80%;margin:14px auto 0;text-align:justify">徐霞客的游记，为江西山水非遗留下科学实录——<strong class="hl">龙虎山道教</strong>、<strong class="hl">麻姑传说</strong>、<strong class="hl">弋阳腔</strong>、<strong class="hl">万年稻作</strong>、<strong class="hl">庐山云雾茶</strong>，世界与国家级非遗皆在其行旅间熠熠生辉。</p>
+          <div class="back-poem" style="margin-top:16px;font-size:18px">问奇于名山大川<br>足迹遍及大半个中国</div>
+          <div class="back-year">江右人文 · 卷三终</div>
+        </div>
+        <div class="paper-cut"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="xe1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7c7c" stop-opacity=".06"/><stop offset="1" stop-color="#4a7c7c" stop-opacity=".22"/></linearGradient></defs><path d="M0,80 Q120,50 240,68 Q360,42 480,64 Q600,46 720,66 Q780,56 800,70 L800,120 L0,120Z" fill="url(#xe1)"/></svg></div>
+      </div>
+
+      <!-- 封底 -->
+      <div class="face back">
+        <div class="paper-bg"></div><div class="deckle-edge"></div>
+        <div class="inner-border"></div>
+        <div class="watermark"><span>游记</span></div>
+        <div class="page-frame back-page">
+          <div class="back-poem">朝碧海而暮苍梧<br>睹青天而攀白日</div>
+          <div class="back-sub">徐霞客 · 游记自序</div>
+          <div class="back-year">明崇祯十四年 · 一六四一年卒 · 享年五十五</div>
+          <div class="back-poem" style="margin-top:30px;font-size:18px">大丈夫当朝碧海<br>而暮苍梧矣</div>
+          <div class="back-sub" style="margin-top:15px">陈函辉 · 赞徐霞客</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<a class="home-btn" href="index.html"><span class="home-ico">⌂</span>江右人文首页</a>
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" aria-label="上一页">‹</button>
+  <div class="indicator"><span class="cur" id="curPage">1</span><span class="sep">/</span><span id="totalPages">8</span></div>
+  <button class="nav-btn" id="nextBtn" aria-label="下一页">›</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var book=document.getElementById('book');
+  var leaves=Array.from(book.querySelectorAll('.leaf'));
+  var prevBtn=document.getElementById('prevBtn');
+  var nextBtn=document.getElementById('nextBtn');
+  var curPageEl=document.getElementById('curPage');
+  var totalPagesEl=document.getElementById('totalPages');
+  var TOTAL=8;
+  totalPagesEl.textContent=TOTAL;
+  var totalSpreads=leaves.length+1;
+  var currentSpread=0;
+  function updateIndicator(){curPageEl.textContent=Math.min(2*currentSpread+1,TOTAL);}
+  function updateButtons(){prevBtn.disabled=currentSpread===0;nextBtn.disabled=currentSpread===totalSpreads-1}
+  function updateZIndex(){
+    leaves.forEach(function(leaf,i){
+      if(i<currentSpread){leaf.style.zIndex=i+1}
+      else{leaf.style.zIndex=leaves.length-i+10}
+    });
+  }
+  function next(){
+    if(currentSpread<totalSpreads-1){
+      if(currentSpread<leaves.length){leaves[currentSpread].classList.add('flipped')}
+      currentSpread++;updateZIndex();updateIndicator();updateButtons();
+    }
+  }
+  function prev(){
+    if(currentSpread>0){
+      currentSpread--;
+      if(currentSpread<leaves.length){leaves[currentSpread].classList.remove('flipped')}
+      updateZIndex();updateIndicator();updateButtons();
+    }
+  }
+  nextBtn.addEventListener('click',function(e){e.stopPropagation();next()});
+  prevBtn.addEventListener('click',function(e){e.stopPropagation();prev()});
+  book.addEventListener('click',function(e){
+    var rect=book.getBoundingClientRect();
+    if(e.clientX-rect.left>rect.width/2){next()}else{prev()}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+  });
+  var tsX=0;
+  book.addEventListener('touchstart',function(e){tsX=e.changedTouches[0].screenX},{passive:true});
+  book.addEventListener('touchend',function(e){
+    var d=e.changedTouches[0].screenX-tsX;
+    if(Math.abs(d)>50){d<0?next():prev()}
+  },{passive:true});
+  for(var i=0;i<6;i++){
+    (function(i){
+      var p=document.createElement('div');
+      p.style.cssText='position:fixed;top:-20px;left:'+(Math.random()*100)+'vw;width:6px;height:6px;border-radius:50% 0 50% 50%;background:#4a7c7c;opacity:'+((Math.random()*.25+.12))+';z-index:999;pointer-events:none;animation:fall '+((Math.random()*7+5))+'s linear infinite;animation-delay:'+(Math.random()*6)+'s';
+      document.body.appendChild(p);
+    })(i);
+  }
+  updateZIndex();updateIndicator();updateButtons();
+})();
+</script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

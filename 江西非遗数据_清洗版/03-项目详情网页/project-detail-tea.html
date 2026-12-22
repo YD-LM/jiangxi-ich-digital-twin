@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>庐山云雾茶 - 江西文脉</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "Noto Serif SC", "宋体", "Microsoft YaHei", serif;
+    color: #2c2a28; line-height: 1.7;
+    background: #f3efe8; overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* tea 页面特有样式 */
+.navbar { background: rgba(0,0,0,0.78); }
+.navbar.scrolled { background: rgba(0,0,0,0.92); box-shadow: none; }
+
+/* 横向滚动容器 */
+.horizontal-scroll {
+    display: flex; flex-wrap: nowrap;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    width: 100%; height: calc(100vh - 56px);
+    margin-top: 56px;
+    background: #f3efe8;
+    scrollbar-width: none; -ms-overflow-style: none;
+}
+.horizontal-scroll::-webkit-scrollbar { display: none; }
+
+/* 左侧竖版海报 9:16（可伸缩） */
+.cover-poster {
+    flex: 0 0 auto;
+    width: calc(9 / 16 * 100vh); min-width: 280px; max-width: 45vw;
+    height: 100%; display: flex; justify-content: center; align-items: center;
+    overflow: hidden; background: #1a1a2e;
+    scroll-snap-align: start; position: sticky; left: 0; flex-shrink: 0;
+    border-right: 2px solid rgba(255, 255, 255, 0.06);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                min-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.4s ease,
+                padding 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                border-width 0.5s ease;
+    z-index: 5;
+}
+.cover-poster.collapsed {
+    width: 0; min-width: 0; padding: 0;
+    opacity: 0; border-width: 0;
+    overflow: hidden; pointer-events: none;
+}
+.cover-poster .poster-edge {
+    position: absolute; right: -20px; top: 0; width: 20px; height: 100%;
+    z-index: 6; cursor: e-resize;
+}
+.cover-poster img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.cover-poster .poster-overlay {
+    position: absolute; bottom: 10%; left: 0; width: 100%;
+    text-align: center; color: #fff;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+    pointer-events: none; padding: 0 1.5rem;
+}
+.cover-poster .poster-overlay h1 { font-size: 2.8rem; font-weight: 600; letter-spacing: 6px; margin-bottom: 0.3rem; }
+.cover-poster .poster-overlay p { font-size: 1rem; letter-spacing: 4px; opacity: 0.9; font-weight: 300; }
+
+/* 右侧内容区 */
+.content-area {
+    flex: 1 1 auto; min-width: 55vw;
+    height: 100%; overflow-y: auto;
+    padding: 2rem 3.5rem 2rem 2.5rem;
+    display: flex; flex-direction: column;
+    background: #f3efe8; scroll-snap-align: start;
+}
+.content-block {
+    max-width: 780px; margin: 0 auto; width: 100%;
+    padding: 1.2rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.content-block:last-of-type { border-bottom: none; }
+.content-block .badge {
+    display: inline-block; background: #3d5a45; color: #f3efe8;
+    padding: 0.05rem 1.2rem; border-radius: 40px;
+    font-size: 0.65rem; letter-spacing: 2px; font-weight: 300; margin-bottom: 0.4rem;
+}
+.content-block .section-title {
+    font-size: 1.6rem; font-weight: 600; color: #3d5a45;
+    border-left: 5px solid #6b8c6b; padding-left: 1.2rem;
+    margin-bottom: 0.8rem; letter-spacing: 2px;
+}
+.content-block .section-text {
+    font-size: 0.98rem; text-indent: 2em; margin-bottom: 1em; color: #3a3734;
+}
+.content-block .section-text:last-of-type { margin-bottom: 0; }
+.content-block .section-text .poem {
+    display: block; text-align: center; font-style: italic;
+    color: #5a6b5a; letter-spacing: 2px; font-size: 0.95rem;
+    text-indent: 0; margin: 0.5rem 0;
+}
+
+/* 配图 */
+.inline-image {
+    margin: 1rem auto 0.2rem; max-width: 100%;
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    background: #eae5dd;
+}
+.inline-image img {
+    width: 100%; height: auto; display: block;
+    transition: transform 0.4s ease;
+}
+.inline-image img:hover { transform: scale(1.01); }
+.inline-caption {
+    text-align: center; margin-top: 0.3rem;
+    font-size: 0.75rem; color: #7a7670; letter-spacing: 1px; font-style: italic;
+}
+
+/* 双图并排 */
+.image-duo { display: flex; gap: 1rem; margin: 1rem 0 0.2rem; flex-wrap: wrap; }
+.image-duo .duo-item {
+    flex: 1 1 calc(50% - 0.5rem); min-width: 180px;
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    background: #eae5dd;
+}
+.image-duo .duo-item img {
+    width: 100%; height: auto; display: block;
+    transition: transform 0.4s ease;
+}
+.image-duo .duo-item img:hover { transform: scale(1.01); }
+.image-duo .duo-caption {
+    text-align: center; margin-top: 0.2rem;
+    font-size: 0.75rem; color: #7a7670; letter-spacing: 1px; font-style: italic;
+}
+
+.content-area::-webkit-scrollbar { width: 4px; }
+.content-area::-webkit-scrollbar-track { background: #e8e3da; }
+.content-area::-webkit-scrollbar-thumb { background: #8f9a8a; border-radius: 8px; }
+
+/* 滚动指示器 */
+.scroll-hint {
+    position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 0.6rem; z-index: 10;
+    background: rgba(255, 252, 245, 0.5); backdrop-filter: blur(4px);
+    padding: 0.6rem 0.4rem; border-radius: 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.scroll-hint .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #b0aba1; transition: background 0.3s, transform 0.3s;
+    cursor: pointer; border: none; padding: 0;
+}
+.scroll-hint .dot.active { background: #3d5a45; transform: scale(1.25); }
+
+/* 底部信息 */
+.footer-note {
+    text-align: center; padding: 0.8rem 0 0.4rem;
+    color: #9a9690; font-size: 0.8rem; letter-spacing: 2px;
+    border-top: 1px solid #d9d3cb; margin-top: 0.8rem;
+}
+
+/* 滚动动画 */
+.fade-roll {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-roll.visible { opacity: 1; transform: translateY(0); }
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .cover-poster { min-width: 240px; }
+    .cover-poster .poster-overlay h1 { font-size: 2.2rem; letter-spacing: 4px; }
+    .cover-poster .poster-overlay p { font-size: 0.85rem; letter-spacing: 2px; }
+    .content-area { padding: 1.8rem 2rem; }
+    .content-block .section-title { font-size: 1.4rem; }
+    .content-block .section-text { font-size: 0.92rem; }
+}
+@media (max-width: 768px) {
+    .cover-poster { min-width: 200px; }
+    .cover-poster .poster-overlay h1 { font-size: 1.8rem; }
+    .cover-poster .poster-overlay p { font-size: 0.75rem; }
+    .content-area { padding: 1.5rem; }
+    .content-block .section-title { font-size: 1.2rem; }
+    .content-block .section-text { font-size: 0.88rem; }
+    .image-duo .duo-item { flex: 1 1 100%; }
+}
+@media (max-width: 600px) {
+    .horizontal-scroll {
+        flex-direction: column; height: auto;
+        overflow-y: auto; overflow-x: hidden;
+        scroll-snap-type: y mandatory;
+    }
+    .cover-poster {
+        width: 100%; min-width: unset; height: 70vh;
+        position: relative; border-right: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.06);
+        transition: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+    .cover-poster .poster-edge { display: none; }
+    .cover-poster .poster-overlay h1 { font-size: 2rem; }
+    .content-area { height: auto; min-height: 100vh; padding: 2rem 1.5rem; }
+    .inline-image img { max-height: 220px; }
+    .image-duo .duo-item img { max-height: 200px; }
+    .scroll-hint { display: none; }
+}
+</style>
+
+</head>
+<body data-nav="projects">
+
+<div id="site-navbar"></div>
+
+<!-- 横向滚动容器 -->
+<div class="horizontal-scroll" id="scrollContainer">
+
+    <!-- 左侧竖版海报 -->
+    <div class="cover-poster" id="poster">
+        <img src="../04-图片资源/tea_lushan/2.jpg" alt="庐山云雾茶 · 省级非遗" />
+        <div class="poster-overlay">
+            <h1>庐山云雾茶</h1>
+            <p>江西 · 省级非物质文化遗产</p>
+        </div>
+        <div class="poster-edge" id="posterEdge"></div>
+    </div>
+
+    <!-- 右侧内容区 -->
+    <div class="content-area" id="contentArea">
+
+        <!-- 内容块 1：历史渊源 -->
+        <div class="content-block fade-roll">
+            <div class="badge">千年云雾</div>
+            <div class="section-title">一盏春秋</div>
+            <p class="section-text">
+                庐山种茶的渊源，可以上溯到东汉时期。彼时佛教传入，僧侣们在云雾缭绕的山间结庐修行，于林壑之间引种茶树，以茶助禅、以茶明心。及至唐宋，庐山茶已是江南名品。
+            </p>
+            <p class="section-text">
+                <span class="poem">"药圃茶园为产业，野麋林鹤是交游"</span>
+                唐代诗人白居易贬谪江州时，曾在庐山香炉峰下辟园植茶，写下了这样的句子——那是文人与山茶之间最淡泊也最深情的契约。
+            </p>
+            <p class="section-text">
+                而"云雾茶"这个名号，真正叫响是在明代。庐山终年云雾弥漫，茶树生长在海拔八百米以上的坡谷之间，得山川清气，承雨露滋养。古人说"匡庐奇秀甲天下"，这杯茶里，便藏着一座山的魂魄。
+            </p>
+            <div class="inline-image">
+                <img src="../04-图片资源/tea_lushan/0.jpg" alt="庐山云雾茶园" />
+                <div class="inline-caption">云雾深处，茶树与山石共生</div>
+            </div>
+        </div>
+
+        <!-- 内容块 2：五绝与技艺 -->
+        <div class="content-block fade-roll">
+            <div class="badge">五绝之韵</div>
+            <div class="section-title">天工人巧</div>
+            <p class="section-text">
+                庐山云雾茶之所以被列入省级非物质文化遗产名录，不仅因为它的古老，更因为一套独属于这片山水的手工技艺。从采摘到制成，须经杀青、抖散、揉捻、理条、烘干等十余道工序，每一步都依赖制茶师傅对火候与手感的精准把控。
+            </p>
+            <p class="section-text">
+                <span class="poem">"色翠、汤清、香郁、味醇、形美"</span>
+                当地茶农常说云雾茶有"五绝"。更动人的，是它骨子里的"慢"——因为高海拔、低温、多雾，茶树生长缓慢，一年只采一季春茶，积蓄了丰沛的氨基酸与芳香物质。喝云雾茶，喝的不是刺激，是那种被云雾浸润过的、温润而绵长的回甘。
+            </p>
+            <div class="inline-image">
+                <img src="../04-图片资源/tea_lushan/3.jpg" alt="庐山云雾茶叶" />
+                <div class="inline-caption">白毫显露，叶底嫩匀</div>
+            </div>
+        </div>
+
+        <!-- 内容块 3：文化根脉 -->
+        <div class="content-block fade-roll">
+            <div class="badge">文化根脉</div>
+            <div class="section-title">一杯茶里的山河</div>
+            <p class="section-text">
+                云雾茶的意义，远不止于味觉。它是庐山农耕文明与文人精神交汇的产物。古往今来，朱熹、李白、苏轼、陆羽……无数人在这座山中留下了与茶有关的诗文，茶是他们与自然对话的媒介，也是他们安顿心灵的注脚。
+            </p>
+            <p class="section-text">
+                <span class="poem">"匡庐云雾绕，茶香入梦来"</span>
+                2015年，庐山云雾茶制作技艺被列入江西省非物质文化遗产名录，2021年扩展为国家级非遗项目。这件事本身就是在告诉后人：有些手艺看起来平淡，却是一个地方的呼吸与脉搏。
+            </p>
+            <p class="section-text">
+                在今天，非遗传承人依然在海拔近千米的茶厂里，用双手延续着这门古老的技艺。每一片茶叶被揉捻、烘干、提毫的过程，都是人与山水的一次合谋。端起这杯茶，便是在喝一座山的云雾，喝一段活着的文化记忆。
+            </p>
+            <div class="image-duo">
+                <div class="duo-item">
+                    <img src="../04-图片资源/tea_lushan/0.jpg" alt="庐山云雾茶园" />
+                    <div class="duo-caption">云雾滋养，千年茶山</div>
+                </div>
+                <div class="duo-item">
+                    <img src="../04-图片资源/tea_lushan/1.jpg" alt="庐山云雾茶山" />
+                    <div class="duo-caption">匡庐奇秀，茶林共生</div>
+                </div>
+            </div>
+            <div class="footer-note">
+                江西省省级非物质文化遗产 · 庐山云雾茶制作技艺
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 滚动指示器 -->
+<div class="scroll-hint" id="scrollHint">
+    <button class="dot active" data-index="0" aria-label="第1页"></button>
+    <button class="dot" data-index="1" aria-label="第2页"></button>
+    <button class="dot" data-index="2" aria-label="第3页"></button>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="../shared.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    // ========== 左侧海报伸缩交互 ==========
+    var poster = document.getElementById('poster');
+    var posterEdge = document.getElementById('posterEdge');
+    var posterTimer = null;
+
+    // 鼠标移出海报区域后，延迟收起
+    poster.addEventListener('mouseleave', function() {
+        clearTimeout(posterTimer);
+        posterTimer = setTimeout(function() {
+            poster.classList.add('collapsed');
+        }, 600);
+    });
+
+    // 鼠标在海报区域内时，展开
+    poster.addEventListener('mouseenter', function() {
+        clearTimeout(posterTimer);
+        poster.classList.remove('collapsed');
+    });
+
+    // 鼠标触碰页面左边缘（距左20px以内），展开海报
+    document.addEventListener('mousemove', function(e) {
+        if (e.clientX <= 20 && poster.classList.contains('collapsed')) {
+            clearTimeout(posterTimer);
+            poster.classList.remove('collapsed');
+        }
+    });
+
+    // 触摸设备：触摸左边缘展开，触摸内容区收起
+    document.addEventListener('touchstart', function(e) {
+        if (e.touches[0].clientX <= 20 && poster.classList.contains('collapsed')) {
+            clearTimeout(posterTimer);
+            poster.classList.remove('collapsed');
+        }
+    }, { passive: true });
+
+    // ========== 横向滚动交互 ==========
+    var container = document.getElementById('scrollContainer');
+    var contentArea = document.getElementById('contentArea');
+    var dots = document.querySelectorAll('.dot');
+    var fadeEls = document.querySelectorAll('.fade-roll');
+
+    // 进入视口动画
+    if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        fadeEls.forEach(function(el) { observer.observe(el); });
+    } else {
+        fadeEls.forEach(function(el) { el.classList.add('visible'); });
+    }
+
+    // 更新圆点
+    function updateDots() {
+        var scrollLeft = container.scrollLeft;
+        var posterWidth = document.querySelector('.cover-poster') ? document.querySelector('.cover-poster').offsetWidth : 0;
+        var contentWidth = contentArea ? contentArea.offsetWidth : window.innerWidth;
+        var totalWidth = posterWidth + contentWidth;
+        if (totalWidth === 0) return;
+        var ratio = scrollLeft / totalWidth;
+        var totalBlocks = 3;
+        var index = Math.round(ratio * (totalBlocks - 1));
+        index = Math.min(Math.max(index, 0), totalBlocks - 1);
+        dots.forEach(function(dot, idx) { dot.classList.toggle('active', idx === index); });
+    }
+
+    // 点击圆点跳转
+    dots.forEach(function(dot, idx) {
+        dot.addEventListener('click', function() {
+            var posterWidth = document.querySelector('.cover-poster') ? document.querySelector('.cover-poster').offsetWidth : 0;
+            var contentWidth = contentArea ? contentArea.offsetWidth : window.innerWidth;
+            var totalWidth = posterWidth + contentWidth;
+            var targetScroll = (idx / 2) * totalWidth;
+            container.scrollTo({ left: targetScroll, behavior: 'smooth' });
+        });
+    });
+
+    // 滚动监听
+    var ticking = false;
+    container.addEventListener('scroll', function() {
+        if (!ticking) {
+            window.requestAnimationFrame(function() { updateDots(); ticking = false; });
+            ticking = true;
+        }
+    });
+
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateDots, 200);
+    });
+
+    setTimeout(updateDots, 150);
+    container.addEventListener('scrollend', updateDots);
+
+})();
+</script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

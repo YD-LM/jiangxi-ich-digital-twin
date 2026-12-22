@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弋阳腔 - 江西文脉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5efe8;
+            font-family: 'Georgia', 'Songti SC', 'SimSun', serif;
+            color: #2b2b2b;
+            padding: 2rem 1rem;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        
+            padding-top: 56px;}
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8e2d9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a67c5b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7a5a3e;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fcf9f6;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 60px rgba(100, 70, 50, 0.12);
+            padding: 2.8rem 3.2rem;
+            border: 1px solid #d9d0c4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #8b1a1a, #c9a87c, #8b1a1a);
+            border-radius: 48px 48px 0 0;
+            opacity: 0.6;
+        }
+
+        .corner-deco {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.06;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            font-family: 'Georgia', serif;
+        }
+        .corner-deco:nth-child(1) { top: 20px; left: 20px; transform: rotate(-10deg); }
+        .corner-deco:nth-child(2) { bottom: 20px; right: 20px; transform: rotate(15deg); }
+        .corner-deco:nth-child(3) { top: 50%; left: 10px; transform: translateY(-50%) rotate(90deg); font-size: 30px; opacity: 0.04; }
+        .corner-deco:nth-child(4) { top: 50%; right: 10px; transform: translateY(-50%) rotate(-90deg); font-size: 30px; opacity: 0.04; }
+
+        .ribbon {
+            position: absolute;
+            width: 120px;
+            height: 30px;
+            background: linear-gradient(135deg, #8b1a1a, #c9a87c);
+            opacity: 0.08;
+            border-radius: 0 40px 40px 0;
+            pointer-events: none;
+        }
+        .ribbon:nth-child(5) { top: 80px; left: -20px; transform: rotate(-8deg); }
+        .ribbon:nth-child(6) { bottom: 80px; right: -20px; transform: rotate(8deg); }
+
+        .seal {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #8b1a1a;
+            border-radius: 8px;
+            opacity: 0.08;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #8b1a1a;
+            transform: rotate(-8deg);
+            pointer-events: none;
+            font-family: 'STKaiti', 'KaiTi', serif;
+        }
+        .seal:nth-child(7) { bottom: 120px; left: 30px; }
+        .seal:nth-child(8) { top: 120px; right: 30px; transform: rotate(6deg); }
+
+        .bg-ornament {
+            position: absolute;
+            font-size: 140px;
+            opacity: 0.02;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            animation: floatOrnament 18s ease-in-out infinite alternate;
+        }
+        .bg-ornament:nth-child(9) { top: 5%; right: 2%; animation-delay: 0s; }
+        .bg-ornament:nth-child(10) { bottom: 8%; left: 1%; animation-delay: 6s; font-size: 100px; }
+        .bg-ornament:nth-child(11) { top: 45%; left: 50%; animation-delay: 12s; font-size: 80px; transform: translateX(-50%); }
+
+        @keyframes floatOrnament {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(20px, -30px) rotate(5deg) scale(1.05); }
+            66% { transform: translate(-15px, 20px) rotate(-3deg) scale(0.95); }
+            100% { transform: translate(10px, -10px) rotate(2deg) scale(1.02); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.88); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideFromLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideFromRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== 古戏台图片动画 ===== */
+        @keyframes stageReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(30px);
+                clip-path: inset(0 0 100% 0);
+            }
+            40% {
+                clip-path: inset(0 0 0% 0);
+                transform: scale(0.98) translateY(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        @keyframes posterUnfold {
+            0% {
+                opacity: 0;
+                transform: perspective(800px) rotateY(-15deg) scale(0.85);
+                clip-path: inset(0 100% 0 0);
+            }
+            40% {
+                opacity: 1;
+                clip-path: inset(0 0% 0 0);
+                transform: perspective(800px) rotateY(-6deg) scale(0.98);
+            }
+            70% {
+                transform: perspective(800px) rotateY(3deg) scale(1.01);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(800px) rotateY(0deg) scale(1);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .reveal.fade-up { transform: translateY(50px); }
+        .reveal.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .reveal.scale-in { transform: scale(0.88); }
+        .reveal.scale-in.visible { opacity: 1; transform: scale(1); }
+
+        .reveal.slide-left { transform: translateX(-60px); }
+        .reveal.slide-left.visible { opacity: 1; transform: translateX(0); }
+
+        .reveal.slide-right { transform: translateX(60px); }
+        .reveal.slide-right.visible { opacity: 1; transform: translateX(0); }
+
+        .reveal.delay-1 { transition-delay: 0.08s; }
+        .reveal.delay-2 { transition-delay: 0.16s; }
+        .reveal.delay-3 { transition-delay: 0.24s; }
+        .reveal.delay-4 { transition-delay: 0.32s; }
+        .reveal.delay-5 { transition-delay: 0.40s; }
+        .reveal.delay-6 { transition-delay: 0.48s; }
+        .reveal.delay-7 { transition-delay: 0.56s; }
+        .reveal.delay-8 { transition-delay: 0.64s; }
+        .reveal.delay-9 { transition-delay: 0.72s; }
+        .reveal.delay-10 { transition-delay: 0.80s; }
+        .reveal.delay-11 { transition-delay: 0.88s; }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #dfd6ca;
+            padding-bottom: 2rem;
+            margin-bottom: 2.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .poster-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(60, 40, 30, 0.15);
+            background: #e8e2d9;
+            opacity: 0;
+            transform: perspective(800px) rotateY(-10deg) scale(0.9);
+            transition: all 0.1s ease;
+        }
+        .poster-wrapper.visible {
+            opacity: 1;
+            transform: perspective(800px) rotateY(0deg) scale(1);
+            animation: posterUnfold 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        .poster-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+            background: #f0eae2;
+        }
+        .poster-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 15, 10, 0.55);
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 2rem;
+            border-radius: 40px;
+            color: #e8ddd0;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            border: 1px solid rgba(255, 215, 180, 0.15);
+            white-space: nowrap;
+            font-family: 'STKaiti', 'KaiTi', serif;
+        }
+        .poster-wrapper .fig-label {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            font-size: 0.55rem;
+            color: #c9b8a8;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            letter-spacing: 1px;
+        }
+
+        /* ===== 古戏台模块 ===== */
+        .stage-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 2.8rem;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(60, 40, 30, 0.12);
+            background: #e8e2d9;
+            opacity: 0;
+            transform: scale(0.92) translateY(30px);
+            transition: all 0.1s ease;
+        }
+        .stage-wrapper.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            animation: stageReveal 1.1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        .stage-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .stage-wrapper .stage-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 15, 10, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 2rem;
+            border-radius: 40px;
+            color: #e8ddd0;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            border: 1px solid rgba(255, 215, 180, 0.12);
+            white-space: nowrap;
+            font-family: 'STKaiti', 'KaiTi', serif;
+        }
+        .stage-wrapper .fig-label {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            font-size: 0.55rem;
+            color: #c9b8a8;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            letter-spacing: 1px;
+        }
+
+        .header .sub {
+            font-size: 0.9rem;
+            color: #7a6b5c;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+            background: #e8e2d9;
+            display: inline-block;
+            padding: 0.1rem 1.8rem;
+            border-radius: 40px;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 12px;
+            color: #5a2d1a;
+            text-shadow: 3px 3px 0 rgba(139, 26, 26, 0.06);
+            margin: 0.2rem 0 0.4rem;
+            position: relative;
+            display: inline-block;
+        }
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b1a1a, #c9a87c, #8b1a1a, transparent);
+        }
+
+        .header .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem 1.6rem;
+            margin-top: 0.6rem;
+        }
+
+        .header .badge-group span {
+            background: #ece6dd;
+            padding: 0.2rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #5a3d2a;
+            border: 1px solid #cdc0b2;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .header .badge-group span:hover {
+            background: #d9d0c4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .hero-quote {
+            background: #f0eae2;
+            padding: 2rem 2.6rem;
+            border-radius: 80px 20px 80px 20px;
+            margin-bottom: 2.8rem;
+            border-left: 6px solid #8b1a1a;
+            font-size: 1.1rem;
+            color: #2d3d35;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+            position: relative;
+            z-index: 1;
+            transition: box-shadow 0.4s ease;
+        }
+        .hero-quote:hover {
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 8px 30px rgba(139, 26, 26, 0.06);
+        }
+
+        .hero-quote strong {
+            color: #5a2d1a;
+            font-weight: 700;
+        }
+
+        .hero-quote .gold {
+            color: #a67c5b;
+            font-weight: 600;
+        }
+
+        .core-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2.4rem 0 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .core-card {
+            background: #f6f3ee;
+            border-radius: 28px 8px 28px 8px;
+            padding: 1.8rem 1rem;
+            text-align: center;
+            border: 1px solid #ddd2c4;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .core-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #8b1a1a, #c9a87c);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        .core-card:hover::before {
+            transform: scaleX(1);
+        }
+        .core-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            background: #f0ede6;
+            border-color: #a67c5b;
+            box-shadow: 0 16px 40px rgba(139, 26, 26, 0.08);
+        }
+
+        .core-card .icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 0.4rem;
+            transition: transform 0.4s ease;
+        }
+        .core-card:hover .icon {
+            transform: scale(1.15) rotate(-4deg);
+        }
+
+        .core-card .name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #5a2d1a;
+            letter-spacing: 2px;
+        }
+
+        .core-card .desc {
+            font-size: 0.92rem;
+            color: #4d5f55;
+            margin-top: 0.3rem;
+            line-height: 1.6;
+        }
+
+        .core-card .tag {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: #e3ded6;
+            padding: 0.1rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #5a3d2a;
+            transition: all 0.3s ease;
+        }
+        .core-card:hover .tag {
+            background: #8b1a1a;
+            color: #fff;
+        }
+
+        .card-3d-wrapper {
+            perspective: 1000px;
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card-3d {
+            width: 320px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+        .card-3d:hover {
+            transform: rotateY(8deg) rotateX(6deg) scale(1.03);
+        }
+        .card-3d .card-inner {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        .card-3d .card-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #8b1a1a, #c9a87c);
+            opacity: 0.06;
+            border-radius: 20px;
+        }
+        .card-3d .card-img {
+            width: 100%;
+            height: 55%;
+            object-fit: contain;
+            background: #f0ede6;
+            border-bottom: 3px solid #e8e2d9;
+            transform: translateZ(20px);
+            position: relative;
+            padding: 8px;
+        }
+        .card-3d .card-content {
+            padding: 20px 24px;
+            transform: translateZ(20px);
+            position: relative;
+        }
+        .card-3d .card-content h3 {
+            font-size: 20px;
+            color: #5a2d1a;
+            margin-bottom: 6px;
+        }
+        .card-3d .card-content p {
+            font-size: 14px;
+            color: #5a6f62;
+            line-height: 1.6;
+        }
+        .card-3d .card-shadow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.15);
+            transform: translateZ(-40px) scale(0.9);
+            filter: blur(12px);
+            transition: all 0.6s ease;
+        }
+        .card-3d:hover .card-shadow {
+            transform: translateZ(-50px) scale(0.85);
+            filter: blur(16px);
+        }
+        .card-3d .card-fig {
+            position: absolute;
+            bottom: 8px;
+            right: 16px;
+            font-size: 0.6rem;
+            color: #b8a07c;
+            letter-spacing: 0.5px;
+            background: rgba(255,255,255,0.8);
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+        }
+
+        .compare-wrap {
+            width: 100%;
+            max-width: 680px;
+            height: 380px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            margin: 0 auto;
+            border: 2px solid #e8e2d9;
+        }
+        .compare-wrap .base-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .compare-wrap .slide-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            border-right: 3px solid #8b1a1a;
+            transition: width 0.1s ease;
+        }
+        .compare-wrap .slide-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .compare-wrap .drag-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 16px;
+            height: 100%;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            background: transparent;
+            z-index: 10;
+        }
+        .compare-wrap .drag-line::after {
+            content: '⟷';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #8b1a1a;
+            font-size: 18px;
+            opacity: 0.6;
+        }
+        .compare-wrap .drag-line:hover::after {
+            opacity: 1;
+        }
+
+        .compare-label {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 0.8rem;
+            color: #6a7d70;
+            margin-top: 6px;
+        }
+        .compare-label .fig {
+            font-size: 0.6rem;
+            color: #b8a07c;
+            background: rgba(255,255,255,0.8);
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            margin: 2.2rem 0 2.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .col-box {
+            background: #f6f2ec;
+            padding: 1.8rem 2rem;
+            border-radius: 28px 8px 28px 8px;
+            border: 1px solid #ddd2c4;
+            transition: all 0.4s ease;
+        }
+        .col-box:hover {
+            border-color: #a67c5b;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+
+        .col-box h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #5a2d1a;
+            border-bottom: 2px solid #cdc0b2;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .col-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0;
+        }
+
+        .col-box ul li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            border-bottom: 1px dashed #ddd2c4;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%238b1a1a" stroke-width="2"><path d="M20 12L8 6v12z"/></svg>') left center no-repeat;
+            background-size: 14px;
+            color: #2d3d35;
+            transition: all 0.3s ease;
+        }
+        .col-box ul li:hover {
+            padding-left: 2.2rem;
+            color: #5a2d1a;
+        }
+        .col-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .col-box .small-note {
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            color: #5a6f62;
+            background: #e8e2d9;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .col-box .small-note:hover {
+            background: #d9d0c4;
+        }
+
+        .depth-section {
+            margin: 2.8rem 0 2rem;
+            padding: 1.8rem 2.2rem;
+            background: #f0eae2;
+            border-radius: 40px 8px 40px 8px;
+            border-left: 6px solid #c9a87c;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .depth-section:hover {
+            border-left-color: #8b1a1a;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+        .depth-section h3 {
+            font-size: 1.5rem;
+            color: #5a2d1a;
+            margin-bottom: 0.8rem;
+        }
+
+        .depth-section p {
+            text-indent: 2em;
+            margin-bottom: 0.8rem;
+            color: #2d3d35;
+        }
+
+        .depth-section .gold {
+            color: #a67c5b;
+            font-weight: 600;
+        }
+
+        .audio-player-wrapper {
+            background: #f0eae2;
+            border-radius: 40px 16px 40px 16px;
+            padding: 1.8rem 2rem 1.4rem;
+            margin: 2.5rem 0 1.2rem;
+            border: 1px solid #cdc0b2;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .audio-player-wrapper:hover {
+            border-color: #a67c5b;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        }
+
+        .audio-player-wrapper .label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #5a2d1a;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .audio-player-wrapper audio {
+            width: 100%;
+            max-width: 600px;
+            height: 40px;
+            border-radius: 40px;
+            background: #d9d4ca;
+            outline: none;
+        }
+        .audio-player-wrapper audio::-webkit-media-controls-panel {
+            background: #d9d4ca;
+            border-radius: 40px;
+        }
+        .audio-player-wrapper audio::-webkit-media-controls-play-button {
+            background: #8b1a1a;
+            border-radius: 50%;
+            color: #fff;
+        }
+
+        .audio-player-wrapper .meta {
+            font-size: 0.85rem;
+            color: #3a5e51;
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .audio-player-wrapper .meta .highlight {
+            color: #5a2d1a;
+            font-weight: 600;
+        }
+
+        .audio-player-wrapper .meta .tag {
+            background: #ece6dd;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #3a5e51;
+            border: 1px solid #cdc0b2;
+            transition: all 0.3s ease;
+        }
+        .audio-player-wrapper .meta .tag:hover {
+            background: #d9d0c4;
+        }
+
+        .lyric-section {
+            background: #fcf9f6;
+            border-radius: 28px 8px 28px 8px;
+            padding: 1.8rem 2rem;
+            margin: 0.8rem 0 2rem;
+            border: 1px solid #ddd2c4;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .lyric-section:hover {
+            border-color: #a67c5b;
+        }
+
+        .lyric-section .lyric-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #5a2d1a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .lyric-section .lyric-title .badge {
+            background: #e8e2d9;
+            padding: 0.05rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #3a5e51;
+            border: 1px solid #cdc0b2;
+            transition: all 0.3s ease;
+        }
+        .lyric-section .lyric-title .badge:hover {
+            background: #d9d0c4;
+        }
+
+        .lyric-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.45rem 0;
+            border-bottom: 1px dashed #ede8e0;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding-left: 0.5rem;
+        }
+        .lyric-line:hover {
+            background: #f6f2ec;
+            padding-left: 1rem;
+        }
+        .lyric-line:last-child {
+            border-bottom: none;
+        }
+
+        .lyric-line .label {
+            flex-shrink: 0;
+            width: 80px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #fff;
+            background: #b8a07c;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+            transition: all 0.3s ease;
+        }
+        .lyric-line:hover .label {
+            transform: scale(1.02);
+        }
+
+        .lyric-line .label.sanban { background: #2f6b5e; }
+        .lyric-line .label.manban { background: #4a7c6f; }
+        .lyric-line .label.zhengban { background: #6a8f82; }
+        .lyric-line .label.liuban { background: #a67c5b; }
+        .lyric-line .label.help { background: #8a7a6a; font-weight: 400; }
+        .lyric-line .label.bangqiang { background: #7a5a4a; font-weight: 400; }
+
+        .lyric-line .text {
+            color: #2d3d35;
+            line-height: 1.7;
+            flex: 1;
+        }
+        .lyric-line .text .highlight {
+            color: #5a2d1a;
+            font-weight: 600;
+        }
+        .lyric-line .text .note {
+            font-size: 0.75rem;
+            color: #8a7a6a;
+            font-style: italic;
+            margin-left: 0.3rem;
+        }
+        .lyric-line .text .bangqiang-tag {
+            display: inline-block;
+            background: #7a5a4a;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 0.05rem 0.5rem;
+            border-radius: 30px;
+            margin-left: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .lyric-note {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ede8e0;
+            font-size: 0.8rem;
+            color: #6a7d70;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            align-items: center;
+        }
+
+        .lyric-note .item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lyric-note .color-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .lyric-note .color-dot.sanban { background: #2f6b5e; }
+        .lyric-note .color-dot.manban { background: #4a7c6f; }
+        .lyric-note .color-dot.zhengban { background: #6a8f82; }
+        .lyric-note .color-dot.liuban { background: #a67c5b; }
+        .lyric-note .color-dot.bangqiang { background: #7a5a4a; }
+
+        .lyric-note .divider {
+            width: 1px;
+            height: 20px;
+            background: #ddd2c4;
+        }
+
+        .influence-bar {
+            background: #f0eae2;
+            border-radius: 40px 12px 40px 12px;
+            padding: 1.4rem 2rem;
+            margin: 1.5rem 0 2rem;
+            border: 1px solid #ddd2c4;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .influence-bar:hover {
+            border-color: #a67c5b;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .influence-bar .inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.8rem 2.2rem;
+        }
+        .influence-bar .inner .main-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5a2d1a;
+        }
+        .influence-bar .inner .text {
+            color: #3a5e51;
+        }
+        .influence-bar .inner .highlight {
+            color: #5a2d1a;
+            font-weight: 600;
+        }
+        .influence-bar .inner .pill {
+            background: #e8e2d9;
+            padding: 0.1rem 1.2rem;
+            border-radius: 40px;
+            color: #5a2d1a;
+            border: 1px solid #a67c5b;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .influence-bar .inner .pill:hover {
+            background: #d9d0c4;
+        }
+
+        .footer-note {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #dfd6ca;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #6a7d70;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-note span {
+            background: #ece6dd;
+            padding: 0.1rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #cdc0b2;
+            transition: all 0.3s ease;
+        }
+        .footer-note span:hover {
+            background: #d9d0c4;
+        }
+
+        .role-section {
+            margin: 3rem 0 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-section .section-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .role-section .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #5a2d1a;
+            letter-spacing: 6px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .role-section .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b1a1a, #c9a87c, #8b1a1a, transparent);
+        }
+
+        .role-section .section-header .sub {
+            font-size: 0.85rem;
+            color: #7a8b7c;
+            letter-spacing: 4px;
+            margin-top: 0.6rem;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+
+        .role-card {
+            background: #f6f3ee;
+            border-radius: 24px 8px 24px 8px;
+            border: 1px solid #ddd2c4;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            border-color: #a67c5b;
+            box-shadow: 0 16px 48px rgba(139, 26, 26, 0.08);
+        }
+
+        .role-card .role-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #e8e2d9;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-card .role-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+            background: #f6f3ee;
+            padding: 8px;
+        }
+
+        .role-card:hover .role-img img {
+            transform: scale(1.03);
+        }
+
+        .role-card .role-img .role-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(90, 45, 26, 0.85);
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.08);
+            z-index: 2;
+        }
+
+        .role-card .role-fig {
+            position: absolute;
+            bottom: 8px;
+            right: 14px;
+            font-size: 0.6rem;
+            color: #b8a07c;
+            letter-spacing: 0.5px;
+            background: rgba(255,255,255,0.8);
+            padding: 0.05rem 0.6rem;
+            border-radius: 12px;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+        }
+
+        .role-card .role-body {
+            padding: 1.2rem 1.4rem 1.6rem;
+        }
+
+        .role-card .role-body .role-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #5a2d1a;
+            letter-spacing: 2px;
+            margin-bottom: 0.2rem;
+        }
+
+        .role-card .role-body .role-name-en {
+            font-size: 0.7rem;
+            color: #8a7a6a;
+            letter-spacing: 2px;
+            font-weight: 400;
+            margin-left: 0.3rem;
+        }
+
+        .role-card .role-body .role-desc {
+            font-size: 0.85rem;
+            color: #4d5f55;
+            line-height: 1.8;
+            margin-top: 0.4rem;
+            text-indent: 2em;
+        }
+
+        .role-card .role-body .role-desc .highlight {
+            color: #5a2d1a;
+            font-weight: 600;
+        }
+
+        .role-card .role-body .role-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: 0.7rem;
+        }
+
+        .role-card .role-body .role-tags .rtag {
+            background: #e8e2d9;
+            padding: 0.05rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            color: #3a5e51;
+            border: 1px solid #cdc0b2;
+            letter-spacing: 0.5px;
+        }
+
+        .role-card .role-body .role-tags .rtag:hover {
+            background: #d9d0c4;
+        }
+
+        .role-card .role-body .role-tags .rtag.special {
+            background: #8b1a1a;
+            color: #fff;
+            border-color: #8b1a1a;
+        }
+
+        .source-section {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #dfd6ca;
+        }
+        .source-section h3 {
+            font-size: 1.1rem;
+            color: #5a2d1a;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            font-family: 'STKaiti', 'KaiTi', serif;
+        }
+        .source-section .source-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem 2rem;
+            font-size: 0.82rem;
+            color: #5a6f62;
+        }
+        .source-section .source-grid .item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            background: #f6f2ec;
+            border: 1px solid #ede8e0;
+            transition: background 0.3s ease;
+        }
+        .source-section .source-grid .item:hover {
+            background: #ece6dd;
+        }
+        .source-section .source-grid .item .fig {
+            color: #8b1a1a;
+            font-weight: 700;
+            font-size: 0.7rem;
+            min-width: 36px;
+            letter-spacing: 0.5px;
+        }
+        .source-section .source-grid .item .desc {
+            color: #5a6f62;
+            font-size: 0.78rem;
+        }
+        .source-section .source-grid .item .author {
+            color: #8b1a1a;
+            font-weight: 600;
+            font-size: 0.78rem;
+            margin-left: auto;
+            white-space: nowrap;
+            background: rgba(139, 26, 26, 0.06);
+            padding: 0.05rem 0.6rem;
+            border-radius: 20px;
+        }
+        .source-section .source-note {
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            color: #8a7a6a;
+            border-top: 1px solid #ede8e0;
+            padding-top: 0.8rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .container { padding: 2rem 1.5rem; }
+            .core-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col { grid-template-columns: 1fr; gap: 1.8rem; }
+            .header h1 { font-size: 3rem; letter-spacing: 4px; }
+            .audio-player-wrapper audio { max-width: 100%; }
+            .lyric-line { flex-wrap: wrap; gap: 0.3rem; }
+            .lyric-line .label { width: auto; font-size: 0.65rem; }
+            .bg-ornament { display: none; }
+            .role-grid { grid-template-columns: repeat(2, 1fr); }
+            .compare-wrap { height: 280px; }
+            .corner-deco, .ribbon, .seal { display: none; }
+            .source-section .source-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 650px) {
+            .role-grid { grid-template-columns: 1fr; }
+            .role-card .role-img { height: 180px; }
+            .compare-wrap { height: 200px; }
+            .card-3d { width: 260px; height: 340px; }
+            .poster-wrapper img { max-height: 280px; }
+            .poster-caption { font-size: 0.55rem; padding: 0.15rem 1rem; }
+            .stage-wrapper img { max-height: 220px; }
+            .stage-wrapper .stage-caption { font-size: 0.5rem; padding: 0.15rem 1rem; }
+        }
+
+        @media (max-width: 550px) {
+            .header h1 { font-size: 2.4rem; letter-spacing: 2px; }
+            .core-grid { grid-template-columns: 1fr; }
+            .hero-quote { border-radius: 40px 12px 40px 12px; padding: 1.2rem; }
+            .container { padding: 1.5rem 0.8rem; }
+            .depth-section { padding: 1.2rem; }
+            .audio-player-wrapper { padding: 1rem; }
+            .lyric-section { padding: 1rem; }
+            .lyric-line { font-size: 0.85rem; }
+            .lyric-note { flex-direction: column; gap: 0.4rem; }
+            .lyric-note .divider { display: none; }
+            .influence-bar .inner { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .footer-note { flex-direction: column; gap: 0.6rem; text-align: center; }
+            .role-card .role-img { height: 160px; }
+            .role-section .section-header h2 { font-size: 1.5rem; }
+            .compare-wrap { height: 160px; }
+            .source-section .source-grid { grid-template-columns: 1fr; }
+            .source-section .source-grid .item { flex-wrap: wrap; gap: 0.2rem; }
+            .source-section .source-grid .item .author { margin-left: 0; }
+        }
+    </style>
+    <link rel="stylesheet" href="../shared.css">
+
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+
+<div class="container">
+
+    <div class="corner-deco">❀</div>
+    <div class="corner-deco">❁</div>
+    <div class="corner-deco">◈</div>
+    <div class="corner-deco">◈</div>
+    <div class="ribbon"></div>
+    <div class="ribbon"></div>
+    <div class="seal">雅韵</div>
+    <div class="seal">声腔</div>
+
+    <div class="bg-ornament">🎭</div>
+    <div class="bg-ornament">🎵</div>
+    <div class="bg-ornament">🏮</div>
+
+    <div class="header">
+        <div class="sub">高腔之祖 · 明代四大声腔</div>
+        <h1>弋阳腔</h1>
+
+        <div class="poster-wrapper" id="posterWrapper">
+            <img src="../04-图片资源/yiyangqiang/yyq.jpg" alt="弋阳腔 · 高腔之祖" onerror="this.src='https://picsum.photos/id/1048/1200/500'">
+            <span class="poster-caption">✦ 一唱众和 · 声震四方 ✦</span>
+            <span class="fig-label">【图0】</span>
+        </div>
+
+        <div class="badge-group">
+            <span>🏮 国家级非遗 · 2006</span>
+            <span>🎭 编号 Ⅳ-5</span>
+            <span>📜 一唱众和 · 改调歌之</span>
+            <span>⚡ 徒歌 · 帮腔 · 滚调</span>
+        </div>
+    </div>
+
+    <div class="hero-quote">
+        <p style="text-indent:0; margin:0;">
+            <strong>弋阳腔</strong> 诞生于元末明初的江西弋阳，是南戏传入赣地后与当地方言、民俗融合的产物。它不依管弦，<span class="gold">徒歌干唱</span>，仅以锣鼓击节；它打破曲牌桎梏，创 <strong>“滚调”</strong>，开高腔自由之先河；它每到一地便“改调歌之”，衍生出青阳、徽州、四平等新腔，最终构建起庞大的 <strong>“高腔体系”</strong>，深刻影响了京剧、川剧、湘剧等四十余个剧种。明代徐渭在《南词叙录》中赞其 <span class="gold">“其节以鼓，其调喧”</span>，既得南方温柔敦厚之韵，又兼北方慷慨激昂之气。
+        </p>
+    </div>
+
+    <!-- ===== 古戏台照片 ===== -->
+    <div class="stage-wrapper" id="stageWrapper">
+        <img src="../04-图片资源/yiyangqiang/14.jpg" alt="弋阳古戏台" onerror="this.src='https://picsum.photos/id/1044/800/500'">
+        <span class="stage-caption">✦ 古戏台 · 六百年锣鼓铿锵 ✦</span>
+        <span class="fig-label">【图D】</span>
+    </div>
+
+    <div class="core-grid">
+        <div class="core-card reveal fade-up delay-1">
+            <span class="icon">🎤</span>
+            <div class="name">徒歌</div>
+            <div class="desc">“不托管弦，以锣鼓击节”。人声为本，高亢激越，一唱三叹。</div>
+            <span class="tag">人声 · 古意</span>
+        </div>
+        <div class="core-card reveal fade-up delay-2">
+            <span class="icon">🗣️</span>
+            <div class="name">帮腔</div>
+            <div class="desc">“一人唱，数人和”。后场帮腔翻高八度，形成“一唱众和”的恢弘气势。</div>
+            <span class="tag">众和 · 立体声</span>
+        </div>
+        <div class="core-card reveal fade-up delay-3">
+            <span class="icon">🌀</span>
+            <div class="name">滚调</div>
+            <div class="desc">明代中叶创“滚调”，于曲牌中插入滚白、滚唱，打破曲牌联套，增强叙事自由。</div>
+            <span class="tag">创新 · 戏剧性</span>
+        </div>
+        <div class="core-card reveal fade-up delay-4">
+            <span class="icon">✍️</span>
+            <div class="name">改调</div>
+            <div class="desc">“错用乡语，改调歌之”。灵活融入方言土语，使唱词通俗传神，贴近民间。</div>
+            <span class="tag">民间 · 生命力</span>
+        </div>
+    </div>
+
+    <div class="card-3d-wrapper reveal scale-in" id="card3dWrapper">
+        <div class="card-3d" id="card3d">
+            <div class="card-shadow"></div>
+            <div class="card-inner">
+                <img src="../04-图片资源/yiyangqiang/15.jpg" alt="弋阳腔·高腔之祖" class="card-img" onerror="this.src='https://picsum.photos/id/1048/600/400'">
+                <div class="card-content">
+                    <h3>🎭 弋阳腔 · 高腔之祖</h3>
+                    <p>明代四大声腔之首，以“徒歌、帮腔、滚调”为核心，一唱众和，声震四方，深刻影响后世四十余剧种。</p>
+                </div>
+            </div>
+            <div class="card-fig">【图A】</div>
+        </div>
+    </div>
+
+    <div class="reveal scale-in" style="margin: 1.5rem 0;">
+        <div class="compare-wrap" id="compareWrap">
+            <img class="base-img" src="../04-图片资源/yiyangqiang/12.jpg" alt="当代·传承创新" onerror="this.src='https://picsum.photos/id/1041/680/380'">
+            <div class="slide-mask" id="slideMask">
+                <img src="../04-图片资源/yiyangqiang/13.jpg" alt="传统·弋阳腔古谱" onerror="this.src='https://picsum.photos/id/1036/680/380'">
+            </div>
+            <div class="drag-line" id="dragLine"></div>
+        </div>
+        <div class="compare-label">
+            <span>← 传统 · 弋阳腔古韵 <span class="fig">【图B】</span></span>
+            <span>当代 · 传承 <span class="fig">【图C】</span> →</span>
+        </div>
+    </div>
+
+    <div class="role-section">
+        <div class="section-header reveal fade-up">
+            <h2>🎭 行当 · 九角十三行</h2>
+            <div class="sub">弋阳腔角色体制 · 生旦净丑 各具风华</div>
+        </div>
+
+        <div class="role-grid">
+
+            <!-- 三生：小生、正生、老生 -->
+            <div class="role-card reveal scale-in delay-1">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/5.jpg" alt="小生" onerror="this.src='https://picsum.photos/id/1025/400/400'">
+                    <span class="role-badge">小生</span>
+                    <span class="role-fig">【图1】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">小生 <span class="role-name-en">Xiao Sheng</span></div>
+                    <div class="role-desc">小生扮演<span class="highlight">青年才俊</span>，如《珍珠记》中的高文举、《牡丹亭》中的柳梦梅。嗓音要求清亮挺拔，真假嗓结合，唱腔儒雅风流。表演注重<span class="highlight">儒雅与英气</span>的平衡，扇子功、水袖功为必修技艺，是弋阳腔生行中<span class="highlight">最具书卷气</span>的角色类型。</div>
+                    <div class="role-tags"><span class="rtag special">文小生</span><span class="rtag">真假嗓</span><span class="rtag">扇子功</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-2">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/16.jpg" alt="正生" onerror="this.src='https://picsum.photos/id/1026/400/400'">
+                    <span class="role-badge">正生</span>
+                    <span class="role-fig">【图2】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">正生 <span class="role-name-en">Zheng Sheng</span></div>
+                    <div class="role-desc">正生为生行之首，多扮演<span class="highlight">忠臣良将、中年英杰</span>，如《三国传》中的关羽、《岳飞传》中的岳飞。嗓音要求<span class="highlight">洪亮醇厚、声韵苍劲</span>，表演刚正稳练，注重唱功与功架，是弋阳腔生行中<span class="highlight">最具正大气象</span>的角色。</div>
+                    <div class="role-tags"><span class="rtag special">老生</span><span class="rtag">红生</span><span class="rtag">唱功为主</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-3">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/1.jpg" alt="老生" onerror="this.src='https://picsum.photos/id/1027/400/400'">
+                    <span class="role-badge">老生</span>
+                    <span class="role-fig">【图3】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">老生 <span class="role-name-en">Lao Sheng</span></div>
+                    <div class="role-desc">老生扮演<span class="highlight">年迈长者、帝王将相</span>，如《龙凤阁》中的徐延昭、《金貂记》中的尉迟恭。嗓音要求<span class="highlight">苍劲宽厚、韵味悠长</span>，唱腔质朴深沉，表演以<span class="highlight">白髯、拄杖、老态</span>为特征，是弋阳腔生行中<span class="highlight">最具沧桑感</span>的一支。</div>
+                    <div class="role-tags"><span class="rtag special">须生</span><span class="rtag">衰派老生</span><span class="rtag">功架戏</span></div>
+                </div>
+            </div>
+
+            <!-- 三旦：正旦、小旦、老旦 -->
+            <div class="role-card reveal scale-in delay-4">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/9.jpg" alt="正旦" onerror="this.src='https://picsum.photos/id/1028/400/400'">
+                    <span class="role-badge">正旦</span>
+                    <span class="role-fig">【图4】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">正旦 <span class="role-name-en">Zheng Dan</span></div>
+                    <div class="role-desc">正旦为旦行之首，多扮演端庄稳重的青年或中年女性，如《珍珠记》中的<span class="highlight">王金贞</span>、《窦娥冤》中的窦娥。唱腔以高腔为主，嗓音要求宽厚圆润、刚柔并济，表演注重<span class="highlight">“行不动裙、笑不露齿”</span>的闺门风范，是弋阳腔旦行艺术的集大成者。</div>
+                    <div class="role-tags"><span class="rtag special">青衣</span><span class="rtag">闺门旦</span><span class="rtag">唱功为主</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-5">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/8.jpg" alt="小旦" onerror="this.src='https://picsum.photos/id/1029/400/400'">
+                    <span class="role-badge">小旦</span>
+                    <span class="role-fig">【图5】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">小旦 <span class="role-name-en">Xiao Dan</span></div>
+                    <div class="role-desc">小旦又称花旦，多扮演天真活泼的少女或泼辣娇俏的年轻女子，如《西厢记》中的红娘、《卖水记》中的梅英。嗓音要求<span class="highlight">清脆甜润</span>，表演灵动俏皮，眼神与身段尤为讲究，常以“小碎步”“捻指”“帕子功”等技巧塑造角色，是弋阳腔旦行中<span class="highlight">最具青春气息</span>的一支。</div>
+                    <div class="role-tags"><span class="rtag special">花旦</span><span class="rtag">做功为主</span><span class="rtag">活泼灵动</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-6">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/10.jpg" alt="老旦" onerror="this.src='https://picsum.photos/id/1030/400/400'">
+                    <span class="role-badge">老旦</span>
+                    <span class="role-fig">【图6】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">老旦 <span class="role-name-en">Lao Dan</span></div>
+                    <div class="role-desc">老旦扮演<span class="highlight">年迈的女性长辈</span>，如《还魂记》中的杜母、《目连传》中的刘氏。嗓音要求<span class="highlight">苍劲沉稳、韵味醇厚</span>，唱腔多朴实无华，但要求情真意切。表演以<span class="highlight">拄拐、驼背、颤步</span>为特征，是弋阳腔旦行中<span class="highlight">最具沧桑感</span>的一支。</div>
+                    <div class="role-tags"><span class="rtag special">老旦</span><span class="rtag">苍劲唱功</span><span class="rtag">老年女性</span></div>
+                </div>
+            </div>
+
+            <!-- 三花：大花、二花、三花（文丑） -->
+            <div class="role-card reveal scale-in delay-7">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/4.jpg" alt="大花（净）" onerror="this.src='https://picsum.photos/id/1031/400/400'">
+                    <span class="role-badge">大花</span>
+                    <span class="role-fig">【图7】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">大花 <span class="role-name-en">Da Hua · Jing</span></div>
+                    <div class="role-desc">大花即净角，多扮演<span class="highlight">忠臣良将或奸雄莽汉</span>，如《龙凤阁》中的徐延昭、《三国传》中的曹操。脸谱色彩浓烈、线条粗犷，嗓音要求<span class="highlight">洪亮浑厚、声震屋瓦</span>。表演大开大合、气势磅礴，是弋阳腔舞台上<span class="highlight">最具视觉冲击力</span>的行当。</div>
+                    <div class="role-tags"><span class="rtag special">铜锤花脸</span><span class="rtag">架子花脸</span><span class="rtag">功架戏</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-8">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/3.jpg" alt="二花" onerror="this.src='https://picsum.photos/id/1032/400/400'">
+                    <span class="role-badge">二花</span>
+                    <span class="role-fig">【图8】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">二花 <span class="role-name-en">Er Hua</span></div>
+                    <div class="role-desc">二花又称二花脸，是净行的<span class="highlight">辅助分支</span>，多扮演勇猛鲁莽的武将或性格鲜明的配角，如《水浒传》中的李逵、《三国传》中的张飞。脸谱以“蝴蝶脸”“花脸”为主，嗓音要求<span class="highlight">炸音与膛音结合</span>，表演粗犷豪放，兼具<span class="highlight">喜剧色彩与草莽气息</span>。</div>
+                    <div class="role-tags"><span class="rtag special">二花脸</span><span class="rtag">炸音</span><span class="rtag">草莽英雄</span></div>
+                </div>
+            </div>
+
+            <div class="role-card reveal scale-in delay-9">
+                <div class="role-img">
+                    <img src="../04-图片资源/yiyangqiang/2.jpg" alt="三花（文丑）" onerror="this.src='https://picsum.photos/id/1033/400/400'">
+                    <span class="role-badge">三花</span>
+                    <span class="role-fig">【图9】</span>
+                </div>
+                <div class="role-body">
+                    <div class="role-name">三花 <span class="role-name-en">San Hua · Wen Chou</span></div>
+                    <div class="role-desc">三花即丑行，又称小花脸，多扮演<span class="highlight">诙谐幽默、机灵滑头</span>的人物，如《目连传》中的傅罗卜、《金貂记》中的店小二。鼻梁上涂白色方块为标志，嗓音要求<span class="highlight">脆亮俏皮</span>，表演插科打诨、妙趣横生，是弋阳腔舞台上<span class="highlight">不可或缺的“调味剂”</span>。</div>
+                    <div class="role-tags"><span class="rtag special">文丑</span><span class="rtag">插科打诨</span><span class="rtag">念白见长</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="col-box reveal slide-left">
+            <h3>🎭 行当体制 · 九角制</h3>
+            <ul>
+                <li><strong>三生</strong>：小生 · 正生 · 老生</li>
+                <li><strong>三旦</strong>：正旦 · 小旦 · 老旦</li>
+                <li><strong>三花</strong>：大花(净) · 二花 · 三花(丑)</li>
+            </ul>
+            <div style="margin-top:1.2rem; background:#e8e2d9; border-radius:30px; padding:0.4rem 1.2rem; border-left: 4px solid #8b1a1a;">
+                <span style="color:#5a2d1a;">“三大台柱” · 正生、正旦、大花</span>
+            </div>
+            <div class="small-note">⚡ 表演融说唱、武术、杂技，场面热烈</div>
+        </div>
+        <div class="col-box reveal slide-right">
+            <h3>📜 经典 · 连台戏</h3>
+            <ul>
+                <li><strong>连台大戏</strong> · 《三国传》《水浒传》《岳飞传》《目连传》《封神传》</li>
+                <li><strong>传奇本</strong> · 《古城会》《金貂记》《珍珠记》《卖水记》《定天山》</li>
+            </ul>
+            <div style="margin-top:1.2rem; background:#e8e2d9; border-radius:30px; padding:0.4rem 1.2rem; border-left: 4px solid #8b1a1a;">
+                <span style="color:#5a2d1a;">🎯 题材：忠孝节义 · 民间文学</span>
+            </div>
+            <div class="small-note">📖 剧目百余种，曲牌四百余支</div>
+        </div>
+    </div>
+
+    <div class="depth-section reveal fade-up">
+        <h3>🎵 声腔艺术 · 滚调与文学性</h3>
+        <p><span class="gold">滚调</span>是弋阳腔最具革命性的创造。传统南戏以曲牌联套为主，而弋阳腔在曲牌之间或曲牌内部插入大段通俗韵白或唱句（即“滚白”“滚唱”），使故事情节得以充分展开，人物心理刻画更为细腻。这种“破曲牌”的做法，打破了文人雅士对格律的垄断，让戏曲真正走向民间。明代王骥德在《曲律》中称其 <span class="gold">“调之平仄，不拘字句，长短高下，随心入腔”</span>。</p>
+        <p>弋阳腔的 <span class="gold">“改调歌之”</span> 传统，更是中国戏曲传播史上的奇迹。它从不固守一种音乐形态，每至一地便与当地方言、山歌小调结合，先后衍生出青阳腔、徽州腔、太平腔、四平腔等新声腔，最终汇聚成庞大的“高腔体系”。这种开放与包容，使弋阳腔成为明清时期流布最广、影响最深的声腔之一，甚至在北京宫廷承应戏中占比达十分之三。</p>
+        <p>在文学层面，弋阳腔对《目连戏》《水浒传》等题材的演绎，极大地丰富了中国戏曲的叙事传统。其连台本戏的演出形式，也深刻影响了后世京剧、地方戏的剧目结构与演出习惯。</p>
+    </div>
+
+    <div class="influence-bar reveal fade-up">
+        <div class="inner">
+            <span class="main-label">🌱 高腔体系 · 薪传</span>
+            <span class="text">直接或间接影响 <span class="highlight">44个</span> 剧种</span>
+            <span class="text">京剧 · 川剧 · 湘剧 · 秦腔 · 婺剧 …</span>
+            <span class="pill">1959年《还魂记》获“美秀娇甜”之誉</span>
+        </div>
+    </div>
+
+    <div class="audio-player-wrapper reveal fade-up">
+        <span class="label">🎵 弋阳腔 · 高腔选段</span>
+        <audio controls>
+            <source src="../04-图片资源/yiyangqiang/珍珠记.mp3" type="audio/mpeg">
+            您的浏览器不支持 audio 元素。
+        </audio>
+        <div class="meta">
+            <span><span class="highlight">赣剧《珍珠记》</span> · 潘凤霞 演唱</span>
+            <span class="tag">📌 弋阳腔 · 【江儿水】曲牌</span>
+            <span class="tag">🎯 散板 → 慢板 → 正板 → 流板</span>
+        </div>
+    </div>
+
+    <div class="lyric-section reveal fade-up">
+        <div class="lyric-title">
+            <span>📖 唱词与板式结构</span>
+            <span class="badge">【江儿水】· 王金贞唱段</span>
+            <span class="badge">《珍珠记》· 书馆相会</span>
+            <span class="badge">🎤 潘凤霞 演唱</span>
+        </div>
+
+        <div class="lyric-line">
+            <span class="label sanban">散 板</span>
+            <span class="text">幼小里爹娘娇养 <span class="note">（自由节奏，无板眼，起腔高亢）</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label manban">慢 板</span>
+            <span class="text">爱奴也是掌中珠宝 <span class="note">（一板三眼，舒缓抒情）</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label zhengban">正 板</span>
+            <span class="text">穿的是绫罗缎疋，吃的是美酒羊羔</span>
+        </div>
+        <div class="lyric-line">
+            <span class="label zhengban">正 板</span>
+            <span class="text">高文举你朝朝饮宴暮暮笙歌，怎知你妻房受尽凌辱苦难熬 <span class="note">（中速叙事，情绪渐转）</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label sanban">散 板</span>
+            <span class="text">哎～～爹娘啊 <span class="note">（声腔翻高，转入抒情散板）</span> <span class="bangqiang-tag">🔊 帮腔</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label sanban">散 板</span>
+            <span class="text">在家中思念女儿，儿在京中思念爹娘二老，路隔着万水千山 <span class="bangqiang-tag">🔊 帮腔</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label liuban">流 板</span>
+            <span class="text">万水千山，两下里俱都星散 <span class="note">（加速收束，层层推进）</span> <span class="bangqiang-tag">🔊 帮腔</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label liuban">流 板</span>
+            <span class="text">高文举耽误了我青春年少，误坏了我苦心多少 <span class="bangqiang-tag">🔊 帮腔</span></span>
+        </div>
+        <div class="lyric-line">
+            <span class="label liuban">流 板</span>
+            <span class="text">害得我有上稍来无下稍 <span class="note">（流板收束，余韵悠长）</span> <span class="bangqiang-tag">🔊 帮腔</span></span>
+        </div>
+
+        <div class="lyric-note">
+            <span class="item"><span class="color-dot sanban"></span> 散板 · 自由节奏</span>
+            <span class="item"><span class="color-dot manban"></span> 慢板 · 一板三眼</span>
+            <span class="item"><span class="color-dot zhengban"></span> 正板 · 中速叙事</span>
+            <span class="item"><span class="color-dot liuban"></span> 流板 · 加速收束</span>
+            <span class="item"><span class="color-dot bangqiang"></span> 🔊 帮腔 · 一唱众和</span>
+            <span class="divider"></span>
+            <span style="color:#8a7a6a; font-size:0.75rem;">💡 板式变化是弋阳腔声腔艺术的核心，从散板起唱，经慢板、正板，最后以流板收束，层次分明。</span>
+        </div>
+    </div>
+
+    <!-- ===== 图片来源标注 ===== -->
+    <div class="source-section">
+        <h3>📷 图片来源说明</h3>
+        <div class="source-grid">
+            <div class="item">
+                <span class="fig">【图0】【图A】</span>
+                <span class="desc">主题海报 / 高腔之祖</span>
+                <span class="author">@閱知閣💚</span>
+            </div>
+            <div class="item">
+                <span class="fig">【图4】【图5】</span>
+                <span class="desc">正旦 · 小旦</span>
+                <span class="author">@閱知閣💚</span>
+            </div>
+            <div class="item">
+                <span class="fig">【图8】【图C】</span>
+                <span class="desc">二花 · 当代传承</span>
+                <span class="author">@閱知閣💚</span>
+            </div>
+            <div class="item">
+                <span class="fig">【图1】【图6】</span>
+                <span class="desc">小生 · 老旦</span>
+                <span class="author">@站立宫门叫小方</span>
+            </div>
+            <div class="item">
+                <span class="fig">【图7】【图9】</span>
+                <span class="desc">大花 · 三花</span>
+                <span class="author">@站立宫门叫小方</span> 
+        </div>
+        <div class="source-note">
+            * 本网页部分非遗配图素材来源于小红书平台，图片版权归原作者所有，经博主同意后用于本次网页设计展示。
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span>🏛️ 保护单位 · 弋阳腔艺术保护中心</span>
+        <span>📌 江西省 · 弋阳县</span>
+        <span style="background:transparent; border:none;">⚡ 活态传承 · 非遗薪火</span>
+    </div>
+
+</div>
+
+<script>
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -20px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.header, .hero-quote').forEach(el => {
+        el.classList.add('visible');
+    });
+
+    const poster = document.getElementById('posterWrapper');
+    if (poster) {
+        const posterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    poster.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        posterObserver.observe(poster);
+    }
+
+    // ===== 古戏台滚动触发 =====
+    const stage = document.getElementById('stageWrapper');
+    if (stage) {
+        const stageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    stage.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        stageObserver.observe(stage);
+    }
+
+    (function initCard3D() {
+        const card = document.getElementById('card3d');
+        if (!card) return;
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+        });
+    })();
+
+    (function initCompare() {
+        const wrap = document.getElementById('compareWrap');
+        const mask = document.getElementById('slideMask');
+        const dragLine = document.getElementById('dragLine');
+        if (!wrap || !mask || !dragLine) return;
+
+        let isDrag = false;
+
+        function updatePosition(clientX) {
+            const rect = wrap.getBoundingClientRect();
+            let offsetX = clientX - rect.left;
+            offsetX = Math.max(0, Math.min(offsetX, rect.width));
+            mask.style.width = offsetX + 'px';
+            dragLine.style.left = offsetX + 'px';
+        }
+
+        dragLine.addEventListener('mousedown', (e) => { isDrag = true; e.preventDefault(); });
+        dragLine.addEventListener('touchstart', (e) => { isDrag = true; e.preventDefault(); });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDrag) return;
+            updatePosition(e.clientX);
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDrag) return;
+            updatePosition(e.touches[0].clientX);
+        }, { passive: true });
+
+        document.addEventListener('mouseup', () => { isDrag = false; });
+        document.addEventListener('touchend', () => { isDrag = false; });
+    })();
+</script>
+
+
+<div id="site-footer"></div>
+    <script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

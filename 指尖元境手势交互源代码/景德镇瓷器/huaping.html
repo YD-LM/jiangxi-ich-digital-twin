@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青花瓷 · Blue and White Porcelain</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000000;
+            font-family: "STSong", "SimSun", "Songti SC", serif;
+        }
+        canvas {
+            display: block;
+        }
+
+        /* ============================
+           深色背景 - 纯黑基调 + 淡青氛围
+           ============================ */
+        #bg-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(10, 25, 45, 0.6) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 30%, rgba(0, 40, 70, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 50, 80, 0.25) 0%, transparent 50%),
+                #000000;
+        }
+
+        /* 流动云雾层 - 减弱透明度 */
+        #cloud-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.2;
+            background-image: 
+                radial-gradient(circle at 30% 40%, rgba(60, 130, 170, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 70% 60%, rgba(80, 150, 190, 0.12) 0%, transparent 25%),
+                radial-gradient(circle at 50% 20%, rgba(50, 120, 160, 0.1) 0%, transparent 30%);
+            filter: blur(40px);
+            animation: cloudDrift 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes cloudDrift {
+            0%   { transform: translate(0, 0) scale(1); }
+            50%  { transform: translate(-30px, 20px) scale(1.1); }
+            100% { transform: translate(20px, -20px) scale(1.05); }
+        }
+
+        /* 星点粒子背景 */
+        #stars-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #b8d8e0;
+            border-radius: 50%;
+            opacity: 0;
+            animation: starFloat linear infinite;
+            box-shadow: 0 0 4px rgba(150, 220, 240, 0.8);
+        }
+
+        @keyframes starFloat {
+            0%   { opacity: 0; transform: translateY(0) translateX(0); }
+            10%  { opacity: 0.7; }
+            90%  { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-100vh) translateX(30px); }
+        }
+
+        /* ============================
+           四角中式装饰框
+           ============================ */
+        .frame-corner {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            z-index: 6;
+            pointer-events: none;
+            opacity: 0.5;
+            transition: opacity 1s;
+        }
+        .frame-corner svg { width: 100%; height: 100%; }
+        .frame-corner.tl { top: 12px; left: 12px; }
+        .frame-corner.tr { top: 12px; right: 12px; transform: rotate(90deg); }
+        .frame-corner.bl { bottom: 12px; left: 12px; transform: rotate(-90deg); }
+        .frame-corner.br { bottom: 12px; right: 12px; transform: rotate(180deg); }
+
+        /* ============================
+           操作提示框
+           ============================ */
+        #ui {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: #d0e8f0;
+            pointer-events: none;
+            padding: 20px 24px;
+            z-index: 10;
+            max-width: 260px;
+            background: linear-gradient(135deg, 
+                rgba(10, 20, 40, 0.75) 0%, 
+                rgba(5, 15, 30, 0.65) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(100, 180, 220, 0.35);
+            border-radius: 2px;
+            box-shadow: 
+                0 0 20px rgba(0, 150, 200, 0.15),
+                inset 0 0 30px rgba(0, 100, 150, 0.05);
+            font-family: "STSong", "SimSun", "Songti SC", serif;
+            animation: fadeInLeft 1.5s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        #ui::before, #ui::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(150, 220, 240, 0.7);
+            border-style: solid;
+        }
+        #ui::before {
+            top: -1px; left: -1px;
+            border-width: 1px 0 0 1px;
+            box-shadow: -3px -3px 0 -2px rgba(150, 220, 240, 0.5);
+        }
+        #ui::after {
+            bottom: -1px; right: -1px;
+            border-width: 0 1px 1px 0;
+            box-shadow: 3px 3px 0 -2px rgba(150, 220, 240, 0.5);
+        }
+
+        #ui .ui-title {
+            font-size: 18px;
+            letter-spacing: 6px;
+            color: #e8f4f8;
+            margin: 0 0 4px 0;
+            font-weight: 400;
+            text-shadow: 0 0 10px rgba(100, 200, 240, 0.4);
+            padding-left: 2px;
+        }
+        #ui .ui-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #7ba8b8;
+            margin: 0 0 14px 0;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            padding-left: 2px;
+        }
+        #ui .ui-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 200, 240, 0.5), transparent);
+            margin: 0 0 14px 0;
+        }
+        #ui .ui-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: #b8d8e0;
+        }
+        #ui .ui-label { color: #7ba8b8; }
+        #ui .ui-value { color: #e8f4f8; }
+        #ui #gesture {
+            color: #ffd07a !important;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        #ui #gesture.active {
+            color: #ff9040 !important;
+            text-shadow: 0 0 8px rgba(255, 144, 64, 0.6);
+        }
+        #ui .gesture-hints {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(100, 200, 240, 0.25);
+        }
+        #ui .hint-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #a8c8d0;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        #ui .hint-icon {
+            font-size: 16px;
+            margin-right: 10px;
+            filter: drop-shadow(0 0 4px rgba(100, 200, 240, 0.5));
+        }
+        #ui .hint-item:last-child { margin-bottom: 0; }
+
+        /* ============================
+           摄像头框
+           ============================ */
+        #camera-container {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 240px;
+            height: 180px;
+            border-radius: 2px;
+            border: 1px solid rgba(100, 180, 220, 0.4);
+            overflow: hidden;
+            background: #000;
+            box-shadow: 
+                0 0 20px rgba(0, 150, 200, 0.15),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            animation: fadeInRight 1.5s ease-out;
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .cam-corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: rgba(150, 220, 240, 0.8);
+            border-style: solid;
+            z-index: 12;
+            pointer-events: none;
+        }
+        .cam-corner.tl { top: 4px; left: 4px; border-width: 1px 0 0 1px; }
+        .cam-corner.tr { top: 4px; right: 4px; border-width: 1px 1px 0 0; }
+        .cam-corner.bl { bottom: 4px; left: 4px; border-width: 0 0 1px 1px; }
+        .cam-corner.br { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+
+        .cam-label {
+            position: absolute;
+            top: -22px; left: 0;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #7ba8b8;
+            font-family: "STSong", serif;
+        }
+        .cam-label .en {
+            font-style: italic;
+            margin-left: 8px;
+            color: #5a8090;
+            font-family: "Times New Roman", serif;
+        }
+
+        #input_video, #output_canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); 
+        }
+        #input_video { display: none; }
+
+        /* ============================
+           海报式文字装饰层
+           ============================ */
+        #poster-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            color: #ffffff;
+            transition: opacity 1.2s ease;
+            opacity: 1;
+        }
+        #poster-overlay.hidden { opacity: 0; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to   { opacity: 1; transform: translate(-50%, 0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to   { opacity: 1; transform: translate(-50%, 0); }
+        }
+        @keyframes fadeInSide {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .poster-title {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            animation: fadeInDown 2s ease-out 0.3s backwards;
+        }
+        .poster-title .cn {
+            font-size: 44px;
+            letter-spacing: 20px;
+            font-weight: 400;
+            color: #f0f8ff;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+            margin: 0;
+            padding-left: 20px;
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 200, 255, 0.5); }
+            50%      { text-shadow: 0 0 35px rgba(0, 220, 255, 0.9), 0 0 60px rgba(0, 180, 240, 0.3); }
+        }
+        .poster-title .en {
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: #b8d8e0;
+            margin-top: 10px;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+        }
+        .poster-title .divider {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.6), transparent);
+            margin: 12px auto;
+            animation: dividerExtend 2s ease-out 1s backwards;
+        }
+        @keyframes dividerExtend {
+            from { width: 0; opacity: 0; }
+            to   { width: 120px; opacity: 1; }
+        }
+
+        .poster-vertical-right {
+            position: absolute;
+            top: 80px;
+            right: 40px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 46px;
+            letter-spacing: 14px;
+            color: #f0f8ff;
+            font-weight: 400;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+            animation: fadeInSide 2s ease-out 0.8s backwards;
+        }
+        .poster-vertical-right-sub {
+            position: absolute;
+            top: 100px;
+            right: 130px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: #b8d8e0;
+            line-height: 1.8;
+            animation: fadeInSide 2s ease-out 1.2s backwards;
+        }
+        .poster-vertical-left {
+            position: absolute;
+            bottom: 220px;
+            left: 45px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 15px;
+            letter-spacing: 7px;
+            color: #c8e0e8;
+            line-height: 2;
+            max-height: 300px;
+            text-shadow: 0 0 8px rgba(0, 200, 255, 0.2);
+            animation: fadeInSide 2s ease-out 1.5s backwards;
+        }
+        .poster-vertical-left::before {
+            content: '';
+            position: absolute;
+            top: -20px; left: 50%;
+            transform: translateX(-50%);
+            width: 1px; height: 15px;
+            background: linear-gradient(180deg, transparent, rgba(100, 200, 240, 0.6));
+        }
+        .poster-vertical-left::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; left: 50%;
+            transform: translateX(-50%);
+            width: 1px; height: 15px;
+            background: linear-gradient(0deg, transparent, rgba(100, 200, 240, 0.6));
+        }
+
+        .poster-slogan {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            font-size: 22px;
+            letter-spacing: 10px;
+            color: #e0f0f5;
+            line-height: 1.8;
+            text-shadow: 0 0 10px rgba(0, 200, 255, 0.3);
+            animation: fadeInSide 2s ease-out 1.8s backwards;
+        }
+        .poster-slogan .line1 {
+            border-left: 2px solid rgba(0, 255, 255, 0.5);
+            padding-left: 15px;
+        }
+        .poster-slogan .line2 {
+            padding-left: 50px;
+            margin-top: 8px;
+        }
+        .poster-slogan .en-slogan {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #90b0b8;
+            margin-top: 10px;
+            padding-left: 15px;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+        }
+
+        .poster-bottom-desc {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #a0c0c8;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            max-width: 500px;
+            animation: fadeInUp 2s ease-out 2s backwards;
+        }
+        .poster-corner {
+            position: absolute;
+            top: 40px;
+            right: 200px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #90b0b8;
+            writing-mode: horizontal-tb;
+            animation: fadeInSide 2s ease-out 1s backwards;
+        }
+
+        /* ============================
+           瓷瓶背景光晕
+           ============================ */
+        #vase-glow {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 500px;
+            height: 500px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, 
+                rgba(80, 180, 220, 0.12) 0%, 
+                rgba(40, 130, 180, 0.06) 30%,
+                transparent 70%);
+            border-radius: 50%;
+            z-index: 3;
+            pointer-events: none;
+            animation: glowBreath 5s ease-in-out infinite;
+            filter: blur(20px);
+        }
+        @keyframes glowBreath {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50%      { transform: translate(-50%, -50%) scale(1.1); opacity: 0.9; }
+        }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- 动态背景层 -->
+    <div id="bg-layer"></div>
+    <div id="cloud-layer"></div>
+    <div id="stars-layer"></div>
+    <div id="vase-glow"></div>
+
+    <!-- 四角中式装饰框 -->
+    <div class="frame-corner tl">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 5 30 L 5 5 L 30 5" stroke="rgba(150,220,240,0.8)" stroke-width="1.5" fill="none"/>
+            <path d="M 10 25 L 10 10 L 25 10" stroke="rgba(150,220,240,0.5)" stroke-width="1" fill="none"/>
+            <circle cx="5" cy="5" r="2.5" fill="rgba(150,220,240,0.7)"/>
+            <path d="M 5 45 L 5 40 M 40 5 L 45 5" stroke="rgba(150,220,240,0.5)" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="frame-corner tr">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 5 30 L 5 5 L 30 5" stroke="rgba(150,220,240,0.8)" stroke-width="1.5" fill="none"/>
+            <path d="M 10 25 L 10 10 L 25 10" stroke="rgba(150,220,240,0.5)" stroke-width="1" fill="none"/>
+            <circle cx="5" cy="5" r="2.5" fill="rgba(150,220,240,0.7)"/>
+            <path d="M 5 45 L 5 40 M 40 5 L 45 5" stroke="rgba(150,220,240,0.5)" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="frame-corner bl">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 5 30 L 5 5 L 30 5" stroke="rgba(150,220,240,0.8)" stroke-width="1.5" fill="none"/>
+            <path d="M 10 25 L 10 10 L 25 10" stroke="rgba(150,220,240,0.5)" stroke-width="1" fill="none"/>
+            <circle cx="5" cy="5" r="2.5" fill="rgba(150,220,240,0.7)"/>
+            <path d="M 5 45 L 5 40 M 40 5 L 45 5" stroke="rgba(150,220,240,0.5)" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="frame-corner br">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 5 30 L 5 5 L 30 5" stroke="rgba(150,220,240,0.8)" stroke-width="1.5" fill="none"/>
+            <path d="M 10 25 L 10 10 L 25 10" stroke="rgba(150,220,240,0.5)" stroke-width="1" fill="none"/>
+            <circle cx="5" cy="5" r="2.5" fill="rgba(150,220,240,0.7)"/>
+            <path d="M 5 45 L 5 40 M 40 5 L 45 5" stroke="rgba(150,220,240,0.5)" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- 操作提示框 -->
+    <div id="ui">
+        <h2 class="ui-title">观 瓷 手 记</h2>
+        <p class="ui-subtitle">Gesture Interaction</p>
+        <div class="ui-divider"></div>
+        
+        <div class="ui-row">
+            <span class="ui-label">状　态</span>
+            <span class="ui-value" id="status">加载中...</span>
+        </div>
+        <div class="ui-row">
+            <span class="ui-label">手　势</span>
+            <span class="ui-value" id="gesture">静　待</span>
+        </div>
+
+        <div class="gesture-hints">
+            <div class="hint-item">
+                <span class="hint-icon">✋</span>
+                <span>舒　掌　—　瓷　碎　纷　飞</span>
+            </div>
+            <div class="hint-item">
+                <span class="hint-icon">✊</span>
+                <span>握　拳　—　碎　片　归　一</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 海报文字层 -->
+    <div id="poster-overlay">
+        <div class="poster-title">
+            <p class="cn">青 花 瓷</p>
+            <div class="divider"></div>
+            <p class="en">Blue and White Porcelain</p>
+        </div>
+
+        <div class="poster-corner">EST. 景德镇 · CHINA</div>
+
+        <div class="poster-vertical-right">景 德 镇 窑</div>
+
+        <div class="poster-vertical-right-sub">
+            （公元1271年-1368年） 元代 · 传世珍品
+        </div>
+
+        <div class="poster-vertical-left">
+            钴料入胎　素笔绘瓷　千度窑火　方成此器
+        </div>
+
+        <div class="poster-slogan">
+            <div class="line1">东方神韵</div>
+            <div class="line2">瓷中之魂</div>
+            <div class="en-slogan">The Soul of Oriental Ceramics</div>
+        </div>
+
+        <div class="poster-bottom-desc">
+            A Timeless Treasure of Chinese Ceramics · Heritage of a Thousand Years
+        </div>
+    </div>
+
+    <!-- 摄像头框 -->
+    <div id="camera-container">
+        <div class="cam-label">观　察　之　窗<span class="en">Vision</span></div>
+        <div class="cam-corner tl"></div>
+        <div class="cam-corner tr"></div>
+        <div class="cam-corner bl"></div>
+        <div class="cam-corner br"></div>
+        <video id="input_video" autoplay playsinline></video>
+        <canvas id="output_canvas"></canvas>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+
+        // ==========================
+        // 生成飘落粒子（星点）
+        // ==========================
+        const starsLayer = document.getElementById('stars-layer');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.bottom = -10 + 'px';
+            const duration = 15 + Math.random() * 25;
+            const delay = Math.random() * 20;
+            star.style.animationDuration = duration + 's';
+            star.style.animationDelay = delay + 's';
+            const size = 1 + Math.random() * 2;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.opacity = 0.3 + Math.random() * 0.5;
+            starsLayer.appendChild(star);
+        }
+
+        // ==========================
+        // 鼠标视差
+        // ==========================
+        const cloudLayer = document.getElementById('cloud-layer');
+        const vaseGlow = document.getElementById('vase-glow');
+        let mouseX = 0, mouseY = 0;
+        let targetMouseX = 0, targetMouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        // ==========================
+        // Three.js 场景
+        // ==========================
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000000, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 30);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setClearColor(0x000000, 0);
+        document.body.appendChild(renderer.domElement);
+        renderer.domElement.style.position = 'fixed';
+        renderer.domElement.style.zIndex = '4';
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = false;
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ==========================
+        // 粒子着色器
+        // ==========================
+        const particleVertexShader = `
+            uniform float uProgress;
+            uniform float uRadius; 
+            
+            attribute vec3 aNormal;
+            attribute vec3 aColor; 
+            
+            varying float vAlpha;
+            varying vec3 vNormal;
+            varying vec3 vColor;
+
+            vec3 hash33(vec3 p) {
+                p = fract(p * vec3(443.897, 441.423, 437.195));
+                p += dot(p, p.yxz + 19.19);
+                return fract((p.xxy + p.yxx) * p.zyx);
+            }
+
+            void main() {
+                vNormal = aNormal;
+                vColor = aColor;
+                
+                vec3 warp = vec3(sin(position.y * 3.0), cos(position.z * 3.0), sin(position.x * 3.0)) * 0.4;
+                vec3 warpedPos = position + warp;
+
+                float fragmentSize = 1.4; 
+                vec3 chunkCenter = floor(warpedPos * fragmentSize) / fragmentSize;
+                
+                vec3 h = hash33(chunkCenter); 
+                
+                vec3 chunkDir = normalize(chunkCenter); 
+                chunkDir = normalize(chunkDir + (h * 2.0 - 1.0) * 0.2);
+                chunkDir.z *= 0.3; 
+                chunkDir = normalize(chunkDir);
+
+                vec3 axis = normalize(hash33(h + 1.0) * 2.0 - 1.0);
+                float angle = (h.x * 6.28) * uProgress; 
+
+                vec3 localPos = position - chunkCenter;
+                vec3 rotatedLocalPos = localPos * cos(angle) + cross(axis, localPos) * sin(angle) + axis * dot(axis, localPos) * (1.0 - cos(angle));
+                vec3 finalPos = chunkCenter + rotatedLocalPos;
+
+                float maxDist = uRadius * (0.8 + h.y * 0.5);
+                finalPos += chunkDir * (maxDist * uProgress);
+
+                vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
+                gl_Position = projectionMatrix * mvPosition;
+
+                float targetPointSize = mix(0.6, 3.5, uProgress);
+                gl_PointSize = targetPointSize * (30.0 / -mvPosition.z);
+
+                vAlpha = 1.0 - (uProgress * 0.4);
+            }
+        `;
+
+        const particleFragmentShader = `
+            varying float vAlpha;
+            varying vec3 vNormal;
+            varying vec3 vColor;
+
+            void main() {
+                vec2 coord = gl_PointCoord - vec2(0.5);
+                if (length(coord) > 0.5) discard;
+
+                vec3 lightDir = normalize(vec3(1.0, 1.5, 1.0));
+                float diffuse = max(dot(vNormal, lightDir), 0.0);
+                float lighting = 0.9 + diffuse * 0.1; 
+
+                vec3 finalColor = vColor * lighting;
+
+                float baseAlpha = vAlpha * 0.8;
+                if(baseAlpha < 0.01) discard; 
+
+                gl_FragColor = vec4(finalColor, baseAlpha);
+            }
+        `;
+
+        const particleMaterial = new THREE.ShaderMaterial({
+            vertexShader: particleVertexShader,
+            fragmentShader: particleFragmentShader,
+            uniforms: {
+                uProgress: { value: 0 },
+                uRadius: { value: 10.0 } 
+            },
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.NormalBlending 
+        });
+
+        let particleSystem;
+        let targetProgress = 0; 
+        let currentProgress = 0; 
+
+        const PARTICLE_COUNT = 800000; 
+        const loader = new GLTFLoader();
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d', { willReadFrequently: true });
+
+        loader.load('huaping.glb', (gltf) => {
+            const meshes = [];
+            let totalArea = 0;
+
+            gltf.scene.traverse((child) => {
+                if (child.isMesh) {
+                    child.updateMatrixWorld(true);
+                    let geom = child.geometry.clone();
+                    geom.applyMatrix4(child.matrixWorld);
+                    if (geom.index) geom = geom.toNonIndexed();
+                    if (!geom.attributes.normal) geom.computeVertexNormals();
+
+                    let area = 0;
+                    const pos = geom.attributes.position;
+                    const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+                    for (let i = 0; i < pos.count; i += 3) {
+                        vA.fromBufferAttribute(pos, i);
+                        vB.fromBufferAttribute(pos, i + 1);
+                        vC.fromBufferAttribute(pos, i + 2);
+                        area += vB.sub(vA).cross(vC.sub(vA)).length() * 0.5;
+                    }
+                    totalArea += area;
+                    meshes.push({ mesh: child, geom: geom, area: area });
+                }
+            });
+
+            const positions = new Float32Array(PARTICLE_COUNT * 3);
+            const normals = new Float32Array(PARTICLE_COUNT * 3);
+            const colors = new Float32Array(PARTICLE_COUNT * 3);
+
+            let pIndex = 0;
+            const tempPosition = new THREE.Vector3();
+            const tempNormal = new THREE.Vector3();
+            const tempUv = new THREE.Vector2();
+
+            for (const item of meshes) {
+                const count = Math.floor((item.area / totalArea) * PARTICLE_COUNT);
+                if (count === 0) continue;
+
+                let imgData = null;
+                let baseColor = new THREE.Color(1, 1, 1);
+                
+                if (item.mesh.material) {
+                    if (item.mesh.material.color) baseColor.copy(item.mesh.material.color);
+                    if (item.mesh.material.map && item.mesh.material.map.image) {
+                        const img = item.mesh.material.map.image;
+                        tempCanvas.width = img.width;
+                        tempCanvas.height = img.height;
+                        tempCtx.clearRect(0, 0, img.width, img.height);
+                        tempCtx.drawImage(img, 0, 0);
+                        imgData = tempCtx.getImageData(0, 0, img.width, img.height);
+                    }
+                }
+
+                const tempMesh = new THREE.Mesh(item.geom, new THREE.MeshBasicMaterial());
+                const sampler = new MeshSurfaceSampler(tempMesh).build();
+
+                for (let i = 0; i < count; i++) {
+                    if (pIndex >= PARTICLE_COUNT) break;
+                    sampler.sample(tempPosition, tempNormal, null, tempUv);
+
+                    positions[pIndex * 3] = tempPosition.x;
+                    positions[pIndex * 3 + 1] = tempPosition.y;
+                    positions[pIndex * 3 + 2] = tempPosition.z;
+
+                    normals[pIndex * 3] = tempNormal.x;
+                    normals[pIndex * 3 + 1] = tempNormal.y;
+                    normals[pIndex * 3 + 2] = tempNormal.z;
+
+                    let r = baseColor.r, g = baseColor.g, b = baseColor.b;
+                    if (imgData && item.geom.attributes.uv) {
+                        let u = tempUv.x - Math.floor(tempUv.x);
+                        let v = tempUv.y - Math.floor(tempUv.y);
+                        const px = Math.floor(u * (imgData.width - 1));
+                        const py = Math.floor(v * (imgData.height - 1));
+                        const idx = (py * imgData.width + px) * 4;
+                        r = imgData.data[idx] / 255.0;
+                        g = imgData.data[idx+1] / 255.0;
+                        b = imgData.data[idx+2] / 255.0;
+                    }
+
+                    colors[pIndex * 3] = r;
+                    colors[pIndex * 3 + 1] = g;
+                    colors[pIndex * 3 + 2] = b;
+                    pIndex++;
+                }
+            }
+
+            const particleGeometry = new THREE.BufferGeometry();
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particleGeometry.setAttribute('aNormal', new THREE.BufferAttribute(normals, 3));
+            particleGeometry.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+            particleGeometry.setDrawRange(0, pIndex);
+
+            particleGeometry.computeBoundingSphere();
+            const center = particleGeometry.boundingSphere.center;
+            particleGeometry.translate(-center.x, -center.y, -center.z);
+            particleGeometry.computeBoundingSphere();
+            const radius = particleGeometry.boundingSphere.radius;
+
+            particleMaterial.uniforms.uRadius.value = radius;
+
+            const fov = camera.fov * (Math.PI / 180);
+            camera.position.z = Math.abs(radius / Math.sin(fov / 2)) * 1.5;
+
+            particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particleSystem);
+
+            document.getElementById('status').innerText = '就　绪';
+            initMediaPipe();
+        });
+
+        // ==========================
+        // MediaPipe 手势识别
+        // ==========================
+        const videoElement = document.getElementById('input_video');
+        const canvasElement = document.getElementById('output_canvas');
+        const canvasCtx = canvasElement.getContext('2d');
+        const gestureText = document.getElementById('gesture');
+        const posterOverlay = document.getElementById('poster-overlay');
+
+        canvasElement.width = 240;
+        canvasElement.height = 180;
+
+        function isFist(landmarks) {
+            const wrist = landmarks[0];
+            let extendedFingers = 0;
+            const fingerTips = [8, 12, 16, 20];
+            const fingerBases = [5, 9, 13, 17];
+            for(let i=0; i<4; i++) {
+                const tip = landmarks[fingerTips[i]];
+                const base = landmarks[fingerBases[i]];
+                const distTip = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
+                const distBase = Math.hypot(base.x - wrist.x, base.y - wrist.y);
+                if(distTip > distBase) extendedFingers++;
+            }
+            return extendedFingers <= 1;
+        }
+
+        function onResults(results) {
+            canvasCtx.save();
+            canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
+
+            if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                for (const landmarks of results.multiHandLandmarks) {
+                    drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {color: '#96dcf0', lineWidth: 2});
+                    drawLandmarks(canvasCtx, landmarks, {color: '#ffd07a', lineWidth: 1, radius: 2});
+                }
+                
+                const handLandmarks = results.multiHandLandmarks[0];
+                if (isFist(handLandmarks)) {
+                    gestureText.innerText = "握　拳";
+                    gestureText.classList.remove('active');
+                    targetProgress = 0.0;
+                } else {
+                    gestureText.innerText = "舒　掌";
+                    gestureText.classList.add('active');
+                    targetProgress = 1.0;
+                }
+            } else {
+                gestureText.innerText = "静　待";
+                gestureText.classList.remove('active');
+                targetProgress = 0.0; 
+            }
+            canvasCtx.restore();
+        }
+
+        function initMediaPipe() {
+            const hands = new Hands({
+                locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+            });
+            hands.setOptions({
+                maxNumHands: 1,
+                modelComplexity: 1,
+                minDetectionConfidence: 0.5,
+                minTrackingConfidence: 0.5
+            });
+            hands.onResults(onResults);
+
+            const cameraMediaPipe = new Camera(videoElement, {
+                onFrame: async () => { await hands.send({image: videoElement}); },
+                width: 640,
+                height: 480
+            });
+            cameraMediaPipe.start().then(() => {
+                document.getElementById('status').innerText = '运　行';
+            });
+        }
+
+        // ==========================
+        // 动画循环
+        // ==========================
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            // 平滑鼠标视差
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+            cloudLayer.style.transform = `translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+            vaseGlow.style.marginLeft = `${mouseX * 15}px`;
+            vaseGlow.style.marginTop = `${mouseY * 15}px`;
+
+            const lerpSpeed = targetProgress === 1.0 ? 0.01 : 0.08;
+            currentProgress += (targetProgress - currentProgress) * lerpSpeed;
+
+            if (particleSystem) {
+                particleMaterial.uniforms.uProgress.value = currentProgress;
+                // 【已修改】瓷瓶上下浮动幅度从 0.4 减小到 0.1，节奏也放缓
+                particleSystem.position.y = Math.sin(elapsedTime * 1.0) * 0.1;
+                // 瓶身随鼠标微微转动
+                particleSystem.rotation.y += (mouseX * 0.3 - particleSystem.rotation.y) * 0.02;
+            }
+
+            if (currentProgress > 0.15) {
+                posterOverlay.classList.add('hidden');
+                vaseGlow.style.opacity = Math.max(0, 1 - currentProgress * 2);
+            } else {
+                posterOverlay.classList.remove('hidden');
+                vaseGlow.style.opacity = '';
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

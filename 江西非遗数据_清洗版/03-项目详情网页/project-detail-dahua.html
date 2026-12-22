@@ -1,0 +1,960 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>婺女洲打铁花 - 江西文脉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* 打铁花页面特有样式 */
+        .navbar { border-bottom: 1px solid rgba(212,170,97,0.1); }
+        #site-navbar { position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: visible; z-index: 1000; }
+        #site-footer { grid-column: 1 / -1; position: relative; z-index: 10; }
+
+        /* 打铁花页面主体 */
+        body {
+            background: #0f0b08;
+            color: #d4c5a0;
+            line-height: 1.9;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "华文楷体", "STKaiti", serif;
+            padding-top: 56px;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 56px; left: 0;
+            width: 100vw;
+            height: calc(100vh - 56px);
+            pointer-events: none;
+            z-index: 0;
+            background: transparent;
+        }
+
+        .poem-bg {
+            position: fixed;
+            top: 56px; left: 0;
+            width: 100vw;
+            height: calc(100vh - 56px);
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 40px;
+            opacity: 0.12;
+            font-family: "华文楷体", "STKaiti", "KaiTi", serif;
+            color: #c4b08a;
+            line-height: 2.4;
+            letter-spacing: 6px;
+            user-select: none;
+        }
+        .poem-bg .poem-line {
+            font-size: 28px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            white-space: nowrap;
+            display: inline-block;
+            margin: 0 20px;
+            text-shadow: 0 0 60px rgba(180, 130, 70, 0.08);
+            font-weight: 300;
+            opacity: 0.5;
+        }
+        .poem-bg .poem-line:nth-child(odd) {
+            opacity: 0.35;
+            font-size: 24px;
+            margin-left: 40px;
+        }
+        .poem-bg .poem-line:nth-child(even) {
+            opacity: 0.55;
+            font-size: 30px;
+            margin-right: 40px;
+        }
+        .poem-wrap {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            flex-wrap: wrap;
+            padding: 40px 0;
+        }
+        .poem-wrap .col {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .sidebar {
+            width: 220px;
+            min-height: calc(100vh - 56px);
+            background: #1a130e;
+            padding: 30px 0 20px;
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+            flex-shrink: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid #5a3f2b;
+            box-shadow: 4px 0 30px rgba(0,0,0,0.6);
+        }
+        .sidebar .logo {
+            color: #f0c27a;
+            font-size: 20px;
+            letter-spacing: 4px;
+            padding: 0 16px 28px;
+            text-align: center;
+            border-bottom: 1px solid #5a3f2b;
+            width: 80%;
+            text-shadow: 0 0 20px rgba(200, 120, 50, 0.15);
+        }
+        .sidebar .logo small {
+            display: block;
+            font-size: 12px;
+            color: #a08060;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        .lantern-nav {
+            width: 100%;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .lantern-nav a {
+            display: block;
+            width: 80%;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #c4a87a;
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-align: center;
+            transition: all 0.35s ease;
+            border-radius: 30px 6px 30px 6px;
+            background: rgba(60, 40, 28, 0.3);
+            border: 1px solid rgba(180, 130, 70, 0.15);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            position: relative;
+            cursor: pointer;
+        }
+        .lantern-nav a:nth-child(odd) {
+            transform: translateX(-8px);
+            border-radius: 30px 6px 30px 6px;
+        }
+        .lantern-nav a:nth-child(even) {
+            transform: translateX(8px);
+            border-radius: 6px 30px 6px 30px;
+        }
+        .lantern-nav a::before {
+            content: "◆";
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: #b8863a;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+        .lantern-nav a::after {
+            content: "◆";
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: #b8863a;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+        .lantern-nav a:hover {
+            color: #ffd799;
+            background: rgba(160, 100, 50, 0.25);
+            border-color: #d4a050;
+            box-shadow: 0 0 30px rgba(200, 130, 50, 0.15), inset 0 0 20px rgba(200, 130, 50, 0.05);
+            transform: scale(1.02);
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.3);
+        }
+        .lantern-nav a:hover::before,
+        .lantern-nav a:hover::after {
+            opacity: 0.8;
+            color: #f0c27a;
+        }
+        .lantern-nav a.active {
+            color: #f5d79a;
+            background: rgba(160, 100, 50, 0.25);
+            border-color: #d4a050;
+            box-shadow: 0 0 30px rgba(200, 130, 50, 0.12);
+            text-shadow: 0 0 16px rgba(255, 200, 100, 0.2);
+        }
+        .lantern-nav a.active::before,
+        .lantern-nav a.active::after {
+            opacity: 0.8;
+            color: #f0c27a;
+        }
+
+        .main {
+            padding: 0 40px 40px;
+            min-width: 0;
+            overflow-x: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .fullscreen-video-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            border-radius: 12px;
+            margin: 24px 0 30px;
+            background: #0b0806;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #5a3f2b;
+        }
+        .fullscreen-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+        .fullscreen-video-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+            border-radius: 12px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeUp 0.6s ease;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 30px 0 32px;
+        }
+        .section-title h2 {
+            font-size: 28px;
+            color: #f0c27a;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(200, 120, 50, 0.1);
+            font-weight: 400;
+        }
+        .section-title p {
+            color: #b09878;
+            font-size: 15px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        .content-block {
+            padding: 10px 0;
+        }
+        .content-block p {
+            color: #d4c5a0;
+            margin-bottom: 14px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: color 0.25s, text-shadow 0.25s;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        .content-block p:hover {
+            color: #ffd799;
+            text-shadow: 0 0 24px rgba(255, 200, 100, 0.25);
+        }
+        .content-block h3 {
+            color: #f0c27a;
+            font-size: 20px;
+            margin: 24px 0 10px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: color 0.25s, text-shadow 0.25s;
+            padding: 4px 12px;
+        }
+        .content-block h3:hover {
+            color: #ffd799;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .content-block strong {
+            color: #f5c542;
+            font-weight: 600;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .content-block strong:hover {
+            color: #ffd966;
+            text-shadow: 0 0 20px rgba(255, 200, 80, 0.35);
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 20px 0;
+        }
+        .three-col .col-item {
+            padding: 16px 18px;
+            border-left: 1px solid rgba(180, 130, 70, 0.2);
+            transition: border-color 0.3s;
+        }
+        .three-col .col-item:hover { border-left-color: #d4a050; }
+        .three-col .col-item h3 {
+            color: #f0c27a;
+            font-size: 19px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .three-col .col-item h3:hover {
+            color: #ffd799;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .three-col .col-item p {
+            color: #d4c5a0;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .three-col .col-item p:hover {
+            color: #ffd799;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.15);
+        }
+
+        .two-col-value {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 40px;
+            margin: 20px 0;
+        }
+        .two-col-value .value-item {
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(180, 130, 70, 0.15);
+            transition: border-color 0.3s;
+        }
+        .two-col-value .value-item:hover { border-bottom-color: #d4a050; }
+        .two-col-value .value-item h3 {
+            color: #f0c27a;
+            font-size: 19px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .two-col-value .value-item h3:hover {
+            color: #ffd799;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .two-col-value .value-item p {
+            color: #d4c5a0;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .two-col-value .value-item p:hover {
+            color: #ffd799;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.15);
+        }
+
+        .protect-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            margin: 20px 0 10px;
+            align-items: start;
+        }
+        .protect-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .protect-left .protect-item {
+            padding: 12px 16px;
+            border-left: 1px solid rgba(180, 130, 70, 0.2);
+            transition: border-color 0.3s;
+        }
+        .protect-left .protect-item:hover { border-left-color: #d4a050; }
+        .protect-left .protect-item h3 {
+            color: #f0c27a;
+            font-size: 19px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .protect-left .protect-item h3:hover {
+            color: #ffd799;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .protect-left .protect-item p {
+            color: #d4c5a0;
+            transition: color 0.25s, text-shadow 0.25s;
+            margin-bottom: 6px;
+        }
+        .protect-left .protect-item p:hover {
+            color: #ffd799;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.15);
+        }
+        .protect-left .protect-item strong {
+            color: #f5c542;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .protect-left .protect-item strong:hover {
+            color: #ffd966;
+            text-shadow: 0 0 20px rgba(255, 200, 80, 0.35);
+        }
+
+        .protect-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .protect-right .img-wrap {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            background: #1a130e;
+            border: 1px solid #5a3f2b;
+            width: 100%;
+        }
+        .protect-right .img-wrap:hover { transform: scale(1.02); }
+        .protect-right .img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .story-block {
+            padding: 12px 16px;
+            border-left: 1px solid rgba(180, 130, 70, 0.15);
+            margin-bottom: 24px;
+            transition: border-color 0.3s;
+        }
+        .story-block:hover { border-left-color: #d4a050; }
+        .story-block h3 {
+            color: #f0c27a;
+            font-size: 19px;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .story-block h3:hover {
+            color: #ffd799;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .story-block p {
+            color: #d4c5a0;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+        .story-block p:hover {
+            color: #ffd799;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.15);
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0 10px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+            background: #0b0806;
+            border: 1px solid #3a2a1e;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 820px) {
+            body { grid-template-columns: 1fr; padding-top: 56px; }
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                height: auto;
+                position: relative;
+                top: 0;
+                padding: 16px 0 8px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-right: none;
+                border-bottom: 1px solid #5a3f2b;
+            }
+            .sidebar .logo {
+                width: 100%;
+                padding: 0 0 12px;
+                border-bottom: 1px solid #5a3f2b;
+                font-size: 16px;
+            }
+            .lantern-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 8px 0;
+                gap: 4px;
+            }
+            .lantern-nav a {
+                width: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+                transform: none !important;
+                border-radius: 20px !important;
+                background: rgba(60, 40, 28, 0.2);
+            }
+            .lantern-nav a::before,
+            .lantern-nav a::after { display: none; }
+            .main {
+                max-width: 100%;
+                padding: 0 16px 30px;
+            }
+            .three-col { grid-template-columns: 1fr; }
+            .two-col-value { grid-template-columns: 1fr; }
+            .protect-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .protect-right {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .protect-right .img-wrap { width: 100%; }
+            .fullscreen-video-wrapper {
+                aspect-ratio: 16 / 9;
+                margin-top: 16px;
+            }
+            .poem-bg .poem-line {
+                font-size: 18px;
+                margin: 0 8px;
+            }
+            .poem-bg .poem-line:nth-child(odd) {
+                font-size: 16px;
+                margin-left: 16px;
+            }
+            .poem-bg .poem-line:nth-child(even) {
+                font-size: 20px;
+                margin-right: 16px;
+            }
+            #particle-canvas { top: 0; height: 100vh; }
+            .poem-bg { top: 0; height: 100vh; }
+        }
+        @media (max-width: 480px) {
+            .protect-right {
+                grid-template-columns: 1fr;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            .poem-bg .poem-line {
+                font-size: 14px;
+                margin: 0 4px;
+            }
+            .poem-bg .poem-line:nth-child(odd) {
+                font-size: 12px;
+                margin-left: 8px;
+            }
+            .poem-bg .poem-line:nth-child(even) {
+                font-size: 16px;
+                margin-right: 8px;
+            }
+        }
+    </style>
+
+</head>
+<body data-nav="projects">
+
+<div id="site-navbar"></div>
+
+<canvas id="particle-canvas"></canvas>
+
+<div class="poem-bg">
+    <div class="poem-wrap">
+        <div class="col">
+            <span class="poem-line">东</span>
+            <span class="poem-line">风</span>
+            <span class="poem-line">夜</span>
+            <span class="poem-line">放</span>
+            <span class="poem-line">花</span>
+            <span class="poem-line">千</span>
+            <span class="poem-line">树</span>
+        </div>
+        <div class="col">
+            <span class="poem-line">更</span>
+            <span class="poem-line">吹</span>
+            <span class="poem-line">落</span>
+            <span class="poem-line">星</span>
+            <span class="poem-line">如</span>
+            <span class="poem-line">雨</span>
+        </div>
+        <div class="col">
+            <span class="poem-line">宝</span>
+            <span class="poem-line">马</span>
+            <span class="poem-line">雕</span>
+            <span class="poem-line">车</span>
+            <span class="poem-line">香</span>
+            <span class="poem-line">满</span>
+            <span class="poem-line">路</span>
+        </div>
+        <div class="col">
+            <span class="poem-line">凤</span>
+            <span class="poem-line">箫</span>
+            <span class="poem-line">声</span>
+            <span class="poem-line">动</span>
+            <span class="poem-line">玉</span>
+            <span class="poem-line">壶</span>
+            <span class="poem-line">光</span>
+            <span class="poem-line">转</span>
+        </div>
+        <div class="col">
+            <span class="poem-line">一</span>
+            <span class="poem-line">夜</span>
+            <span class="poem-line">鱼</span>
+            <span class="poem-line">龙</span>
+            <span class="poem-line">舞</span>
+        </div>
+    </div>
+</div>
+
+<aside class="sidebar">
+    <div class="logo">
+        婺女洲打铁花
+        <small>中国非遗 · 赣东民俗</small>
+    </div>
+    <nav class="lantern-nav">
+        <a data-target="origin" class="active">习俗起源</a>
+        <a data-target="area">举办地区</a>
+        <a data-target="value">价值意义</a>
+        <a data-target="protect">传承保护</a>
+        <a data-target="culture">文化轶事</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <div class="fullscreen-video-wrapper">
+        <video id="heroVideo" src="../04-图片资源/dahua/dahua1.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <div class="page-section active" id="section-origin">
+        <div class="section-title">
+            <h2>习俗起源</h2>
+            <p>婺女洲打铁花铁水温度高达1600℃，象征赣地百姓炽热纯粹的美好祈愿</p>
+        </div>
+        <div class="three-col">
+            <div class="col-item">
+                <h3>起源溯源</h3>
+                <p>婺女洲打铁花雏形可追溯至明清时期，古时婺源五金工匠每逢年末祭祀太上老君，祈求作坊平安、生意兴旺，以打铁花驱邪纳福。古时婺源多山林，工匠没有北方开阔场地，便临水表演，慢慢形成临水打铁花的独有形式。据《婺源县志》记载，明万历年间星江河畔已有铁花表演，至今已有四百余年传承历史。</p>
+            </div>
+            <div class="col-item">
+                <h3>道俗共生</h3>
+                <p>古时婺源道观与五金工匠往来密切，道观提供临水空地作为表演场地，道士吹奏丝竹乐曲助兴；工匠为道观无偿打造香炉、法器。道、匠相互扶持，让打铁花民俗在赣东乡村代代流传。取"花"与"发"谐音，寓意越打越发、家业兴旺。这种道俗共生的模式，使打铁花不仅是一项技艺表演，更承载了深厚的民间信仰与社群凝聚力。</p>
+            </div>
+            <div class="col-item">
+                <h3>发展演变</h3>
+                <p>明清时期婺源县打铁花民俗盛行于乡间村落，几乎每个集镇都有铁花匠人；近代因战乱与工业化冲击逐渐没落，至20世纪末几近失传。2019年婺女洲景区开发，联合当地文化部门重新挖掘复原这项赣东非遗，结合山水实景改良表演形式，融合徽州文旅特色，打造常态化夜间实景打铁花演出，让江南打铁花重新走进大众视野，焕发新的生命力。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="section-area">
+        <div class="section-title">
+            <h2>举办地区</h2>
+            <p>山水藏星火，非遗在上饶</p>
+        </div>
+        <div class="content-block">
+            <h3>核心举办地：江西上饶市婺源县 · 婺女洲度假区</h3>
+            <p>婺女洲坐落于婺源星江河畔，以徽派古建筑、山水实景为基底，是江南唯一常态化水上打铁花表演场地，全年固定夜间演出，节假日加场。景区依托独特的"水乡+铁花"模式，打造出"星火映碧波，铁花落银河"的绝美景观，成为婺源文旅新地标。</p>
+            <h3>文化辐射区域：赣东北（上饶、景德镇、德兴）</h3>
+            <p>赣东北古时手工业发达，铁匠、铜匠众多，打铁花民俗广泛流传于信江、乐安河沿岸乡镇；如今仅婺女洲保留完整常态化表演，是区域非遗展示核心地点。周边景德镇制瓷业、德兴铜矿开采等传统手工业，与打铁花技艺相互影响，形成了赣东北独特的"火文化"圈。</p>
+            <h3>地域特色区别</h3>
+            <p>北方打铁花依托黄土平地搭建花棚，风格豪迈粗犷，以"柳棚铁花"为代表；婺女洲水上打铁花结合徽派山水、湖面倒影，风格温婉浪漫，是全国独一份的水上实景打铁花。表演时铁花洒落水面，与倒影相映成辉，形成"天上一片星，水下一重天"的梦幻效果，被誉为"江南最浪漫的烟火"。</p>
+        </div>
+        <div class="video-container">
+            <video id="dhhVideo" src="../04-图片资源/dahua/dahua2.mp4" controls autoplay playsinline></video>
+        </div>
+    </div>
+
+    <div class="page-section" id="section-value">
+        <div class="section-title">
+            <h2>四大文化价值</h2>
+            <p>千年铁花，承载赣鄱文化的精神内核</p>
+        </div>
+        <div class="two-col-value">
+            <div class="value-item">
+                <h3>传承价值</h3>
+                <p>婺女洲打铁花承载赣东北徽州工匠民俗、明清祭祀文化，是江西少见的高温铁花非遗。千年匠人技艺、民俗故事依托实景演出向外传播，丰富江西民间艺术宝库。打铁花技艺涉及冶炼、铸造、表演等多重知识体系，是传统手工业的活态见证，对研究赣东北手工业史、民俗文化史具有重要学术价值。增强赣地文化认同感与民族文化自信，让年轻一代在璀璨铁花中感受先民的智慧与勇气。</p>
+            </div>
+            <div class="value-item">
+                <h3>符号价值</h3>
+                <p>"铁花"谐音"铁发"，婺源百姓以此祈求风调雨顺、阖家兴旺；漫天星火象征驱散晦气、万事顺遂。临水铁花倒映成双，寓意好事成双，是上饶百姓独有的吉祥文化符号。在婺源方言中，"打铁花"还暗含"打磨生活、绽放光彩"的积极寓意，成为赣地人民坚韧乐观精神的物化象征。</p>
+            </div>
+            <div class="value-item">
+                <h3>艺术价值</h3>
+                <p>融合徽州建筑美学、传统民乐、民间冶炼技艺，动静结合。千度铁花与徽派楼阁、湖面山水相融，形成独有的江南烟火美学。表演时配合古琴、箫笛等传统乐器，铁花飞溅的节奏与音乐韵律相呼应，达到"声、光、火、影"四维一体的艺术境界。摄影、文旅创作资源丰富，每年吸引大量艺术家、摄影师前来创作采风，是极具辨识度的民俗艺术瑰宝。</p>
+            </div>
+            <div class="value-item">
+                <h3>文旅价值</h3>
+                <p>作为婺女洲核心招牌演出，带动上饶婺源文旅产业发展，带动当地民宿、餐饮、非遗手作产业增收。据统计，打铁花演出使婺女洲夜间游客量提升300%，周边民宿入住率增长45%。以非遗为抓手助力乡村文旅振兴，成为江西对外展示非遗文化的标志性名片，实现了"以文促旅、以旅彰文"的良性循环。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="section-protect">
+        <div class="section-title">
+            <h2>匠人传承与非遗保护历程</h2>
+            <p>薪火相传，让千年铁花永不熄灭</p>
+        </div>
+        <div class="protect-grid">
+            <div class="protect-left">
+                <div class="protect-item">
+                    <h3>传承人物</h3>
+                    <p><strong>本地非遗传承人：江师傅（江永年）</strong></p>
+                    <p>婺源本土打铁花匠人，家族四代从事铁匠手艺，深耕打铁花技艺四十余年，复原失传的赣东临水打铁花技法。江师傅不仅掌握传统"泼、打、扬、洒"四大核心手法，还创新了适合水上表演的"流星赶月""天女散花"等花式动作。2019年起入驻婺女洲长期带徒授课，已培养青年匠人12名，其中3人已能独立完成整场表演。</p>
+                    <p style="margin-top:10px;"><strong>创新传承人：景区演艺团队</strong></p>
+                    <p>在传统打铁花基础上，搭配灯光、徽派实景演艺，改良表演流程，适配旅游观赏，同时完整保留古法打铁花核心工序。团队与北京舞蹈学院、中国美院等高校合作，在保持非遗本真性的前提下，融入现代舞台美学，使古老技艺焕发时代光彩。</p>
+                </div>
+                <div class="protect-item">
+                    <h3>保护历程</h3>
+                    <p><strong>2018年</strong>：婺源县文化馆启动赣东打铁花民俗普查，整理文字、影像史料120余份，寻访到在世老匠人7位。</p>
+                    <p><strong>2019年</strong>：婺女洲景区立项，复原水上打铁花表演场地，抢救性恢复传统打铁花技艺，并邀请江师傅出山担任技术顾问。</p>
+                    <p><strong>2021年</strong>：婺源打铁花列入上饶市级非物质文化遗产名录，获得官方保护身份。</p>
+                    <p><strong>2022年</strong>：婺女洲设立打铁花非遗体验工坊，开放游客研学、匠人教学活动，累计接待研学团队200余批次，参与体验者超5000人次。</p>
+                    <p><strong>2024年</strong>：《婺源县非遗保护规划（2024-2029）》将婺女洲打铁花列为重点扶持民俗项目，设立专项保护基金，持续资金扶持技艺传承与演出创新。同年，打铁花表演登上央视《非遗里的中国》栏目，全国收视率破千万。</p>
+                    <p><strong>2025年</strong>：计划申报江西省级非物质文化遗产，并推动"婺源打铁花"地理标志认证。</p>
+                </div>
+            </div>
+            <div class="protect-right">
+                <div class="img-wrap">
+                    <img src="../04-图片资源/dahua/dhh4.jpg" alt="婺女洲打铁花传承保护1">
+                </div>
+                <div class="img-wrap">
+                    <img src="../04-图片资源/dahua/dhh3.jpg" alt="婺女洲打铁花传承保护2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="section-culture">
+        <div class="section-title">
+            <h2>文化轶事</h2>
+            <p>一湖铁花，藏着上饶婺源百年民间传说</p>
+        </div>
+        <div class="story-block">
+            <h3>婺女渡火传说</h3>
+            <p>相传古时婺源大旱，田地龟裂，百姓苦不堪言。仙女婺女降临此地，引星江河流水滋养万亩良田，又以星火驱散旱灾魔咒。百姓为纪念婺女恩德，熔铁为花洒向湖面，模仿漫天星斗，以此感念仙女的庇佑。这便是婺女洲水上打铁花的起源传说，也是景区名字的由来。至今，每逢重大节庆，婺源百姓仍会齐聚星江河畔，以铁花向婺女祈福，表达对风调雨顺的期盼。</p>
+        </div>
+        <div class="story-block">
+            <h3>工匠祈福旧事</h3>
+            <p>明清婺源五金工匠每逢腊月年末，齐聚星江河畔打铁花。古时百姓认为滚烫铁火可祛除邪祟，村落有灾病便会邀请匠人夜间表演，星火落于水面，寓意灾祸随流水散去，保佑村落平安。据当地老人回忆，民国时期星江沿岸七里八乡共有铁花匠人二十余位，每年腊月二十三小年夜，各村庄轮流举办铁花会，场面热闹非凡，是赣东北最具年味的民俗活动之一。</p>
+        </div>
+        <div class="story-block">
+            <h3>南北铁花差异典故</h3>
+            <p>古时婺源匠人前往北方经商，见过北方平地打铁花，回到婺源结合家乡水乡地貌，改造为临水表演。北方以柳棚承接铁花，婺源以湖面承载星火，一陆一水，形成两种截然不同的打铁花风景。相传清乾隆年间，一位北方铁花匠人途经婺源，见临水铁花倒影如画，惊叹"北地铁花烈如酒，江南铁花柔似诗"，自此南北铁花各成一派，流传至今。</p>
+        </div>
+    </div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../shared.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    // ===== Canvas 粒子火花 =====
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let mouseActive = false;
+
+    window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        mouseActive = true;
+    });
+    window.addEventListener("mouseleave", () => mouseActive = false);
+    window.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+        mouseActive = true;
+    }, { passive: false });
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    const sparkList = [];
+    const MAX_SPARK = 200;
+    const fireColors = ["#FFD900","#FFB700","#FF8811","#FF5500","#FF3300"];
+
+    class Spark {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            let rad = Math.random() * Math.PI * 2;
+            let speed = Math.random() * 3.8 + 1.0;
+            this.vx = Math.cos(rad) * speed;
+            this.vy = Math.sin(rad) * speed;
+            this.baseSize = Math.random() * 0.8 + 0.3;
+            this.life = Math.floor(Math.random() * 100 + 50);
+            this.maxLife = this.life;
+            this.color = fireColors[Math.floor(Math.random() * fireColors.length)];
+        }
+        update() {
+            this.vy -= 0.025;
+            this.vx *= 0.985;
+            this.vy *= 0.985;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.life -= 1;
+        }
+        draw() {
+            let opacity = this.life / this.maxLife;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.baseSize * 1.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 130, 0, ${opacity * 0.3})`;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.baseSize * opacity, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = opacity;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+        dead() {
+            return this.life <= 0 || this.y < -80;
+        }
+    }
+
+    function createSpark(x, y) {
+        if (sparkList.length < MAX_SPARK) {
+            sparkList.push(new Spark(x, y));
+        }
+    }
+
+    function loop() {
+        if (mouseActive) {
+            for (let i = 0; i < 2; i++) createSpark(mouseX, mouseY);
+            if (Math.random() > 0.6) createSpark(mouseX, mouseY);
+        }
+        ctx.fillStyle = "rgba(0,0,0,0.06)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = sparkList.length - 1; i >= 0; i--) {
+            sparkList[i].update();
+            sparkList[i].draw();
+            if (sparkList[i].dead()) sparkList.splice(i, 1);
+        }
+        requestAnimationFrame(loop);
+    }
+    loop();
+
+    // ===== 视频 =====
+    const heroVideo = document.getElementById('heroVideo');
+    const dhhVideo = document.getElementById('dhhVideo');
+
+    if (heroVideo) heroVideo.play().catch(() => {});
+
+    // ===== 侧边栏导航切换 =====
+    const navLinks = document.querySelectorAll('.lantern-nav a');
+    const sections = {
+        origin: document.getElementById('section-origin'),
+        area: document.getElementById('section-area'),
+        value: document.getElementById('section-value'),
+        protect: document.getElementById('section-protect'),
+        culture: document.getElementById('section-culture')
+    };
+
+    function switchPage(targetId) {
+        Object.values(sections).forEach(el => el.classList.remove('active'));
+        if (sections[targetId]) sections[targetId].classList.add('active');
+        navLinks.forEach(a => {
+            a.classList.remove('active');
+            if (a.dataset.target === targetId) a.classList.add('active');
+        });
+
+        if (targetId === 'area') {
+            if (dhhVideo) {
+                dhhVideo.muted = false;
+                dhhVideo.play().catch(() => {});
+            }
+        } else {
+            if (dhhVideo && !dhhVideo.paused) {
+                dhhVideo.pause();
+            }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = link.dataset.target;
+            if (target) switchPage(target);
+        });
+    });
+
+    switchPage('origin');
+
+    if (dhhVideo) {
+        dhhVideo.muted = false;
+        dhhVideo.volume = 1.0;
+        dhhVideo.play().catch(() => {});
+    }
+
+    console.log('婺女洲打铁花 已加载');
+})();
+</script>
+
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>

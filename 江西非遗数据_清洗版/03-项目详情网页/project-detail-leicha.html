@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>江西擂茶 · 一钵乾坤</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ========== CSS Variables ========== */
+        :root {
+            --primary: #8A9A5B;
+            --primary-dark: #6F7D47;
+            --primary-light: #A8B87A;
+            --secondary: #8D6E63;
+            --secondary-light: #A88B7E;
+            --accent-ginger: #FBC02D;
+            --accent-cream: #F5F5DC;
+            --bg-paper: #FAF9F6;
+            --text-dark: #3E3A36;
+            --text-medium: #6B6560;
+            --text-light: #9A948E;
+            --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 20px 60px rgba(0, 0, 0, 0.10);
+            --radius-card: 24px;
+            --radius-btn: 60px;
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+            --font-sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-paper);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+            opacity: 0.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-paper);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--primary-light);
+            opacity: 0.3;
+            border-radius: 4px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            max-width: 560px;
+            line-height: 1.8;
+            margin-top: 16px;
+            font-weight: 300;
+        }
+
+        @media (hover: hover) {
+            .custom-cursor {
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+                mix-blend-mode: multiply;
+                transform: translate(-50%, -50%);
+                transition: width 0.2s, height 0.2s, background 0.3s;
+                will-change: transform;
+                display: none;
+            }
+            .custom-cursor.active {
+                display: block;
+            }
+            .custom-cursor.hover {
+                width: 60px;
+                height: 60px;
+                background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 32px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            mix-blend-mode: difference;
+            color: #fff;
+        }
+        .navbar.scrolled {
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.04);
+            mix-blend-mode: normal;
+            color: var(--text-dark);
+        }
+        .navbar .logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .navbar .logo span {
+            color: var(--primary);
+        }
+        .navbar .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .navbar .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            opacity: 0.7;
+        }
+        .navbar .nav-links a:hover {
+            opacity: 1;
+        }
+        .navbar .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(250, 249, 246, 0.96);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 24px 32px;
+                gap: 16px;
+                color: var(--text-dark);
+                box-shadow: var(--shadow-soft);
+            }
+            .navbar .nav-links.open {
+                display: flex;
+            }
+            .navbar .nav-toggle {
+                display: block;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #1a1a18;
+        }
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #1e2a1e 0%, #2d3a2a 30%, #3d3a2e 60%, #2a2a24 100%);
+        }
+        .fog-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .fog-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(200, 210, 180, 0.15) 0%, rgba(180, 195, 160, 0.08) 40%, transparent 70%);
+            will-change: transform, opacity;
+            animation: fogFloat linear infinite;
+        }
+        @keyframes fogFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(30px, -20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-10px, 30px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(20px, 10px) scale(1.05);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.7) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            padding: 0 24px;
+            max-width: 800px;
+        }
+        .hero-content .subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            font-weight: 300;
+            margin-bottom: 16px;
+            animation: fadeInDown 1.2s ease forwards;
+        }
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 8vw, 5.6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-shadow: 0 4px 60px rgba(0, 0, 0, 0.3);
+            letter-spacing: 4px;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+        .hero-content h1 .accent {
+            color: var(--accent-ginger);
+        }
+        .hero-content .hero-desc {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            font-weight: 300;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.4s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+        .hero-cta {
+            margin-top: 48px;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            animation: fadeInUp 1.6s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+        .hero-cta .tea-leaf {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--primary-light), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 40px rgba(138, 154, 91, 0.4);
+            transition: var(--transition-smooth);
+            margin: 0 auto;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+        }
+        .hero-cta .tea-leaf:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 60px rgba(138, 154, 91, 0.6);
+        }
+        .hero-cta .tea-leaf .ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(138, 154, 91, 0.3);
+            animation: rippleAnim 2s ease-out infinite;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        .hero-cta .tea-leaf .ripple:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        @keyframes rippleAnim {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+        .hero-cta .cta-label {
+            display: block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 0.7;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: floatDown 2.4s ease-in-out infinite;
+        }
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+        }
+        @keyframes floatDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+
+        /* ===== 原料 ===== */
+        .ingredients-section {
+            padding: 100px 0 80px;
+            background: var(--bg-paper);
+            position: relative;
+            overflow: hidden;
+        }
+        .ingredients-section .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        #ingredients-3d {
+            width: 100%;
+            height: 480px;
+            border-radius: var(--radius-card);
+            background: linear-gradient(145deg, #f5f3ee, #ece8e0);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: grab;
+        }
+        #ingredients-3d:active {
+            cursor: grabbing;
+        }
+        .ingredient-labels {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .ingredient-labels .label-item {
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            border: 1px solid rgba(138, 154, 91, 0.2);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ingredient-labels .label-item:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(138, 154, 91, 0.25);
+        }
+        .ingredient-labels .label-item.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .ingredient-detail {
+            margin-top: 24px;
+            padding: 24px 32px;
+            background: #fff;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: var(--transition-smooth);
+            min-height: 100px;
+        }
+        .ingredient-detail .icon {
+            font-size: 2.8rem;
+            flex-shrink: 0;
+        }
+        .ingredient-detail .info {
+            flex: 1;
+        }
+        .ingredient-detail .info h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .ingredient-detail .info p {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-weight: 300;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .ingredient-detail .info .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 14px;
+            border-radius: 20px;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 768px) {
+            .ingredient-detail {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            .ingredient-labels .label-item {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+            }
+            #ingredients-3d {
+                height: 360px;
+            }
+        }
+
+        /* ===== 研磨 ===== */
+        .grind-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-paper) 0%, #f0ede7 100%);
+            position: relative;
+        }
+        .grind-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+        }
+        .grind-info {
+            flex: 1 1 400px;
+        }
+        .grind-info .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+        }
+        .grind-info .section-desc {
+            max-width: 100%;
+        }
+        .grind-canvas-wrapper {
+            flex: 1 1 420px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #grind-canvas {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            box-shadow: var(--shadow-medium), inset 0 4px 40px rgba(0, 0, 0, 0.04);
+            background: #e8e3da;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%238A9A5B' stroke-width='2' opacity='0.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%238A9A5B' opacity='0.4'/%3E%3C/svg%3E") 16 16, auto;
+            touch-action: none;
+            position: relative;
+        }
+        .grind-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 16px;
+            width: 100%;
+            max-width: 480px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .grind-progress {
+            flex: 1;
+            min-width: 120px;
+            height: 6px;
+            background: #ddd8d0;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        .grind-progress .bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 6px;
+            transition: width 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+        .grind-progress .bar::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+            border-radius: 6px;
+        }
+        .grind-hint {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            font-weight: 300;
+            white-space: nowrap;
+        }
+        .grind-hint .icon {
+            display: inline-block;
+            animation: rotateHint 3s linear infinite;
+        }
+        @keyframes rotateHint {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .btn-reset {
+            background: none;
+            border: 1px solid var(--secondary-light);
+            color: var(--text-medium);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: var(--font-sans);
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        .btn-reset:hover {
+            background: var(--secondary);
+            color: #fff;
+            border-color: var(--secondary);
+            transform: scale(1.04);
+        }
+
+        /* ===== 实景图片 ===== */
+        .section-image {
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto 24px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+            position: relative;
+            background: #fff;
+        }
+        .section-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .section-image:hover img {
+            transform: scale(1.03);
+        }
+        .image-caption {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding: 10px 14px 14px;
+            letter-spacing: 1px;
+            font-weight: 300;
+            margin: 0;
+        }
+        .grind-image {
+            max-width: 340px;
+            margin-top: 24px;
+        }
+
+        /* ===== 实景并排 ===== */
+        .gallery-section {
+            padding: 100px 0 80px;
+            background: var(--bg-paper);
+            position: relative;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .gallery-grid .section-image {
+            margin: 0;
+            max-width: none;
+        }
+        .gallery-grid .section-image img {
+            aspect-ratio: 4 / 3;
+        }
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+        }
+
+        /* ===== 地图 ===== */
+        .map-section {
+            padding: 100px 0 80px;
+            background: var(--bg-paper);
+            position: relative;
+        }
+        .map-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: flex-start;
+        }
+        .map-container {
+            flex: 2 1 500px;
+            min-width: 0;
+            position: relative;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            background: #f5f2ec;
+            aspect-ratio: 1.2 / 1;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            contain: layout style paint;
+        }
+        #map-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            padding: 10px;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        #map-svg path {
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        #map-svg path:hover {
+            opacity: 0.8;
+        }
+        .map-dot {
+            transition: fill 0.3s ease, opacity 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+            cursor: pointer;
+            transform: none !important;
+        }
+        .map-dot:hover {
+            filter: drop-shadow(0 0 12px rgba(138, 154, 91, 0.5));
+        }
+        .map-dot.active {
+            filter: drop-shadow(0 0 16px rgba(251, 192, 45, 0.5));
+        }
+        .map-dot-group {
+            cursor: pointer;
+        }
+        .map-label {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 500;
+            fill: #3E3A36;
+            text-anchor: middle;
+            pointer-events: none;
+            font-size: 11px;
+            transition: fill 0.3s ease;
+        }
+        .map-label.small {
+            font-size: 10px;
+            font-weight: 400;
+        }
+        .map-legend {
+            flex: 1 1 280px;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .map-legend .legend-card {
+            background: #fff;
+            border-radius: var(--radius-card);
+            padding: 24px 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            display: block;
+            cursor: pointer;
+        }
+        .map-legend .legend-card[style*="display: none"] {
+            display: none !important;
+        }
+        .map-legend .legend-card:hover {
+            box-shadow: var(--shadow-medium);
+            border-color: var(--primary-light);
+        }
+        .map-legend .legend-card .city-icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+        .map-legend .legend-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .map-legend .legend-card p {
+            font-size: 0.92rem;
+            color: var(--text-medium);
+            font-weight: 300;
+            line-height: 1.8;
+            margin: 6px 0;
+        }
+        .map-legend .legend-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .map-legend .legend-card .tags .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .map-legend .legend-card .tags .tag.alt {
+            background: var(--secondary-light);
+        }
+        .map-legend .legend-card .tags .tag.ginger {
+            background: var(--accent-ginger);
+            color: #3E3A36;
+        }
+        .map-legend .legend-card.highlight {
+            border-color: var(--accent-ginger);
+            box-shadow: 0 0 0 2px rgba(251, 192, 45, 0.2), var(--shadow-medium);
+        }
+        @media (max-width: 768px) {
+            .map-wrapper {
+                flex-direction: column;
+            }
+            .map-container {
+                aspect-ratio: 1/1;
+                min-height: 300px;
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .map-legend {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .map-legend .legend-card {
+                padding: 18px 20px;
+            }
+            .map-label {
+                font-size: 9px !important;
+            }
+            .map-label.small {
+                font-size: 8px !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .map-container {
+                min-height: 240px;
+            }
+            .map-label {
+                font-size: 8px !important;
+            }
+            .map-label.small {
+                font-size: 7px !important;
+            }
+        }
+
+        /* ================================================================
+           社区模块 · 增强交互
+           ================================================================ */
+        .community-section {
+            padding: 80px 0 100px;
+            background: linear-gradient(180deg, var(--bg-paper) 0%, #f5f2ec 100%);
+        }
+        .community-section .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .community-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .community-header-row .section-title {
+            margin: 0;
+        }
+        .community-header-row .section-desc {
+            margin: 0 auto;
+            max-width: 500px;
+        }
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(138, 154, 91, 0.3);
+            letter-spacing: 0.5px;
+        }
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(138, 154, 91, 0.4);
+            background: var(--primary-dark);
+        }
+        .btn-share:active {
+            transform: scale(0.96);
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .community-grid .item {
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1/1;
+            background: #e8e3da;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 18px;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .community-grid .item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-medium);
+        }
+        .community-grid .item .card-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+        .community-grid .item .card-name {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+        .community-grid .item .card-region {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .community-grid .item .card-story {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            font-weight: 300;
+            line-height: 1.5;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .community-grid .item .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .community-grid .item .card-footer .like-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-family: var(--font-sans);
+        }
+        .community-grid .item .card-footer .like-btn:hover {
+            color: #e74c6f;
+            background: rgba(231, 76, 111, 0.08);
+        }
+        .community-grid .item .card-footer .like-btn.liked {
+            color: #e74c6f;
+        }
+        .community-grid .item .card-footer .like-btn .heart {
+            transition: transform 0.2s;
+        }
+        .community-grid .item .card-footer .like-btn:hover .heart {
+            transform: scale(1.2);
+        }
+        .community-grid .item .card-footer .like-count {
+            font-size: 0.8rem;
+            font-weight: 500;
+            min-width: 18px;
+            text-align: center;
+        }
+        .community-grid .item .card-footer .view-detail {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 20px;
+            transition: var(--transition-smooth);
+            font-family: var(--font-sans);
+        }
+        .community-grid .item .card-footer .view-detail:hover {
+            background: var(--bg-paper);
+            color: var(--text-dark);
+        }
+
+        /* ---- 空状态 ---- */
+        .community-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .community-empty .big-emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        /* ---- 模态框 ---- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: modalFadeIn 0.35s ease;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-box {
+            background: #fff;
+            border-radius: var(--radius-card);
+            max-width: 520px;
+            width: 100%;
+            padding: 36px 40px 32px;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-box .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            line-height: 1;
+        }
+        .modal-box .modal-close:hover {
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+        .modal-box h3 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .modal-box .modal-sub {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+        .modal-box .form-group {
+            margin-bottom: 18px;
+        }
+        .modal-box .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .modal-box .form-group input,
+        .modal-box .form-group select,
+        .modal-box .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e0dbd4;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            background: var(--bg-paper);
+            transition: var(--transition-smooth);
+            color: var(--text-dark);
+        }
+        .modal-box .form-group input:focus,
+        .modal-box .form-group select:focus,
+        .modal-box .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(138, 154, 91, 0.15);
+        }
+        .modal-box .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal-box .form-row {
+            display: flex;
+            gap: 14px;
+        }
+        .modal-box .form-row .form-group {
+            flex: 1;
+        }
+        .modal-box .emoji-selector {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 4px 0;
+        }
+        .modal-box .emoji-selector .emoji-opt {
+            font-size: 1.6rem;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 2px solid transparent;
+            background: var(--bg-paper);
+            line-height: 1;
+        }
+        .modal-box .emoji-selector .emoji-opt:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-light);
+        }
+        .modal-box .emoji-selector .emoji-opt.active {
+            border-color: var(--primary);
+            background: rgba(138, 154, 91, 0.1);
+        }
+        .modal-box .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+        .modal-box .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(138, 154, 91, 0.3);
+        }
+        .modal-box .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        @media (max-width: 640px) {
+            .modal-box {
+                padding: 24px 20px;
+            }
+            .modal-box .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .community-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 16px;
+            }
+            .community-grid .item {
+                padding: 14px 14px;
+            }
+            .community-grid .item .card-emoji {
+                font-size: 2rem;
+            }
+            .community-grid .item .card-story {
+                font-size: 0.78rem;
+                -webkit-line-clamp: 2;
+            }
+            .community-header-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .btn-share {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: #2c2824;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 48px 0 32px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .footer .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .footer .footer-brand span {
+            color: var(--primary-light);
+        }
+        .footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 16px 0 20px;
+            flex-wrap: wrap;
+        }
+        .footer .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.8rem;
+        }
+        .footer .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .grind-wrapper {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: clamp(2.2rem, 10vw, 3.4rem);
+            }
+            .navbar {
+                padding: 14px 20px;
+            }
+            .ingredient-detail {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            #ingredients-3d {
+                height: 320px;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .ingredients-section {
+                padding: 60px 0 40px;
+            }
+            .grind-section {
+                padding: 60px 0;
+            }
+            .map-section {
+                padding: 60px 0 40px;
+            }
+            .community-section {
+                padding: 60px 0;
+            }
+            .grind-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .grind-hint {
+                white-space: normal;
+                text-align: center;
+            }
+            .ingredient-labels .label-item {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .legend-card {
+            animation: fadeInUp 0.5s ease;
+        }
+    </style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body data-nav="projects">
+<div id="site-navbar"></div>
+
+    <!-- ===== 光标 ===== -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- ===== 导航 ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">擂<span>·</span>茶</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#ingredients">原料</a>
+            <a href="#grind">研磨</a>
+            <a href="#map">传承</a>
+            <a href="#community">社区</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☯</button>
+    </nav>
+
+    <!-- ===== 首屏 ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-background"></div>
+        <div class="fog-container" id="fogContainer"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="subtitle">✦ 国家级非物质文化遗产 ✦</div>
+            <h1>一钵<span class="accent">乾坤</span><br />五味人生</h1>
+            <p class="hero-desc">赣南客家擂茶 · 药食同源 · 千年传承</p>
+            <div class="hero-cta" id="heroCta">
+                <button class="tea-leaf" aria-label="探索擂茶">
+                    <span class="ripple"></span>
+                    <span class="ripple"></span>
+                    🍃
+                </button>
+                <span class="cta-label">探索 · 入钵</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>滚动</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ===== 原料 ===== -->
+    <section class="ingredients-section" id="ingredients">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">· 解构 ·</span>
+                <h2 class="section-title">天地<span class="highlight">灵粹</span></h2>
+                <p class="section-desc" style="margin-left: auto; margin-right: auto;">一钵之中，绿茶、生姜、芝麻、花生与草药，各自承载大地的馈赠。</p>
+            </div>
+            <div id="ingredients-3d">
+                <div class="loading-placeholder" id="threeLoader">🌿 加载原料...</div>
+                <div class="ingredient-labels" id="ingredientLabels">
+                    <span class="label-item active" data-idx="0">🍵 绿茶</span>
+                    <span class="label-item" data-idx="1">🫚 生姜</span>
+                    <span class="label-item" data-idx="2">🫘 芝麻</span>
+                    <span class="label-item" data-idx="3">🥜 花生</span>
+                    <span class="label-item" data-idx="4">🌿 草药</span>
+                </div>
+            </div>
+            <div class="ingredient-detail" id="ingredientDetail">
+                <div class="icon">🍵</div>
+                <div class="info">
+                    <h4>绿茶 · 清心</h4>
+                    <p>产自江西婺源、庐山，富含茶多酚，清热解毒，提神醒脑。擂茶中绿茶为基底，奠定清冽之味。</p>
+                    <span class="tag">药效：抗氧化 · 提神</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 研磨 ===== -->
+    <section class="grind-section" id="grind">
+        <div class="container">
+            <div class="grind-wrapper">
+                <div class="grind-info">
+                    <span class="section-label">· 功夫 ·</span>
+                    <h2 class="section-title">手<span class="highlight">擂</span>心传</h2>
+                    <p class="section-desc">按住鼠标画圈，感受原料在擂钵中慢慢融合。<br />每一圈，都是时间的沉淀；每一转，都是匠心的传递。</p>
+                    <div style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;">
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);"></span><span style="font-size:0.85rem;color:var(--text-medium);">茶叶</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d4a84b;"></span><span style="font-size:0.85rem;color:var(--text-medium);">生姜</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8d7a5a;"></span><span style="font-size:0.85rem;color:var(--text-medium);">芝麻</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c49a6c;"></span><span style="font-size:0.85rem;color:var(--text-medium);">花生</span></div>
+                    </div>
+                </div>
+                <div class="grind-canvas-wrapper">
+                    <div style="width:100%;max-width:480px;position:relative;">
+                        <canvas id="grind-canvas" width="600" height="600"></canvas>
+                        <div class="grind-controls">
+                            <div class="grind-progress"><div class="bar" id="grindBar"></div></div>
+                            <span class="grind-hint"><span class="icon">⟳</span> 画圈研磨</span>
+                            <button class="btn-reset" id="grindReset">↺ 重来</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 实景掠影 ===== -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header" style="text-align:center;margin-bottom:40px;">
+                <span class="section-label">· 实景 ·</span>
+                <h2 class="section-title">一钵<span class="highlight">真实</span></h2>
+                <p class="section-desc" style="margin-left:auto;margin-right:auto;">从山林田野的馈赠，到木杵起落间的绿意，皆是手作的温度。</p>
+            </div>
+            <div class="gallery-grid">
+                <figure class="section-image">
+                    <img src="../04-图片资源/leicha/lei-cha-ingredients.jpg" alt="擂茶原料：茶叶、生姜、芝麻、花生与薄荷等" />
+                    <figcaption class="image-caption">天地灵粹 · 集齐山林与田野的馈赠</figcaption>
+                </figure>
+                <figure class="section-image">
+                    <img src="../04-图片资源/leicha/lei-cha-grind.jpg" alt="石臼研磨擂茶" />
+                    <figcaption class="image-caption">手擂心传 · 木杵起落间绿意渐浓</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 地图 ===== -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-header" style="text-align:center;margin-bottom:48px;">
+                <span class="section-label">· 传承 ·</span>
+                <h2 class="section-title">赣鄱<span class="highlight">茶脉</span></h2>
+                <p class="section-desc" style="margin-left:auto;margin-right:auto;">江西各地擂茶风味各异，点击探寻属于一方水土的茶香故事。</p>
+            </div>
+            <div class="map-wrapper">
+                <div class="map-container">
+                    <svg id="map-svg" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                        <path d="M 255,72 L 285,66 L 315,60 L 348,56 L 378,58 L 408,66 L 428,78 L 448,96 L 458,118 L 452,142 L 438,162 L 422,180 L 412,202 L 406,228 L 398,255 L 388,278 L 374,300 L 358,326 L 340,350 L 318,372 L 292,390 L 265,400 L 242,398 L 222,382 L 206,360 L 190,334 L 176,306 L 164,276 L 156,246 L 152,216 L 156,186 L 164,160 L 176,136 L 192,114 L 212,96 L 232,82 L 255,72 Z" fill="#d4cfc4" stroke="#b8b0a0" stroke-width="2" opacity="0.5" />
+                        <g class="map-dot-group" data-city="nanchang">
+                            <circle cx="305" cy="175" r="17" fill="var(--primary)" opacity="0.95" class="map-dot active" stroke="var(--accent-ginger)" stroke-width="3" />
+                            <circle cx="305" cy="175" r="22" fill="none" stroke="var(--primary)" opacity="0.25" stroke-width="1.5" />
+                            <text x="305" y="206" class="map-label" font-weight="700">南昌</text>
+                        </g>
+                        <g class="map-dot-group" data-city="ganzhou">
+                            <circle cx="340" cy="345" r="16" fill="var(--primary)" opacity="0.9" class="map-dot" />
+                            <text x="340" y="376" class="map-label">赣州</text>
+                        </g>
+                        <g class="map-dot-group" data-city="jian">
+                            <circle cx="265" cy="305" r="15" fill="var(--primary)" opacity="0.85" class="map-dot" />
+                            <text x="265" y="334" class="map-label">吉安</text>
+                        </g>
+                        <g class="map-dot-group" data-city="pingxiang">
+                            <circle cx="175" cy="235" r="14" fill="var(--primary)" opacity="0.85" class="map-dot" />
+                            <text x="175" y="262" class="map-label">萍乡</text>
+                        </g>
+                        <g class="map-dot-group" data-city="fuzhou">
+                            <circle cx="400" cy="210" r="14" fill="var(--primary)" opacity="0.85" class="map-dot" />
+                            <text x="400" y="238" class="map-label">抚州</text>
+                        </g>
+                        <g class="map-dot-group" data-city="shangrao">
+                            <circle cx="435" cy="115" r="14" fill="var(--primary)" opacity="0.85" class="map-dot" />
+                            <text x="435" y="142" class="map-label">上饶</text>
+                        </g>
+                        <g class="map-dot-group" data-city="jiujiang">
+                            <circle cx="270" cy="88" r="14" fill="var(--primary)" opacity="0.85" class="map-dot" />
+                            <text x="270" y="114" class="map-label">九江</text>
+                        </g>
+                        <g class="map-dot-group" data-city="jingdezhen">
+                            <circle cx="360" cy="72" r="12" fill="var(--primary)" opacity="0.8" class="map-dot" />
+                            <text x="360" y="96" class="map-label small">景德镇</text>
+                        </g>
+                        <g class="map-dot-group" data-city="yingtan">
+                            <circle cx="418" cy="155" r="12" fill="var(--primary)" opacity="0.8" class="map-dot" />
+                            <text x="418" y="180" class="map-label small">鹰潭</text>
+                        </g>
+                        <g class="map-dot-group" data-city="xinyu">
+                            <circle cx="240" cy="210" r="12" fill="var(--primary)" opacity="0.8" class="map-dot" />
+                            <text x="240" y="236" class="map-label small">新余</text>
+                        </g>
+                        <g class="map-dot-group" data-city="yichun">
+                            <circle cx="195" cy="175" r="12" fill="var(--primary)" opacity="0.8" class="map-dot" />
+                            <text x="195" y="200" class="map-label small">宜春</text>
+                        </g>
+                        <line x1="305" y1="175" x2="400" y2="210" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="340" y2="345" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="265" y2="305" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="175" y2="235" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="435" y2="115" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="270" y2="88" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="360" y2="72" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="418" y2="155" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="240" y2="210" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <line x1="305" y1="175" x2="195" y2="175" stroke="var(--primary-light)" stroke-width="1.2" opacity="0.25" stroke-dasharray="5 4" />
+                        <text x="530" y="450" font-size="28" opacity="0.10">🍵</text>
+                    </svg>
+                </div>
+                <div class="map-legend" id="mapLegend">
+                    <div class="legend-card" data-city="nanchang">
+                        <h4><span class="city-icon">🏙️</span> 南昌 · 豫章茶韵</h4>
+                        <p>江西省会，擂茶文化在此融合都市气息与千年古韵。南昌擂茶以本地绿茶为底，配以莲子、百合、桂花，茶汤清雅甘润，是赣鄱大地的一方水土记忆。</p>
+                        <div class="tags"><span class="tag">省会风韵</span><span class="tag alt">都市新派</span><span class="tag ginger">清雅甘润</span></div>
+                    </div>
+                    <div class="legend-card" data-city="ganzhou" style="display:none;">
+                        <h4><span class="city-icon">🍃</span> 赣州 · 客家祖地</h4>
+                        <p>赣州是客家摇篮，擂茶文化在此生根千年。以本地绿茶为基底，配以生姜、芝麻、花生，用陶制擂钵手工研磨，茶汤醇厚回甘，是客家待客的至高礼遇。</p>
+                        <div class="tags"><span class="tag">客家非遗</span><span class="tag alt">七代传承</span><span class="tag ginger">醇厚回甘</span></div>
+                    </div>
+                    <div class="legend-card" data-city="jian" style="display:none;">
+                        <h4><span class="city-icon">🌾</span> 吉安 · 庐陵古韵</h4>
+                        <p>吉安古称庐陵，擂茶融入艾草、薄荷、鱼腥草等本地草药，清凉解暑，是药食同源的典范。讲究“三生万物”——生茶、生姜、生米，配以山泉水研磨。</p>
+                        <div class="tags"><span class="tag">药食同源</span><span class="tag alt">三生万物</span><span class="tag ginger">清凉解暑</span></div>
+                    </div>
+                    <div class="legend-card" data-city="pingxiang" style="display:none;">
+                        <h4><span class="city-icon">🌸</span> 萍乡 · 花果擂茶</h4>
+                        <p>萍乡擂茶与花果艺术深度融合，茶点精美绝伦。将时令花果（桂花、菊花、金桔、山楂）巧妙融入擂茶，茶汤色泽金黄，香气馥郁，滋味清雅。</p>
+                        <div class="tags"><span class="tag">非遗花果</span><span class="tag alt">视觉盛宴</span><span class="tag ginger">清雅芬芳</span></div>
+                    </div>
+                    <div class="legend-card" data-city="fuzhou" style="display:none;">
+                        <h4><span class="city-icon">📜</span> 抚州 · 才子茶香</h4>
+                        <p>抚州素有“才子之乡”美誉，擂茶亦沾染文脉之气。选用本地香草（紫苏、藿香、佩兰）与绿茶同擂，茶汤清亮通透，香气悠长淡雅。</p>
+                        <div class="tags"><span class="tag">才子文化</span><span class="tag alt">香草入擂</span><span class="tag ginger">清雅悠长</span></div>
+                    </div>
+                    <div class="legend-card" data-city="shangrao" style="display:none;">
+                        <h4><span class="city-icon">⛰️</span> 上饶 · 山野灵韵</h4>
+                        <p>上饶地处武夷山脉北麓，擂茶采自高山云雾茶，配以野生芝麻、山姜、笋干等山珍。茶汤鲜爽凛冽，带有浓郁的山野之气。</p>
+                        <div class="tags"><span class="tag">高山云雾</span><span class="tag alt">山野珍味</span><span class="tag ginger">鲜爽凛冽</span></div>
+                    </div>
+                    <div class="legend-card" data-city="jiujiang" style="display:none;">
+                        <h4><span class="city-icon">🌊</span> 九江 · 江湖交融</h4>
+                        <p>九江坐拥长江与鄱阳湖，擂茶融合了水乡的温润与庐山的灵秀。以庐山云雾茶为底，加入桂花、莲子、百合，茶汤香甜温润，入口绵柔。</p>
+                        <div class="tags"><span class="tag">江湖风味</span><span class="tag alt">桂花莲子</span><span class="tag ginger">温润绵柔</span></div>
+                    </div>
+                    <div class="legend-card" data-city="jingdezhen" style="display:none;">
+                        <h4><span class="city-icon">🏺</span> 景德镇 · 瓷韵茶心</h4>
+                        <p>景德镇以瓷闻名，擂茶亦与陶瓷文化深度交融。创新使用青花瓷擂钵，茶汤在瓷器映衬下更显色泽温润。一器一茶，尽显“瓷都”的匠心与雅致。</p>
+                        <div class="tags"><span class="tag">瓷茶一味</span><span class="tag alt">青花雅器</span><span class="tag ginger">匠心雅致</span></div>
+                    </div>
+                    <div class="legend-card" data-city="yingtan" style="display:none;">
+                        <h4><span class="city-icon">⛩️</span> 鹰潭 · 道法自然</h4>
+                        <p>鹰潭龙虎山是道教祖庭，擂茶深受道家“天人合一”思想影响。以本地绿茶为底，加入野生黄精、灵芝等道地药材，茶汤清冽回甘，有“道茶”之美誉。</p>
+                        <div class="tags"><span class="tag">道教养生</span><span class="tag alt">道茶文化</span><span class="tag ginger">清冽回甘</span></div>
+                    </div>
+                    <div class="legend-card" data-city="xinyu" style="display:none;">
+                        <h4><span class="city-icon">⚙️</span> 新余 · 匠心新韵</h4>
+                        <p>新余是江西工业重镇，擂茶文化在此焕发新生。在传统擂茶基础上，融入现代工艺与食材创新，推出“新派擂茶”系列，既保留古法精髓，又展现时代活力。</p>
+                        <div class="tags"><span class="tag">工业匠心</span><span class="tag alt">新派擂茶</span><span class="tag ginger">创新活力</span></div>
+                    </div>
+                    <div class="legend-card" data-city="yichun" style="display:none;">
+                        <h4><span class="city-icon">🌙</span> 宜春 · 明月茶香</h4>
+                        <p>宜春明月山风景秀美，擂茶采自高山茶园，配以明月山泉、野生菊花、金银花。茶汤清亮透澈，香气高远，有“明月擂茶”之美称。</p>
+                        <div class="tags"><span class="tag">明月山水</span><span class="tag alt">高山茶园</span><span class="tag ginger">清亮高远</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+    社区模块 · 增强交互
+    ================================================================ -->
+    <section class="community-section" id="community">
+        <div class="container">
+            <div class="section-header">
+                <div class="community-header-row">
+                    <div>
+                        <span class="section-label">· 共鸣 ·</span>
+                        <h2 class="section-title">万家<span class="highlight">茶香</span></h2>
+                    </div>
+                    <button class="btn-share" id="openShareModal">📝 分享你的故事</button>
+                </div>
+                <p class="section-desc" style="margin-left:auto;margin-right:auto;text-align:center;">来自五湖四海的擂茶记忆，每一碗都是独特的人生滋味。</p>
+            </div>
+            <div class="community-grid" id="communityGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== 分享模态框 ===== -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">✕</button>
+            <h3>📖 分享你的擂茶故事</h3>
+            <p class="modal-sub">每一碗擂茶，都有一段温暖人心的记忆。</p>
+            <form id="shareForm" autocomplete="off">
+                <div class="form-group">
+                    <label>你的名字</label>
+                    <input type="text" id="storyName" placeholder="如：小茶客" required />
+                </div>
+                <div class="form-group">
+                    <label>来自哪里</label>
+                    <select id="storyRegion">
+                        <option value="南昌">南昌</option>
+                        <option value="赣州" selected>赣州</option>
+                        <option value="吉安">吉安</option>
+                        <option value="萍乡">萍乡</option>
+                        <option value="抚州">抚州</option>
+                        <option value="上饶">上饶</option>
+                        <option value="九江">九江</option>
+                        <option value="景德镇">景德镇</option>
+                        <option value="鹰潭">鹰潭</option>
+                        <option value="新余">新余</option>
+                        <option value="宜春">宜春</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>你的故事</label>
+                    <textarea id="storyContent" placeholder="写下你与擂茶的故事，或分享你家乡的擂茶记忆……" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>选择一个代表表情</label>
+                    <div class="emoji-selector" id="emojiSelector">
+                        <span class="emoji-opt active" data-emoji="🍵">🍵</span>
+                        <span class="emoji-opt" data-emoji="🌿">🌿</span>
+                        <span class="emoji-opt" data-emoji="🌸">🌸</span>
+                        <span class="emoji-opt" data-emoji="🌾">🌾</span>
+                        <span class="emoji-opt" data-emoji="🍃">🍃</span>
+                        <span class="emoji-opt" data-emoji="🌰">🌰</span>
+                        <span class="emoji-opt" data-emoji="🫚">🫚</span>
+                        <span class="emoji-opt" data-emoji="🥜">🥜</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">✨ 发布故事</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">擂<span>·</span>茶</div>
+            <p style="max-width:400px;margin:0 auto 8px;font-weight:300;">一钵乾坤 · 五味人生</p>
+            <div class="footer-links">
+                <a href="#hero">首页</a>
+                <a href="#ingredients">原料</a>
+                <a href="#grind">研磨</a>
+                <a href="#map">传承</a>
+                <a href="#community">社区</a>
+            </div>
+            <p style="font-size:0.75rem;opacity:0.5;">© 2026 江西擂茶 · 非物质文化遗产 · 匠心传承</p>
+        </div>
+    </footer>
+
+    <!-- ===== 第三方库 ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    </script>
+
+    <script>
+        // ================================================================
+        //  1. 自定义光标
+        // ================================================================
+        (function initCursor() {
+            const cursor = document.getElementById('customCursor');
+            if (!window.matchMedia('(hover: hover)').matches) return;
+            cursor.classList.add('active');
+            let mouseX = 0,
+                mouseY = 0,
+                cursorX = 0,
+                cursorY = 0;
+            document.addEventListener('mousemove', (e) => { mouseX = e.clientX;
+                mouseY = e.clientY; });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.12;
+                cursorY += (mouseY - cursorY) * 0.12;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+            document.querySelectorAll('a, button, .label-item, .legend-card, .map-dot, .tea-leaf, .community-grid .item')
+                .forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+        })();
+
+        // ================================================================
+        //  2. 导航
+        // ================================================================
+        (function initNav() {
+            const navbar = document.getElementById('navbar');
+            const toggle = document.getElementById('navToggle');
+            const links = document.getElementById('navLinks');
+            window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+            toggle.addEventListener('click', () => { links.classList.toggle('open'); });
+            links.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => links.classList.remove('open')); });
+        })();
+
+        // ================================================================
+        //  3. 首屏雾气
+        // ================================================================
+        (function initFogCSS() {
+            const container = document.getElementById('fogContainer');
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'fog-particle';
+                const s = 120 + Math.random() * 200;
+                p.style.cssText =
+                    `width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${20+Math.random()*25}s;animation-delay:${Math.random()*15}s;opacity:${0.15+Math.random()*0.2};transform:scale(${0.6+Math.random()*0.8});`;
+                container.appendChild(p);
+            }
+        })();
+
+        // ================================================================
+        //  4. 原料3D (Three.js)
+        // ================================================================
+        (function initThree() {
+            const container = document.getElementById('ingredients-3d');
+            const loader = document.getElementById('threeLoader');
+            const data = [
+                { name: '绿茶', icon: '🍵', color: 0x7a9a4a, desc: '产自江西婺源、庐山，富含茶多酚，清热解毒，提神醒脑。擂茶中绿茶为基底，奠定清冽之味。',
+                tag: '药效：抗氧化 · 提神' },
+                { name: '生姜', icon: '🫚', color: 0xd4a84b, desc: '江西本地小黄姜，辛辣温中，驱寒暖胃。擂茶中生姜赋予茶汤独特的辛香，是“药食同源”的典型。',
+                tag: '药效：温中 · 驱寒' },
+                { name: '芝麻', icon: '🫘', color: 0x8d7a5a, desc: '江西黑芝麻，富含油脂与维生素E。擂茶中芝麻增加醇厚口感，补肝肾，润五脏。',
+                tag: '药效：补肝肾 · 润燥' },
+                { name: '花生', icon: '🥜', color: 0xc49a6c, desc: '江西红皮花生，健脾养胃，富含蛋白质。擂茶中加入花生，增添坚果香气，营养均衡。',
+                tag: '药效：健脾 · 补气' },
+                { name: '草药', icon: '🌿', color: 0x6a8a5a, desc: '江西地道草药（如艾草、薄荷、鱼腥草），根据时节配伍，清热解毒，防病保健。',
+                tag: '药效：清热 · 解毒' }
+            ];
+            if (typeof THREE === 'undefined') { loader.textContent = '🌿 加载中...'; return; }
+            const W = container.clientWidth,
+                H = container.clientHeight;
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf5f3ee);
+            const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+            camera.position.set(0, 2, 8);
+            camera.lookAt(0, 0, 0);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(W, H);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+            const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambient);
+            const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+            dir.position.set(5, 8, 6);
+            dir.castShadow = true;
+            scene.add(dir);
+            const fill = new THREE.DirectionalLight(0xc4b8a8, 0.5);
+            fill.position.set(-4, 2, -3);
+            scene.add(fill);
+            const disc = new THREE.Mesh(new THREE.CircleGeometry(2.8, 32), new THREE.MeshStandardMaterial({ color: 0xe8e3da,
+                transparent: true, opacity: 0.3, roughness: 0.8, metalness: 0, side: THREE.DoubleSide }));
+            disc.rotation.x = -Math.PI / 2;
+            disc.position.y = -1.2;
+            disc.receiveShadow = true;
+            scene.add(disc);
+
+            const meshes = [];
+            data.forEach((ing, i) => {
+                const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 24), new THREE
+                .MeshStandardMaterial({ color: ing.color, roughness: 0.3, metalness: 0.05 }));
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                const a = (i / data.length) * Math.PI * 2 + 0.3,
+                    r = 1.8;
+                mesh.position.set(Math.cos(a) * r * 0.6, Math.sin(a * 0.7) * 0.8, Math.sin(a) * r * 0.5);
+                mesh.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+                scene.add(mesh);
+                const t = new THREE.Vector3([-1.6, 1.8, -0.3, 1.2, -0.8][i], [0.2, -0.1, 1.3, -0.8, -0.6][i], [0, 0.4, -1.2,
+                    -1.6, 1.8
+                ][i]);
+                const e = t.clone().normalize().multiplyScalar(2.8);
+                meshes.push({ mesh, target: t, explode: e, current: mesh.position.clone(), speed: 0.06 + Math.random() *
+                        0.04 });
+                for (let j = 0; j < 6; j++) {
+                    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.06 + Math.random() * 0.08, 6, 6),
+                        new THREE.MeshStandardMaterial({ color: ing.color, transparent: true, opacity: 0.3 +
+                                Math.random() * 0.3 }));
+                    const a2 = Math.random() * Math.PI * 2,
+                        r2 = 0.6 + Math.random() * 0.8;
+                    sm.position.set(t.x + Math.cos(a2) * r2, t.y + Math.sin(a2 * 0.7) * r2 * 0.6, t.z + Math.sin(a2) * r2 *
+                        0.5);
+                    scene.add(sm);
+                    meshes.push({ mesh: sm, target: t.clone(), explode: new THREE.Vector3(t.x + Math.cos(a2) * 3.2, t.y +
+                            Math.sin(a2 * 0.7) * 2.4, t.z + Math.sin(a2) * 2.8), current: sm.position.clone(),
+                        speed: 0.04 + Math.random() * 0.03, isSmall: true });
+                }
+            });
+
+            let state = 'gathered',
+                progress = 0;
+            const labels = document.querySelectorAll('.label-item');
+            const detail = document.getElementById('ingredientDetail');
+
+            function updateDetail(idx) {
+                const d = data[idx];
+                const subs = ['清心', '暖胃', '润燥', '健脾', '清毒'];
+                detail.querySelector('.icon').textContent = d.icon;
+                detail.querySelector('.info h4').textContent = d.name + ' · ' + subs[idx];
+                detail.querySelector('.info p').textContent = d.desc;
+                detail.querySelector('.info .tag').textContent = d.tag;
+            }
+            updateDetail(0);
+            labels.forEach((l, idx) => {
+                l.addEventListener('click', () => {
+                    labels.forEach(x => x.classList.remove('active'));
+                    l.classList.add('active');
+                    updateDetail(idx);
+                    state = state === 'gathered' ? 'exploded' : 'gathered';
+                    progress = 0;
+                });
+            });
+
+            let dragging = false,
+                prev = { x: 0, y: 0 },
+                rotX = 0,
+                rotY = 0;
+            renderer.domElement.addEventListener('mousedown', (e) => { dragging = true;
+                prev.x = e.clientX;
+                prev.y = e.clientY; });
+            window.addEventListener('mouseup', () => { dragging = false; });
+            renderer.domElement.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - prev.x,
+                    dy = e.clientY - prev.y;
+                rotX += dy * 0.008;
+                rotY += dx * 0.008;
+                prev.x = e.clientX;
+                prev.y = e.clientY;
+            });
+
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                ScrollTrigger.create({ trigger: container, start: 'top 70%', end: 'bottom 30%', onEnter: () => { if (
+                        state === 'exploded') { state = 'gathered';
+                        progress = 0; } }, onLeave: () => { if (state === 'gathered') { state = 'exploded';
+                        progress = 0; } } });
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const target = state === 'exploded' ? 1 : 0;
+                progress += (target - progress) * 0.04;
+                meshes.forEach(item => {
+                    const pos = new THREE.Vector3().lerpVectors(item.target, item.explode, Math.min(1, Math.max(0,
+                        progress)));
+                    const float = Math.sin(Date.now() * 0.001 + item.mesh.id * 0.7) * 0.04;
+                    pos.y += float * 0.3;
+                    item.mesh.position.lerp(pos, 0.08);
+                    if (!item.isSmall) { item.mesh.rotation.x += 0.004;
+                        item.mesh.rotation.y += 0.008;
+                        item.mesh.rotation.z += 0.003; } else { item.mesh.rotation.x += 0.01;
+                        item.mesh.rotation.y += 0.015;
+                        item.mesh.material.opacity = Math.max(0.05, (0.2 + Math.sin(Date.now() * 0.002 + item.mesh.id) *
+                            0.15) * (1 - Math.min(1, Math.max(0, progress)) * 0.4)); }
+                });
+                const R = 8;
+                camera.position.x = Math.sin(rotY) * R * 0.5;
+                camera.position.z = Math.cos(rotY) * R * 0.6 + 2;
+                camera.position.y = 2 + Math.sin(rotX) * 0.8;
+                camera.lookAt(0, 0, 0);
+                renderer.render(scene, camera);
+            }
+            animate();
+            window.addEventListener('resize', () => { const w = container.clientWidth,
+                    h = container.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h); });
+            loader.style.display = 'none';
+        })();
+
+        // ================================================================
+        //  5. 研磨 (优化速度与进度条平滑)
+        // ================================================================
+        (function initGrind() {
+            const canvas = document.getElementById('grind-canvas');
+            const ctx = canvas.getContext('2d');
+            const bar = document.getElementById('grindBar');
+            const resetBtn = document.getElementById('grindReset');
+            const W = canvas.width,
+                H = canvas.height,
+                cx = W / 2,
+                cy = H / 2,
+                radius = 220;
+            const particles = [],
+                NUM = 150,
+                cols = [{ r: 138, g: 154, b: 91 }, { r: 212, g: 168, b: 75 }, { r: 141, g: 122, b: 90 }, { r: 196, g: 154,
+                    b: 108 }, { r: 106, g: 138, b: 90 }];
+
+            class P {
+                constructor() { this.reset(true); }
+                reset(init) {
+                    const a = Math.random() * Math.PI * 2,
+                        d = Math.random() * radius * 0.85;
+                    this.x = cx + Math.cos(a) * d;
+                    this.y = cy + Math.sin(a) * d;
+                    this.size = 3 + Math.random() * 7;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.mixProgress = 0;
+                    const c = cols[Math.floor(Math.random() * cols.length)];
+                    this.color = `rgb(${c.r},${c.g},${c.b})`;
+                }
+                update(mix, ma, md) {
+                    this.mixProgress += (mix - this.mixProgress) * 0.03;
+                    const t = Math.min(1, Math.max(0, this.mixProgress));
+                    const r = 138 + (130 - 138) * t + (Math.random() - 0.5) * 10;
+                    const g = 154 + (145 - 154) * t + (Math.random() - 0.5) * 10;
+                    const b = 91 + (100 - 91) * t + (Math.random() - 0.5) * 10;
+                    this.color = `rgb(${Math.max(60,Math.min(200,r))},${Math.max(60,Math.min(200,g))},${Math.max(60,Math.min(200,b))})`;
+                    const am = Math.atan2(cy - this.y, cx - this.x),
+                        dm = Math.hypot(cx - this.x, cy - this.y);
+                    if (dm > 20) { const p = 0.008 * (1 + t * 0.5);
+                        this.x += Math.cos(am) * p * dm * 0.02;
+                        this.y += Math.sin(am) * p * dm * 0.02; }
+                    this.x += (Math.random() - 0.5) * 0.4 * (1 - t * 0.6);
+                    this.y += (Math.random() - 0.5) * 0.4 * (1 - t * 0.6);
+                    const d = Math.hypot(this.x - cx, this.y - cy);
+                    if (d > radius - 10) { const a2 = Math.atan2(this.y - cy, this.x - cx);
+                        this.x = cx + Math.cos(a2) * (radius - 12);
+                        this.y = cy + Math.sin(a2) * (radius - 12); }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    const s = this.size * (0.7 + 0.3 * (1 - this.mixProgress));
+                    ctx.shadowColor = 'rgba(0,0,0,0.03)';
+                    ctx.shadowBlur = 6;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    const pts = 5 + Math.floor(Math.random() * 3);
+                    for (let i = 0; i < pts; i++) {
+                        const a = (i / pts) * Math.PI * 2 + this.rotation;
+                        const r2 = s * (0.7 + 0.3 * Math.sin(i * 1.7 + this.rotation));
+                        if (i === 0) ctx.moveTo(Math.cos(a) * r2, Math.sin(a) * r2);
+                        else ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            for (let i = 0; i < NUM; i++) particles.push(new P());
+
+            let grinding = false,
+                mix = 0,
+                lastX = cx,
+                lastY = cy,
+                mouseX = cx,
+                mouseY = cy,
+                mouseDist = 0,
+                mouseAngle = 0,
+                speed = 0;
+            let displayProgress = 0;
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const sx = canvas.width / rect.width,
+                    sy = canvas.height / rect.height;
+                let cx2, cy2;
+                if (e.touches) { cx2 = e.touches[0].clientX;
+                    cy2 = e.touches[0].clientY;
+                    e.preventDefault(); } else { cx2 = e.clientX;
+                    cy2 = e.clientY; }
+                return { x: (cx2 - rect.left) * sx, y: (cy2 - rect.top) * sy };
+            }
+            canvas.addEventListener('mousedown', (e) => { const p = getPos(e); if (Math.hypot(p.x - cx, p.y - cy) < radius +
+                    20) { grinding = true;
+                    lastX = p.x;
+                    lastY = p.y;
+                    mouseX = p.x;
+                    mouseY = p.y; } });
+            canvas.addEventListener('mousemove', (e) => {
+                const p = getPos(e);
+                mouseX = p.x;
+                mouseY = p.y;
+                mouseDist = Math.hypot(mouseX - cx, mouseY - cy);
+                mouseAngle = Math.atan2(mouseY - cy, mouseX - cx);
+                if (grinding) {
+                    const dx = mouseX - lastX,
+                        dy = mouseY - lastY,
+                        d = Math.hypot(dx, dy);
+                    if (d > 2) {
+                        const a = Math.atan2(dy, dx),
+                            pa = Math.atan2(lastY - cy, lastX - cx);
+                        let delta = a - pa;
+                        if (delta > Math.PI) delta -= Math.PI * 2;
+                        if (delta < -Math.PI) delta += Math.PI * 2;
+                        const sf = Math.min(1, d / 18) * (0.5 + 0.5 * Math.min(1, Math.abs(delta) / 0.6));
+                        speed = Math.max(speed, sf * 0.038);
+                        mix = Math.min(1, mix + speed);
+                        speed *= 0.93;
+                    }
+                    lastX = mouseX;
+                    lastY = mouseY;
+                }
+            });
+            canvas.addEventListener('mouseup', () => { grinding = false; });
+            canvas.addEventListener('mouseleave', () => { grinding = false; });
+            canvas.addEventListener('touchstart', (e) => { const p = getPos(e); if (Math.hypot(p.x - cx, p.y - cy) < radius +
+                    20) { grinding = true;
+                    lastX = p.x;
+                    lastY = p.y;
+                    mouseX = p.x;
+                    mouseY = p.y; } }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => {
+                const p = getPos(e);
+                mouseX = p.x;
+                mouseY = p.y;
+                mouseDist = Math.hypot(mouseX - cx, mouseY - cy);
+                mouseAngle = Math.atan2(mouseY - cy, mouseX - cx);
+                if (grinding) {
+                    const dx = mouseX - lastX,
+                        dy = mouseY - lastY,
+                        d = Math.hypot(dx, dy);
+                    if (d > 2) {
+                        const a = Math.atan2(dy, dx),
+                            pa = Math.atan2(lastY - cy, lastX - cx);
+                        let delta = a - pa;
+                        if (delta > Math.PI) delta -= Math.PI * 2;
+                        if (delta < -Math.PI) delta += Math.PI * 2;
+                        const sf = Math.min(1, d / 18) * (0.5 + 0.5 * Math.min(1, Math.abs(delta) / 0.6));
+                        speed = Math.max(speed, sf * 0.038);
+                        mix = Math.min(1, mix + speed);
+                        speed *= 0.93;
+                    }
+                    lastX = mouseX;
+                    lastY = mouseY;
+                }
+            }, { passive: false });
+            canvas.addEventListener('touchend', () => { grinding = false; }, { passive: false });
+
+            resetBtn.addEventListener('click', () => {
+                mix = 0;
+                displayProgress = 0;
+                bar.style.width = '0%';
+                particles.forEach(p => p.reset());
+                speed = 0;
+            });
+            canvas.addEventListener('dblclick', () => resetBtn.click());
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, radius);
+                g.addColorStop(0, '#e8e3da');
+                g.addColorStop(0.7, '#d5cec0');
+                g.addColorStop(1, '#c4b8a8');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowColor = 'rgba(0,0,0,0.06)';
+                ctx.shadowBlur = 30;
+                ctx.strokeStyle = 'rgba(180,170,155,0.3)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius - 2, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = 'rgba(180,170,155,0.15)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius * 0.7, 0, Math.PI * 2);
+                ctx.stroke();
+                particles.forEach(p => { p.update(mix, mouseAngle, mouseDist);
+                    p.draw(); });
+                const hl = ctx.createRadialGradient(cx - 30, cy - 30, 5, cx, cy, 80);
+                hl.addColorStop(0, 'rgba(255,255,240,0.2)');
+                hl.addColorStop(1, 'rgba(255,255,240,0)');
+                ctx.fillStyle = hl;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+                ctx.fill();
+
+                displayProgress += (mix - displayProgress) * 0.07;
+                if (displayProgress > 0.999 && mix > 0.999) displayProgress = 1;
+                if (displayProgress < 0.001 && mix < 0.001) displayProgress = 0;
+                bar.style.width = (displayProgress * 100) + '%';
+
+                if (mix > 0.05) {
+                    ctx.fillStyle = `rgba(62,58,54,${0.15 + mix * 0.15})`;
+                    ctx.font = '12px "Noto Sans SC", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const pct = Math.round(displayProgress * 100);
+                    ctx.fillText(`✦ 融合中 ${pct}% ✦`, cx, cy + 4);
+                }
+                if (mix > 0.95) {
+                    ctx.fillStyle = 'rgba(62,58,54,0.2)';
+                    ctx.font = '14px "Noto Serif SC", serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('☯ 一钵成', cx, cy - 4);
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ================================================================
+        //  6. 地图联动
+        // ================================================================
+        (function initMap() {
+            const groups = document.querySelectorAll('.map-dot-group');
+            const cards = document.querySelectorAll('.legend-card');
+            const defaultCity = 'nanchang';
+
+            function setActive(city) {
+                groups.forEach(g => {
+                    const dot = g.querySelector('.map-dot');
+                    const isActive = g.dataset.city === city;
+                    dot.classList.toggle('active', isActive);
+                    if (isActive) {
+                        dot.setAttribute('stroke', 'var(--accent-ginger)');
+                        dot.setAttribute('stroke-width', '3');
+                        dot.setAttribute('opacity', '0.95');
+                    } else {
+                        dot.setAttribute('stroke', 'none');
+                        dot.setAttribute('stroke-width', '0');
+                        dot.setAttribute('opacity', '0.8');
+                    }
+                });
+                cards.forEach(c => {
+                    const show = c.dataset.city === city;
+                    c.style.display = show ? 'block' : 'none';
+                    if (show) { c.style.animation = 'none';
+                        requestAnimationFrame(() => { c.style.animation = 'fadeInUp 0.4s ease'; }); }
+                });
+            }
+
+            groups.forEach(g => {
+                const dot = g.querySelector('.map-dot');
+                const city = g.dataset.city;
+                dot.addEventListener('click', (e) => { e.stopPropagation();
+                    setActive(city); });
+                dot.addEventListener('mouseenter', () => { cards.forEach(c => { if (c.dataset.city === city) c.classList
+                            .add('highlight'); }); });
+                dot.addEventListener('mouseleave', () => { cards.forEach(c => c.classList.remove('highlight')); });
+                g.addEventListener('click', () => { setActive(city); });
+            });
+
+            cards.forEach(c => {
+                const city = c.dataset.city;
+                c.addEventListener('click', () => { setActive(city); });
+                c.addEventListener('mouseenter', () => { groups.forEach(g => { if (g.dataset.city === city) { const dot =
+                                g.querySelector('.map-dot');
+                            dot.style.filter = 'drop-shadow(0 0 14px rgba(251,192,45,0.6))'; } }); });
+                c.addEventListener('mouseleave', () => { groups.forEach(g => { const dot = g.querySelector('.map-dot');
+                        dot.style.filter = ''; }); });
+            });
+
+            setActive(defaultCity);
+        })();
+
+        // ================================================================
+        //  7. 社区模块 · 完整交互
+        // ================================================================
+        (function initCommunity() {
+            const grid = document.getElementById('communityGrid');
+            const modal = document.getElementById('shareModal');
+            const openBtn = document.getElementById('openShareModal');
+            const closeBtn = document.getElementById('closeModal');
+            const form = document.getElementById('shareForm');
+            const emojiOpts = document.querySelectorAll('.emoji-opt');
+
+            // ---- 预设故事数据 ----
+            const presetStories = [
+                { name: '客家阿婆', region: '赣州', story: '小时候外婆总在灶台边擂茶，茶香伴着柴火味，那是童年最温暖的记忆。', emoji: '🍵', likes: 24 },
+                { name: '萍乡小茶', region: '萍乡', story: '萍乡的花果擂茶是外婆的拿手好戏，桂花、金桔、山楂，每一口都是故乡的味道。', emoji: '🌸',
+                likes: 18 },
+                { name: '庐陵书童', region: '吉安', story: '在吉安，擂茶是读书人的伴侣。一盏清茶，一卷诗书，便是最好的时光。', emoji: '🌿', likes: 32 },
+                { name: '抚州才子', region: '抚州', story: '抚州的擂茶有香草的气息，紫苏、藿香、佩兰，茶汤清亮，像才子的风骨。', emoji: '🍃',
+                likes: 15 },
+                { name: '上饶山民', region: '上饶', story: '高山云雾出好茶，山里的擂茶带着野性，喝一口仿佛能听见山风呼啸。', emoji: '🌰', likes: 27 },
+                { name: '九江船夫', region: '九江', story: '长江边的擂茶有江湖的豪气，桂花莲子入茶，一碗下肚，暖了半生漂泊。', emoji: '🌾',
+                likes: 21 },
+                { name: '瓷都匠人', region: '景德镇', story: '青花瓷碗盛擂茶，茶汤温润如玉，这是景德镇人独有的生活美学。', emoji: '🫚', likes: 19 },
+                { name: '鹰潭道人', region: '鹰潭', story: '龙虎山的擂茶有道家的灵性，黄精灵芝入茶，清冽回甘，养生养心。', emoji: '🌿', likes: 14 },
+                { name: '新余创客', region: '新余', story: '新余的擂茶有创新的味道，传统与现代碰撞，一碗茶里藏着工业城市的温度。', emoji: '⚙️',
+                likes: 11 },
+                { name: '明月山人', region: '宜春', story: '明月山泉泡擂茶，清亮透澈，茶香高远，仿佛能看见山间的月亮。', emoji: '🌙', likes: 16 },
+                { name: '南昌旅人', region: '南昌', story: '在南昌的街头，一碗擂茶配一笼包子，是这座城市最温暖的早餐记忆。', emoji: '🏙️', likes: 23 },
+                { name: '赣江渔翁', region: '南昌', story: '赣江边的擂茶馆，老渔翁每天都要喝一碗，说是驱寒暖胃，也是半生江水的味道。',
+                emoji: '🍵', likes: 20 },
+            ];
+
+            // ---- 数据存储 ----
+            let stories = [];
+            let idCounter = 0;
+
+            // 加载预设
+            presetStories.forEach(s => {
+                stories.push({ id: idCounter++, ...s, likes: s.likes || 0, liked: false });
+            });
+
+            // ---- 渲染函数 ----
+            function render() {
+                if (stories.length === 0) {
+                    grid.innerHTML = `
+                        <div class="community-empty">
+                            <span class="big-emoji">🍃</span>
+                            还没有故事，快来分享你的擂茶记忆吧！
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                stories.forEach((story, idx) => {
+                    const likeLabel = story.liked ? '❤️' : '🤍';
+                    html += `
+                        <div class="item" data-id="${story.id}">
+                            <div class="card-emoji">${story.emoji || '🍵'}</div>
+                            <div class="card-name">${escapeHtml(story.name)}</div>
+                            <div class="card-region">📍 ${escapeHtml(story.region)}</div>
+                            <div class="card-story">${escapeHtml(story.story)}</div>
+                            <div class="card-footer">
+                                <button class="like-btn ${story.liked ? 'liked' : ''}" data-id="${story.id}">
+                                    <span class="heart">${likeLabel}</span>
+                                    <span class="like-count">${story.likes}</span>
+                                </button>
+                                <button class="view-detail" data-id="${story.id}">查看</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = html;
+
+                // ---- 事件绑定：点赞 ----
+                grid.querySelectorAll('.like-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.dataset.id);
+                        const story = stories.find(s => s.id === id);
+                        if (!story) return;
+                        story.liked = !story.liked;
+                        story.likes += story.liked ? 1 : -1;
+                        render();
+                    });
+                });
+
+                // ---- 事件绑定：查看详情 ----
+                grid.querySelectorAll('.view-detail').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = parseInt(this.dataset.id);
+                        const story = stories.find(s => s.id === id);
+                        if (!story) return;
+                        alert(`📖 ${story.name} · ${story.region}\n\n${story.story}\n\n❤️ ${story.likes} 人喜欢`);
+                    });
+                });
+
+                // ---- 卡片点击查看详情 ----
+                grid.querySelectorAll('.item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const story = stories.find(s => s.id === id);
+                        if (!story) return;
+                        alert(`📖 ${story.name} · ${story.region}\n\n${story.story}\n\n❤️ ${story.likes} 人喜欢`);
+                    });
+                });
+            }
+
+            // 简易转义
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // ---- 模态框控制 ----
+            openBtn.addEventListener('click', () => {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ---- emoji 选择 ----
+            let selectedEmoji = '🍵';
+            emojiOpts.forEach(el => {
+                el.addEventListener('click', () => {
+                    emojiOpts.forEach(x => x.classList.remove('active'));
+                    el.classList.add('active');
+                    selectedEmoji = el.dataset.emoji;
+                });
+            });
+
+            // ---- 表单提交 ----
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('storyName').value.trim();
+                const region = document.getElementById('storyRegion').value;
+                const content = document.getElementById('storyContent').value.trim();
+
+                if (!name || !content) {
+                    alert('请填写完整信息 🙏');
+                    return;
+                }
+
+                const newStory = {
+                    id: idCounter++,
+                    name: name,
+                    region: region,
+                    story: content,
+                    emoji: selectedEmoji,
+                    likes: 0,
+                    liked: false,
+                };
+
+                stories.unshift(newStory);
+                render();
+                form.reset();
+                // 重置 emoji 选择
+                emojiOpts.forEach(x => x.classList.remove('active'));
+                document.querySelector('.emoji-opt[data-emoji="🍵"]').classList.add('active');
+                selectedEmoji = '🍵';
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+
+                // 滚动到社区
+                document.getElementById('community').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // ---- 初始渲染 ----
+            render();
+        })();
+
+        // ================================================================
+        //  8. CTA
+        // ================================================================
+        document.getElementById('heroCta').addEventListener('click', () => {
+            document.getElementById('ingredients').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ================================================================
+        //  9. GSAP
+        // ================================================================
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from('.ingredients-section .section-header', { scrollTrigger: { trigger: '.ingredients-section',
+                    start: 'top 80%', toggleActions: 'play none none reverse' }, opacity: 0, y: 40, duration: 0.8,
+                ease: 'power2.out' });
+            gsap.from('.grind-info .section-title', { scrollTrigger: { trigger: '.grind-section', start: 'top 75%',
+                    toggleActions: 'play none none reverse' }, opacity: 0, x: -30, duration: 0.7,
+                ease: 'power2.out' });
+            gsap.from('.map-container', { scrollTrigger: { trigger: '.map-section', start: 'top 80%',
+                    toggleActions: 'play none none reverse' }, opacity: 0, scale: 0.95, duration: 0.8,
+                ease: 'power2.out' });
+            document.querySelectorAll('.community-grid .item').forEach((el, i) => {
+                gsap.from(el, { scrollTrigger: { trigger: '.community-section', start: 'top 70%',
+                        toggleActions: 'play none none reverse' }, opacity: 0, y: 40, duration: 0.5,
+                    delay: i * 0.06, ease: 'power2.out' });
+            });
+        }
+
+        console.log('%c🍵 江西擂茶 · 一钵乾坤', 'font-size:24px; font-weight:700; color:#8A9A5B;');
+        console.log('%c「药食同源 · 非遗传承」', 'font-size:14px; color:#8D6E63;');
+        console.log('%c💬 社区模块已激活：分享故事 · 点赞 · 查看详情', 'font-size:12px; color:#6B6560;');
+        document.addEventListener('DOMContentLoaded', () => { console.log('✅ 擂茶非遗页面加载完成 · 匠心呈现'); });
+    </script>
+<script src="../shared.js"></script>
+  <!-- ===== 智能体「小赣」形象接入（戴礼帽像素黑猫） ===== -->
+  <script>
+    window.AgentConfig = {
+      apiUrl: 'http://localhost:8000',
+      autoInit: true,
+      avatarName: '小赣',
+      avatarGif: '../agent-ui/gifs/black-cat.gif'
+    };
+  </script>
+  <link rel="stylesheet" href="../agent-ui/agent-avatar.css" />
+  <link rel="stylesheet" href="../agent-ui/agent-widget.css" />
+  <script src="../agent-ui/agent-avatar.js"></script>
+  <script src="../agent-ui/agent-widget.js"></script>
+</body>
+</html>
