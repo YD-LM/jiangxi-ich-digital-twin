@@ -1,49 +1,122 @@
-# 江西文脉 · 非遗历史数字展示与交互
+<div align="center">
 
-围绕江西陶瓷、美食、傩戏、鱼灯、夏布等非遗内容，整合文化专题网页、交互页面、媒体资源和 AI 问答助手。项目获全国电子信息类专业“新生创客大赛”东南赛区三等奖。
+# 🏛️ 江西文脉 · 非遗历史数字展示与智能问答平台
 
-## 技术栈
+**非遗专题展示站 × MediaPipe 手势交互 × FastAPI + BM25 多 Agent 智能导览「小赣」**
 
-`HTML` · `CSS` · `原生 JavaScript` · `Canvas` · `Three.js` · `WebGL` · `MediaPipe Hands` · `Python` · `FastAPI` · `BM25` · `jieba` · `OpenAI 兼容 LLM API`
+![HTML5](https://img.shields.io/badge/Frontend-HTML_/_CSS_/_JS-E34F26?style=flat-square&logo=html5&logoColor=white)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-BM25_+_jieba-3776AB?style=flat-square)
+![MediaPipe](https://img.shields.io/badge/CV-MediaPipe_Hands-4285F4?style=flat-square)
+![Award](https://img.shields.io/badge/Award-新生创客大赛_东南赛区三等奖-FFA657?style=flat-square)
 
-## 界面展示
+</div>
 
-![江西文脉首页专题与非遗 AI 问答助手](assets/screenshot-1.png)
+> 围绕江西陶瓷、美食、傩戏、鱼灯、夏布等非遗内容，将**文化专题网页、指尖手势交互实验**与**可流式对话的非遗 AI 向导「小赣」**整合为一体。
 
-![傩戏壁画互动页面](assets/screenshot-2.png)
+---
 
-## 项目结构
+## 🖼️ 界面与架构展示
 
-- `江西非遗数据_清洗版/`：江西文脉主站和项目详情网页、导航脚本、文化数据及配套图片。
-- `指尖元境手势交互源代码/`：傩戏、夏布绣、瓷绘、毛笔和木偶戏等交互页面。部分页面通过 MediaPipe 和摄像头实现手势输入，摄像头之外仍可使用页面提供的鼠标或键盘操作。
-- `jiangxi-ich-agent/`：小赣智能问答应用，包含 FastAPI 路由、意图编排、Prompt、BM25 中文知识检索、聊天组件和 API Key 环境变量模板。
-- `assets/`：本仓库首页说明用的项目截图。
+| 江西文脉首页专题与「小赣」AI 问答助手 | 傩戏壁画互动页面 |
+| --- | --- |
+| ![江西文脉首页专题与非遗 AI 问答助手](assets/screenshot-1.png) | ![傩戏壁画互动页面](assets/screenshot-2.png) |
 
-## AI 问答方案
+### 「小赣」多 Agent + BM25 RAG 架构
 
-数据加载器将非遗项目、传承人等内容整理成统一文档，结合 jieba 分词构建 BM25 全文检索。编排器根据关键词路由问题、检索上下文并组织 Prompt，通过 OpenAI 兼容接口调用配置的模型。网页聊天组件可通过 SSE 接收流式消息，并显示相关项目卡片。运行问答服务需要自行配置模型服务商密钥。
+![小赣非遗智能问答系统架构图](assets/agent-architecture.png)
 
-## 本地运行
+---
 
-### 浏览非遗网站
+## 🛠️ 技术栈与选型
 
-在 `江西非遗数据_清洗版/` 启动本地静态网页服务，再访问 `index_b.html`。摄像头功能请在浏览器允许摄像头访问时运行。部分页面引用在线手势识别依赖。
+| 层级 | 技术 | 用途与选型原因 |
+| --- | --- | --- |
+| 专题前端 | 原生 HTML / CSS / JavaScript | 零构建部署，快速实现响应式导航、媒体播放与 27+ 非遗项目详情页 |
+| 交互实验 | Three.js / WebGL / Canvas / MediaPipe Hands | 打造傩戏、夏布绣、剪纸、瓷绘、木偶戏等手势交互；无摄像头时自动降级为鼠标/键盘控制 |
+| 智能体后端 | Python 3.10+ / FastAPI / Uvicorn | 提供非流式对话、SSE 流式输出与知识检索 API，自带 Swagger 文档 |
+| 知识检索 (RAG) | BM25 + `jieba` 中文分词 + 自定义词典 | 轻量离线索引 **139 项非遗 + 81 位传承人 + 16 个视频（共 236 文档）**，无需重型向量库 |
+| 大模型适配 | OpenAI 兼容接口（DashScope / DeepSeek / OpenAI） | 通过本地 `.env` 与 `config.yaml` 灵活切换服务商，仓库零密钥 |
 
-### 启动问答助手
+---
 
-环境需要 Python 3.10 或更高版本。
+## 📁 目录结构（已规范化命名）
 
-1. 进入 `jiangxi-ich-agent/backend/` 并安装依赖 `pip install -r requirements.txt`。
-2. 将 `.env.example` 复制为 `.env`，配置 `DASHSCOPE_API_KEY`。不同模型服务商的 API Key 仅保存在本机环境文件。
-3. 在 `jiangxi-ich-agent/` 目录运行 `启动后端.bat`，或在 backend 目录使用 `python -m uvicorn app:app --host 127.0.0.1 --port 8000`。
-4. 查看 `http://127.0.0.1:8000/health` 确认服务状态。
+```text
+.
+├── ich-web/                  # 主站网页、27+ 项目详情页、清洗后的 JSON 数据与图像资源
+│   ├── index_b.html          # 主站入口
+│   ├── serve.py              # 本地无缓存静态服务器
+│   ├── 01-非遗项目/          # 非遗项目数据
+│   ├── 02-传承人/            # 传承人数据
+│   ├── 03-项目详情网页/      # 专题详情 HTML 页面
+│   ├── 04-图片资源/          # 分类整理的图片资源
+│   ├── 江右人文/             # 翻书风格历史人文子站
+│   └── 萍乡湘东傩文化展示/   # 傩文化专题展示页
+├── gesture-interaction/      # 指尖元境手势交互模块（已统一英文目录命名）
+│   ├── nuoxi/                # 傩戏交互
+│   ├── quanfeng-lantern/     # 全丰花灯
+│   ├── paper-cutting/        # 剪纸（Vite + TS 配置）
+│   ├── xiabu-embroidery/     # 夏布绣
+│   ├── porcelain-blossom/    # 指尖瓷花绽放
+│   ├── jingdezhen-porcelain/ # 景德镇瓷器
+│   ├── shadow-puppet/        # 皮影戏素材
+│   ├── ganxian-puppet/       # 赣县木偶戏
+│   ├── porcelain-painting.html
+│   └── wengang-brush.html
+├── jiangxi-ich-agent/        # 「小赣」多 Agent + BM25 RAG 问答系统
+│   ├── backend/              # FastAPI 服务、Agent 编排、BM25 检索与 .env.example
+│   ├── frontend/             # 独立对话挂件与集成页面
+│   ├── prompts/              # 5 个 Agent 的系统提示词与回复模板
+│   ├── docs/                 # ARCHITECTURE.md / ROADMAP.md
+│   └── start-backend.bat     # Windows 一键启动后端
+└── assets/                   # README 截图与架构图
+```
 
-> `backend/config.yaml` 是不含密钥的本地模型配置模板。AI 对话需要可用的模型 API Key。`index_b.html` 中的聊天组件默认访问本机 8000 端口。
+---
 
-## 我负责的工作
+## 👤 我的核心贡献
 
-整理非遗文献、图像和工艺内容，按历史背景与制作工序组织可检索资料；使用原生 HTML、CSS 和 JavaScript 完成网页导航与媒体播放，适配电脑和手机；接入并调试问答助手，并与团队协作检查三维、AR / VR 和手势交互模块的资源加载与兼容问题。
+- **数据与知识库构建**：整理非遗文献、图像与工艺工序，形成可检索的结构化 JSON 数据（139 项非遗、81 位传承人、16 个视频），配合 `jieba` 自定义词典提升专有名词分词准确率。
+- **前端展示与多端适配**：使用原生 HTML/CSS/JS 完成主站导航、专题详情与媒体交互，兼容桌面与移动端视口。
+- **AI 问答系统接入与联调**：接入 FastAPI + BM25 + SSE 流式对话组件，支持关联知识卡片追问与启发式闲聊引导；排查三维、AR/VR 与手势模块的兼容性与资源路径问题。
 
-## 当前公开内容
+---
 
-仓库包含精选网站页面、手势交互示例、知识库代码、问答组件、文化数据和截图，便于查看项目结构与主要实现。部分原始视频、演示归档及大型媒体文件未纳入本次公开版本。
+## 🚀 本地运行指南
+
+### 1. 浏览非遗主站
+
+```bash
+cd ich-web
+python serve.py
+# 浏览器访问 http://localhost:8080/index_b.html
+```
+
+> 摄像头手势页面需在浏览器授权摄像头访问；无摄像头时仍可用鼠标或键盘体验。
+
+### 2. 启动「小赣」问答后端（Python 3.10+）
+
+```bash
+cd jiangxi-ich-agent/backend
+pip install -r requirements.txt
+cp .env.example .env
+# 在本地 .env 中填入 DASHSCOPE_API_KEY（仓库不包含真实密钥）
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+启动后访问 `http://127.0.0.1:8000/health` 验证状态，访问 `http://127.0.0.1:8000/docs` 查看 Swagger API 文档。
+
+---
+
+## 📝 迭代历程
+
+| 时间 | 里程碑 |
+| --- | --- |
+| `2026-12-22` | 公开精选网站源码、手势交互模块、知识库与问答组件，移除 URL 签名并替换为安全环境变量模板；补充项目截图 |
+| `2026-12-23` | 规范目录命名：`江西非遗数据_清洗版/` → `ich-web/`、`指尖元境手势交互源代码/` → `gesture-interaction/`、`启动后端.bat` → `start-backend.bat`，并统一手势交互子目录英文命名；补充多 Agent 架构图与面试官可读 README |
+
+## ⚠️ 公开范围与后续计划
+
+- 为控制仓库体积与保护素材版权，部分原始演示视频与大型媒体归档未纳入公开版本。
+- `ich-web/` 内部仍保留 `01-非遗项目/`、`04-图片资源/` 等编号路径以保证 33+ 静态页面与后端脚本零破坏运行，后续可配合统一构建脚本进一步标准化。

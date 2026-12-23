@@ -6,7 +6,7 @@
 (function () {
     'use strict';
 
-    // 导航项：target 为相对根目录（江西非遗数据_清洗版）的路径
+    // 导航项：target 为相对根目录（ich-web）的路径
     var NAV = [
         { label: '首页',     target: 'index_b.html' },
         { label: '城市',     target: 'city.html' },
@@ -18,14 +18,14 @@
     ];
 
     // 当前页面相对「文档根」的路径（如 index_b.html / 江右人文/index.html）
-    // 站点通常以「江西非遗数据_清洗版」目录本身作为文档根部署（如 http://localhost:8080/江右人文/index.html），
+    // 站点通常以「ich-web」目录本身作为文档根部署（如 http://localhost:8080/江右人文/index.html），
     // 此时 URL 中并不含该目录名；两种情况统一取「目录名（若存在）之后」的部分作为相对路径。
     function pageRel() {
         var p = decodeURIComponent(window.location.pathname);
         var segs = p.split('/').filter(Boolean);
         var idx = -1;
         for (var i = 0; i < segs.length; i++) {
-            if (segs[i].indexOf('江西非遗数据_清洗版') >= 0) { idx = i; break; }
+            if (segs[i].indexOf('ich-web') >= 0) { idx = i; break; }
         }
         var rel = (idx < 0 ? segs : segs.slice(idx + 1)).join('/');
         // 根路径（/ 或 首页重定向页 /index.html）统一视为 index_b.html
